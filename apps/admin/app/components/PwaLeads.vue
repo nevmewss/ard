@@ -9,7 +9,7 @@ const filters = useUrlFilters({
   to: dateOnly,
   push: raw => (raw === 'granted' || raw === 'denied' || raw === 'none' ? raw : undefined),
   bought: raw => (raw === 'yes' || raw === 'no' ? raw : undefined),
-  device: raw => (raw === 'phone' || raw === 'computer' ? raw : undefined),
+  device: raw => (raw === 'iphone' || raw === 'android' || raw === 'computer' ? raw : undefined),
   page: raw => (raw && /^[1-9]\d*$/.test(raw) && raw !== '1' ? raw : undefined),
 })
 
@@ -52,7 +52,8 @@ const boughtItems = [
 
 const deviceItems = [
   { label: 'Все устройства', value: 'all' },
-  { label: 'Телефон', value: 'phone' },
+  { label: 'iPhone', value: 'iphone' },
+  { label: 'Android', value: 'android' },
   { label: 'Компьютер', value: 'computer' },
 ]
 

@@ -18,7 +18,11 @@ const pushIcons: Record<AdminPwaLeadPush, string> = {
   none: 'i-lucide-minus',
 }
 
-const deviceLabels: Record<AdminPwaLeadRow['device'], string> = { phone: 'Телефон', computer: 'Компьютер' }
+const deviceLabels: Record<AdminPwaLeadRow['device'], string> = {
+  iphone: 'iPhone',
+  android: 'Android',
+  computer: 'Компьютер',
+}
 
 const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
 </script>

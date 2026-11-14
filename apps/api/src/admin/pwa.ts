@@ -13,8 +13,8 @@ import {
   type PushTemplateInput,
   type PushTemplateProblem,
 } from '@limans/domain/push-template'
-import { pwaDeviceOf, pwaShares, type PwaDevice } from '@limans/domain/pwa-stats'
-import { and, asc, eq, inArray, ne, sql, type SQL } from 'drizzle-orm'
+import { PWA_DEVICE_PLATFORM, pwaDeviceOf, pwaShares, type PwaDevice } from '@limans/domain/pwa-stats'
+import { and, asc, eq, inArray, sql, type SQL } from 'drizzle-orm'
 import type { PgColumn } from 'drizzle-orm/pg-core'
 import { createHash } from 'node:crypto'
 import { access } from 'node:fs/promises'
@@ -256,11 +256,7 @@ const siteCondition = (filters: PwaLeadFilters) =>
 
 // unlike push and bought, the device narrows the numbers too, so "installed" stays equal to the rows of the table
 const deviceCondition = (filters: PwaLeadFilters) =>
-  filters.device === 'computer'
-    ? eq(pwaInstalls.platform, 'other')
-    : filters.device === 'phone'
-      ? ne(pwaInstalls.platform, 'other')
-      : undefined
+  filters.device ? eq(pwaInstalls.platform, PWA_DEVICE_PLATFORM[filters.device]) : undefined
 
 export async function pwaStats(filters: PwaLeadFilters): Promise<AdminPwaStats> {
   const count = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`

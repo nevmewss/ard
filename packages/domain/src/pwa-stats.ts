@@ -11,10 +11,17 @@ export type PwaCounts = {
   unanswered: number
 }
 
-export type PwaDevice = 'phone' | 'computer'
+export type PwaDevice = 'iphone' | 'android' | 'computer'
 
-// the storefront sets platform from the user agent, a phone is android or ios, anything else is a computer
-export const pwaDeviceOf = (platform: PwaPlatform): PwaDevice => (platform === 'other' ? 'computer' : 'phone')
+// the storefront sets platform from the user agent, anything that is neither android nor ios counts as a computer
+export const PWA_DEVICE_PLATFORM: Record<PwaDevice, PwaPlatform> = {
+  iphone: 'ios',
+  android: 'android',
+  computer: 'other',
+}
+
+export const pwaDeviceOf = (platform: PwaPlatform): PwaDevice =>
+  platform === 'ios' ? 'iphone' : platform === 'android' ? 'android' : 'computer'
 
 export type PwaShares = { granted: number | null; denied: number | null; unanswered: number | null }
 

@@ -12,9 +12,7 @@ export type PwaHint = 'ios' | 'inapp' | 'menu'
 export type PwaStage = 'register' | 'consent'
 
 const INSTALLED_KEY = 'pwa-installed'
-const CONSENT_SHOWN_KEY = 'pwa-consent-shown-at'
 export const PWA_DEBUG_APP_KEY = 'pwa-debug-app'
-const CONSENT_EVERY_MS = 24 * 60 * 60 * 1000
 const SEND_TIMEOUT_MS = 10_000
 const IN_APP_BROWSER = /musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV/i
 
@@ -111,14 +109,6 @@ function debugAppOn(): boolean {
   }
 }
 
-function consentDue(): boolean {
-  try {
-    return Date.now() - Number(localStorage.getItem(CONSENT_SHOWN_KEY)) >= CONSENT_EVERY_MS
-  } catch {
-    return true
-  }
-}
-
 async function subscribe() {
   try {
     const registration = await navigator.serviceWorker.ready
@@ -142,13 +132,8 @@ async function afterRegistration() {
     }
     return
   }
-  if (Notification.permission === 'default' && consentDue()) {
+  if (Notification.permission === 'default') {
     stage.value = 'consent'
-    try {
-      localStorage.setItem(CONSENT_SHOWN_KEY, String(Date.now()))
-    } catch {
-      return
-    }
   }
 }
 

@@ -3021,6 +3021,8 @@ html.site-aromateka .certificate-line-info__remove {
  */
 html.site-aromateka {
   --bw-ink: #0a0a0a;
+  --bw-red: #df1732;
+  --bw-green: #20c267;
   --bw-muted: #6b6b6b;
   --bw-line: #d4d4d4;
   --bw-soft: #f4f4f4;
@@ -3479,23 +3481,11 @@ html.site-aromateka .price-filter-panel-slider__thumb::-moz-range-thumb {
   }
 }
 
-/* live counters, the strip stays where it is while scrolling */
+/* live counters */
 html.site-aromateka .live-activity {
-  position: static;
   z-index: 10;
   background: #fff;
   border-bottom: 1px solid var(--bw-line);
-}
-
-/* the counters scroll away here, so the layout's sticky wrapper steps aside and only the install strip sticks */
-html.site-aromateka .layout-sticky {
-  display: contents;
-}
-
-html.site-aromateka .pwa-install-bar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
 }
 
 html.site-aromateka .live-visitors,
@@ -3530,12 +3520,24 @@ html.site-aromateka .live-visitors-text__count {
   font-weight: 700;
 }
 
+/* an earlier layer of this file stops the dots, and the blink of the shared components cannot be named from here */
+html.site-aromateka .live-visitors__dot,
 html.site-aromateka .live-checkouts__dot {
-  background: #fff !important;
+  background: var(--bw-green) !important;
+  animation: aromateka-bw-dot 1.6s ease-in-out infinite;
 }
 
-html.site-aromateka .live-visitors__dot {
-  background: var(--bw-ink) !important;
+@keyframes aromateka-bw-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-aromateka .live-visitors__dot,
+  html.site-aromateka .live-checkouts__dot {
+    animation: none;
+  }
 }
 
 /* headings */
@@ -3585,6 +3587,13 @@ html.site-aromateka .product-card .product-card-body-left__count.low {
   font-weight: 500;
 }
 
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  --color-counter: var(--bw-red);
+  border-color: var(--bw-red);
+  color: var(--bw-red);
+}
+
 html.site-aromateka .product-card .product-card-image__in-cart {
   background: var(--bw-ink);
   border: 1px solid var(--bw-ink);
@@ -3609,10 +3618,10 @@ html.site-aromateka .product-card .product-card-body-left__label {
 
 html.site-aromateka .product-card .product-card-body__price {
   background: #fff;
-  border: 1px solid var(--bw-ink);
+  border: 1px solid var(--bw-red);
   border-radius: var(--bw-radius) !important;
   box-shadow: none;
-  color: var(--bw-ink);
+  color: var(--bw-red);
   font-weight: 700;
 }
 

@@ -57,7 +57,7 @@ const leadsQuerySchema = z.object({
   to: param(day),
   push: param(z.enum(['granted', 'denied', 'none'])),
   bought: param(z.enum(['yes', 'no'])),
-  device: param(z.enum(['phone', 'computer'])),
+  device: param(z.enum(['iphone', 'android', 'computer'])),
   page: param(
     z
       .string()

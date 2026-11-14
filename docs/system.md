@@ -4,16 +4,17 @@
 
 ## Части
 
-- `sites/<сайт>/` - десять тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, lux-parfum, one-parfum, parfumer, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза, в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
+- `sites/<сайт>/` - одиннадцать тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, limans, lux-parfum, one-parfum, parfumer, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза, в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
 - `packages/storefront` - общий Nuxt-слой витрины, его подключает `extends` каждого сайта. Страницы, компоненты, корзина, оформление заказа, игры, пиксели. Его сервер пересылает `/api/**` и `/images/**` в бэкенд и сам ставит заголовки `X-Site`, `X-Site-Sections`, `X-Gateway-Project`, `X-Gateway-Env`, `X-Client-IP`.
 - `packages/domain` - чистые функции и Zod-схемы (сумма заказа, остатки, цены, импорт товаров, визиты, настройки сайта). Общие для витрины, бэкенда и админки.
 - `packages/contracts` - типы запросов и ответов API, только `type`.
 - `apps/api` - один бэкенд на все сайты, Hono и Drizzle на Node. Каталог, остатки, заказы, заявки, картинки и всё `/admin/**`. Сайт определяет по `X-Site` из таблицы `sites` (`src/middleware/site.ts`).
-- `apps/admin` - админка, Nuxt SPA (`ssr: false`) на Nuxt UI. Её сервер пересылает только `/api/admin/**` в `/admin/**` бэкенда и стирает заголовки сайта, присланные браузером. Страницы товаров, заказов, заявок, статистики, хитов, журнала, аккаунтов, настроек.
+- `apps/admin` - админка, Nuxt SPA (`ssr: false`) на Nuxt UI. Её сервер пересылает только `/api/admin/**` в `/admin/**` бэкенда и стирает заголовки сайта, присланные браузером. Страницы товаров, заказов, заявок, статистики, PWA, настроек, особенностей, хитов, аккаунтов, журнала и помощи (`app/layouts/default.vue`).
 - База платформы - PostgreSQL 17, контейнер `db`. Схема `apps/api/src/db/schema.ts`, миграции `apps/api/drizzle`. Товары, бренды, разделы, цены по сайтам (`site_products`), фото, заказы, заявки, визиты, настройки сайтов, аккаунты, сессии и журнал админки.
 - Фото товаров - файлы в томе `images` (`IMAGES_DIR`), отдаёт `GET /images` бэкенда.
 - Шлюз - `gateway/gateway`. Node-служба `gateway` под systemd, исполняет в `vm` логику из `gateway/apps-script/src/main.gs` и подставляет вместо сервисов Apps Script SQLite, сеть и время (`src/platform.js`). Своя база SQLite `gateway.db` - счётчики номеров, счётчики игр, кэш от повторов.
-- OpenCart клиента - принимает заказы от шлюза (`OPENCART_ORDER_URL`) и отдаёт остатки бэкенду (`OPENCART_STOCK_URL`). Его номер заказа - номер, который видит покупатель.
+- OpenCart клиента на `crm.limans.shop` (до переезда limans на платформу жил на `limans.shop`) - принимает заказы от шлюза (`OPENCART_ORDER_URL`), отдаёт остатки бэкенду (`OPENCART_STOCK_URL`) и данные личного кабинета (`OPENCART_ACCOUNT_URL` с ключом `OPENCART_ACCOUNT_KEY`, оба в `api.env`). Его номер заказа - номер, который видит покупатель.
+- Личный кабинет - вход по коду из смс, заказы покупателя и подарок из игры через модуль OpenCart (`apps/api/src/routes/cabinet.ts`, `apps/api/src/cabinet/`). Работает на сайте, только если задан `OPENCART_ACCOUNT_KEY` и слаг сайта есть в `CABINET_SOURCES` (`packages/domain/src/cabinet.ts`), иначе 503. Суточный отчёт игр бэкенд шлёт в шлюз, сайты отчёта - `GATEWAY_PROJECTS` в `apps/api/src/cabinet/games-report.ts`. Правила - `docs/specs/cabinet-logic.md`, `cabinet-games-report.md`.
 - Telegram - шлюз шлёт заказы и заявки ботом в группу `TELEGRAM_CHAT_ID`, у проекта может быть своя группа и топик (`TELEGRAM_CHAT_ID_<ПРОЕКТ>`, `TELEGRAM_THREAD_ID_<ПРОЕКТ>`). Заявки типа `callback` и `message` идут другим ботом в группу клиента (`PARTNER_*`), не дошли - в группу `TELEGRAM_CHAT_ID`. Ещё один бот - отзывы из админки через бэкенд (`FEEDBACK_*`, необязательный).
 - Пиксели Meta и TikTok - номера у каждого сайта в настройках админки (`pixels.meta`, `pixels.tiktok`), запускает `usePixels` витрины. Контейнеры Google Tag Manager (`pixels.gtm`) вставляет в HTML `useGtm`. Сайт с `NUXT_GATEWAY_ENV` не равным `live` (стенд, локальный запуск) ничего из этого не грузит. Меняют номера владелец и роль "Байер" (`docs/specs/buyer-role.md`).
 - Визиты - витрина спрашивает `/api/stock` каждые 10 секунд с `X-Browser-Id`, бэкенд по этим запросам пишет таблицу `visits`. Админка показывает их на странице "Статистика".
@@ -30,7 +31,7 @@
 7. Бэкенд записывает ответ (номер, создан ли заказ в OpenCart), витрина показывает номер на странице "Дякую". Шлюз не ответил - витрине 502, заказ остаётся в базе.
 8. Досылка - раз в минуту бэкенд заново шлёт заказы и заявки со статусом `new` или `failed` не старше 5 часов, с паузой 2 минуты между попытками. Работает только при `NODE_ENV=production` и `GATEWAY_LIVE=true`.
 
-Без `GATEWAY_LIVE=true` бэкенд добавляет в тело `env: "test"`, и шлюз шлёт заказ в тестовый чат, а в OpenCart не шлёт вовсе. Заявки (`POST /api/leads`) идут тем же путём, без OpenCart. Игры не идут через бэкенд - браузер шлёт `type: "wheel"` прямо на `https://api.storeforge.link/gateway`, шлюз только считает их.
+Без `GATEWAY_LIVE=true` бэкенд добавляет в тело `env: "test"`, и шлюз шлёт заказ в тестовый чат, а в OpenCart не шлёт вовсе. Второй переключатель - `NUXT_GATEWAY_ENV` у контейнера сайта в `compose.prod.yml`. Сайт без `live` передаёт заголовком `X-Gateway-Env` режим `test`, и бэкенд кладёт `env: "test"` в тело его заказов при любом `GATEWAY_LIVE`. Выкат проверяет только первый. Заявки (`POST /api/leads`) идут тем же путём, без OpenCart. Игры не идут через бэкенд - браузер шлёт `type: "wheel"` прямо на `https://api.storeforge.link/gateway`, шлюз только считает их.
 
 ## Каталог и остатки
 
@@ -61,8 +62,9 @@ flowchart LR
 - Наружу не смотрит ни один порт. Сайты и админка слушают `127.0.0.1`, бэкенд и база видны только внутри сети compose, у бэкенда нет публичного адреса.
 - Секреты лежат на сервере в `/opt/sixnine/limans/env/*.env`, в git их нет. Имена переменных - образцы в `docker/env/`.
 - HTTPS раздаёт Caddy на хосте. Сниппеты из `docker/caddy/` выкат кладёт в `/opt/sixnine/caddy/`, проверяет `/etc/caddy/Caddyfile` и перезагружает Caddy. Самого `/etc/caddy/Caddyfile` в репе нет.
-- Шлюз живёт вне compose - служба systemd `gateway`, `/opt/sixnine/gateway/current` ссылается на папку выпуска в `releases/`, слушает `127.0.0.1:8080`. Снаружи его открывает Caddy по `gateway/gateway/deploy/Caddyfile` - только `/health` и `/gateway*`, остальное 404. Как этот Caddyfile попадает на сервер, скрипты не показывают.
-- Бэкап базы - каждую ночь в 04:30 `scripts/backup.sh` из `/etc/cron.d/limans-backup`, дампы в `/opt/sixnine/limans/backups`, 14 последних, копии только на сервере.
+- Шлюз живёт вне compose - служба systemd `gateway`, `/opt/sixnine/gateway/current` ссылается на папку выпуска в `releases/`, слушает порт 8080 на адресе из `GATEWAY_HOST` в `gateway.env` (по умолчанию в коде `127.0.0.1`, но бэкенд в контейнере ходит к шлюзу через `host.docker.internal`, так что на сервере адрес другой). Снаружи порт закрыт ufw. Снаружи его открывает Caddy по `gateway/gateway/deploy/Caddyfile` - только `/health` и `/gateway*`, остальное 404. Как этот Caddyfile попадает на сервер, скрипты не показывают.
+- Бэкап базы - каждую ночь в 04:30 `scripts/backup.sh` из `/etc/cron.d/limans-backup`, дампы в `/opt/sixnine/limans/backups`, 14 последних, копии только на сервере. Том `images`, `gateway.db` шлюза и файлы окружения не сохраняются.
+- Бэкенд ходит к шлюзу на `host.docker.internal:8080`, ufw пускает на 8080 только подсеть сети compose `limans_default`. Выкат в конце проверяет этот путь (`scripts/deploy.sh`, шаг "gateway after"), правило ufw в репозитории не записано.
 
 | Адрес                               | Что          | Порт на хосте |
 | ----------------------------------- | ------------ | ------------- |
@@ -78,13 +80,14 @@ flowchart LR
 | `aromateka.shop`                    | aromateka    | 3111          |
 | `frensis.shop`                      | frensis      | 3112          |
 | `stella-parfum.shop`                | stella       | 3113          |
+| `limans.shop`                       | limans       | 3115          |
 | `api.storeforge.link/gateway`       | шлюз         | 8080          |
 
 У каждого домена сайта `www.` уводит на голый домен.
 
 ## Как изменение попадает на прод
 
-- `pnpm release` ([scripts/deploy.sh](../scripts/deploy.sh)) везёт бэкенд, админку и все сайты одним выкатом из закоммиченного дерева. Порядок - шлюз жив и не старше v33 -> сайты собираются на этой машине, бэкенд и админка на сервере -> `up --wait` новой пары `.env.next` и `compose.next.yml` -> проверка витрины -> сниппеты Caddy с проверкой и перезагрузкой -> расписание бэкапа -> шлюз жив после -> уборка старых образов -> git-тег `release-<дата>-<время>`.
+- `pnpm release` ([scripts/deploy.sh](../scripts/deploy.sh)) везёт бэкенд, админку и все сайты одним выкатом из закоммиченного дерева. Порядок - шлюз жив и его версия не ниже v33 -> сайты собираются на этой машине, бэкенд и админка на сервере -> `up --wait` новой пары `.env.next` и `compose.next.yml` -> проверка витрины -> сниппеты Caddy с проверкой и перезагрузкой -> расписание бэкапа -> шлюз жив после -> уборка старых образов -> git-тег `release-<дата>-<время>`.
 - Тег образа - хеш файлов, которые берёт его Dockerfile. Образ без изменений не пересобирается и не перезапускается. Не поднялось - скрипт возвращает прежний выкат, если новый не применил миграций. `--status`, `--rollback` и `--allow-dirty` описаны в [README](../README.md).
 - Стенд - `pnpm stand up <n>` ([scripts/stand.sh](../scripts/stand.sh)), пробная копия одного сайта на `test-<n>.storeforge.link`, вне выката. Собирается на сервере из исходников текущего выката, ходит в боевой бэкенд и в боевую базу не пишет. Сниппет `(stand)` в `docker/caddy/0-stand.caddy` сам отвечает на `POST /api/orders` и `POST /api/leads` и отклоняет любую другую запись, до бэкенда доходит только чтение.
 - Шлюз выкатывается отдельно, `gateway/gateway/deploy.sh "что изменилось"`. Тесты `main.gs` и слоя Node, копия в новую папку `releases/`, переключение `current`, перезапуск, проверка `/health` с живого адреса и совпадение версии, иначе откат на прежнюю папку. Журнал - `gateway/gateway/выкаты.log`, git-тега нет.

@@ -72,7 +72,7 @@
 
 - `pnpm lint` - `import/no-restricted-paths` запрещает пакетам брать из сайтов и `apps`, `apps` и сайтам брать друг у друга, сайту брать у другого сайта. `no-restricted-imports` запрещает `@limans/site-*`.
 - `pnpm check:overrides` - сайт подменяет только семь швов и `app.config.ts`. Правило 3.
-- `pnpm check:site-names` - имён сайтов нет в `packages/` и `apps/`. Правило 2.
+- `pnpm check:site-names` - имён сайтов нет в `packages/` и `apps/`. Правило 2. С сайтом `limans` проверка красная, слаг совпадает с `@limans/` и именем базы, это около 370 ложных находок. Пока проверку не научат их пропускать, смотреть только находки вне этих совпадений.
 - `package.json` - чего нет в зависимостях пакета, то не импортируется. Так `domain` не видит Nuxt, а бэкенд и админка не видят витрину.
 - `tsc` и `nuxt typecheck` - стираемый синтаксис и `import type`.
 - Хук перед коммитом гоняет только тесты. Линтер, проверки и `typecheck` идут руками, `pnpm release` их не зовёт, CI нет.
@@ -88,3 +88,4 @@
 - Правило 14. Те же три `HeaderLogo.vue` называют корень `header-brand`, как общий `HeaderBrand.vue`.
 - Правило 13. В админке страницы `accounts`, `features`, `hits`, `journal`, `leads`, `orders`, `stats`, `products/index` и девять окон зовут `useAdminApi()` сами, а не через composable.
 - Правило 8 по духу. `apps/admin/app/pages/products/[sku].vue` берёт `ProductEditor.vue` по пути `~/components/`, остальные компоненты админки идут автоимпортом.
+- Правило 2. Списки слагов сайтов в общем коде - `CABINET_SOURCES` в `packages/domain/src/cabinet.ts`, `GATEWAY_PROJECTS` в `apps/api/src/cabinet/games-report.ts`, `aromateka` в комментарии `packages/storefront/app/layouts/default.vue`. Новый сайт дописывается в оба списка руками.
