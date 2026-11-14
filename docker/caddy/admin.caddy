@@ -1,0 +1,25 @@
+admin.storeforge.link {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+	}
+	import upstream 3102
+
+	log {
+		output file /var/log/caddy/admin.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					delete q
+				}
+				request>headers>Referer delete
+			}
+		}
+	}
+}

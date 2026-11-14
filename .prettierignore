@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+apps/api/drizzle/
+sites/*/public/info/
+stands/*/look.css
+gateway/

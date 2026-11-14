@@ -1,0 +1,23 @@
+{
+  "about": "разметка и амперсанд в данных покупателя - сообщение не должно порваться",
+  "payload": {
+    "source": "https://lux-parfum.shop/store",
+    "type": "order",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "<b>Тест</b> & Ко",
+    "surname": "",
+    "phone": "0675551122",
+    "city": "Київ <script>",
+    "warehouse": "Відділення №1 & №2",
+    "comment": "5 < 10 & 10 > 5",
+    "premiumSet": "Ні",
+    "fop": "Оплата на ФОП - Ні",
+    "fopDiscount": "",
+    "items": "1",
+    "total": "100 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "transaction_id": "LUX-EDGE",
+    "attribution": {}
+  }
+}

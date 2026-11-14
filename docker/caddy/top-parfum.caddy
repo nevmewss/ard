@@ -1,0 +1,16 @@
+top-parfum.shop {
+	encode zstd gzip
+	import upstream 3104
+
+	log {
+		output file /var/log/caddy/top-parfum.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.top-parfum.shop {
+	redir https://top-parfum.shop{uri} permanent
+}

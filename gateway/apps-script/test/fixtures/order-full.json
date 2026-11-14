@@ -1,0 +1,39 @@
+{
+  "about": "заказ со всем сразу: ФОП, набор, коментар, повтор кода, метки",
+  "payload": {
+    "source": "https://lux-parfum.shop/store?utm_source=facebook&utm_medium=cpc&utm_campaign=osin_2026&utm_content=video_15s&utm_term=parfum_kyiv",
+    "type": "order",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "Олена Ковальчук",
+    "surname": "Ковальчук",
+    "phone": "0675551122",
+    "city": "Київ",
+    "warehouse": "Відділення №12: вул. Бориспільська, 9",
+    "comment": "Подзвоніть після 18:00, будь ласка",
+    "premiumSet": "Так, 119 грн",
+    "fop": "Оплата на ФОП - Так",
+    "fopDiscount": "15 грн",
+    "items": "54, 54, 54, 0112",
+    "fees": "Флакон: 4 × 11 = 44 грн; Спрей: 4 × 11 = 44 грн; Пакування: 23 грн",
+    "total": "1054 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "orderNumber": "",
+    "transaction_id": "LUX-FULL",
+    "value": 1054,
+    "currency": "UAH",
+    "ecommerceItems": [
+      { "item_id": "54", "item_name": "Пробник №54", "price": 249, "quantity": 3 },
+      { "item_id": "0112", "item_name": "Пробник №0112", "price": 189, "quantity": 1 },
+      { "item_id": "PREMIUM-SET", "item_name": "Парфумерний набір 4 парфуми 5-10 мл", "price": 119, "quantity": 1 }
+    ],
+    "attribution": {
+      "utm_source": "facebook",
+      "utm_medium": "cpc",
+      "utm_campaign": "osin_2026",
+      "utm_content": "video_15s",
+      "utm_term": "parfum_kyiv",
+      "fbclid": "IwAR2xQmT9kLp"
+    }
+  }
+}

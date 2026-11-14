@@ -1,0 +1,11 @@
+{
+  "about": "форма обратной связи в шапке сайта",
+  "payload": {
+    "source": "https://lux-parfum.shop/?utm_source=instagram&utm_medium=bio",
+    "type": "callback",
+    "subject": "LUX-PARFUM — Зворотний зв’язок",
+    "name": "Тетяна",
+    "phone": "0632223344",
+    "message": "Проєкт: LUX-PARFUM\nСайт: lux-parfum.shop"
+  }
+}

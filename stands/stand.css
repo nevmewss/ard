@@ -1,0 +1,20 @@
+/* Appended to every stand. Caddy answers a stand's order and lead itself, so the confirmations say that nothing was sent. */
+.order-thanks-card__text::after {
+  display: block;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0c27b;
+  background: #fff4e5;
+  color: #7a4100;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  content: 'Це тестовий сайт. Замовлення не створено і нікуди не надіслано.';
+}
+
+.header-toast::after,
+.footer-question-form-success::before {
+  display: block;
+  font-weight: 600;
+  content: 'Тестовий сайт: повідомлення нікуди не надіслано.';
+}

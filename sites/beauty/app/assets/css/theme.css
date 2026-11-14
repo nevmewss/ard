@@ -1,0 +1,118 @@
+:root {
+  --color-bg: #fff;
+  --color-bg-soft: #f1f1f1;
+  --color-text: #0c0c0c;
+  --color-text-muted: #6b6b6b;
+  --color-line: #ececec;
+  --color-line-strong: #d8d8d8;
+  --color-accent: #e5242a;
+  --color-accent-hover: #b81a20;
+  --color-selected: #ff7a2f;
+  --color-cta: #dbb433;
+  --color-secondary: #2936d8;
+  --color-secondary-dark: #18238f;
+  --color-premium: #b07b00;
+  --color-premium-soft: #fff8df;
+  --color-premium-star: #f8c307;
+  --color-backdrop: rgba(15, 15, 15, 0.55);
+  --color-action: #dbb433;
+  --color-action-hover: #c19c25;
+  --color-action-text: #0c0c0c;
+  --color-action-line: #0c0c0c;
+  --color-button-text: #0c0c0c;
+  --color-button-line: #0c0c0c;
+  --color-send: #19a64a;
+  --color-send-text: #fff;
+  --color-send-line: transparent;
+  --color-filter: #0c0c0c;
+  --color-filter-text: #fff;
+  --color-filter-line: transparent;
+  --color-cart: #0c0c0c;
+  --color-cart-text: #dbb433;
+  --color-cart-line: #dbb433;
+  --color-gift-bg: #0c0c0c;
+  --color-gift-text: #fff;
+  --color-gift-muted: #b3b3b3;
+  --color-gift-accent: #dbb433;
+  --color-gift-close: rgba(255, 255, 255, 0.12);
+  --color-gift-line: #dbb433;
+  --gradient-step: #dbb433;
+  --gradient-confirm: #dbb433;
+  --color-inverse-bg: #0c0c0c;
+  --color-inverse-text: #fff;
+  --color-inverse-muted: #b3b3b3;
+  --color-inverse-line: rgba(255, 255, 255, 0.12);
+  --color-section-divider: transparent;
+  --color-section-tile-line: #dbb433;
+  --section-gap: 5px;
+  --color-marker-women: #f48fb1;
+  --color-marker-men: #1e88e5;
+  --color-marker-unisex: #9e9e9e;
+  --shadow-raised: 0 6px 20px rgba(15, 15, 15, 0.08);
+  --shadow-docked: 0 -5px 20px rgba(0, 0, 0, 0.12);
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-body: 14px;
+  --font-size-card-title: 17px;
+  --font-weight-card-title: 800;
+  --line-height-body: 1.45;
+  --container-width: 1180px;
+  --container-padding: 14px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --container-padding: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --container-padding: 24px;
+  }
+}
+
+html.site-beauty {
+  --cabinet-top-bg: linear-gradient(180deg, #fff 0%, var(--color-premium-soft) 100%);
+  --cabinet-plate-line: #ead9a0;
+  --cabinet-plate-radius: var(--radius);
+  --cabinet-plate-shadow: var(--shadow-raised);
+  --cabinet-mark: var(--color-premium);
+  --cabinet-frame: #dbb433;
+  --cabinet-frame-text: #0c0c0c;
+  --cabinet-cta-bg: #dbb433;
+  --cabinet-cta-text: #0c0c0c;
+  --cabinet-cta-line: #0c0c0c;
+  --cabinet-cta-radius: var(--radius-sm);
+  --cabinet-cta-glow: #dbb433;
+  --cabinet-avatar-bg: #0c0c0c;
+  --cabinet-avatar-text: #dbb433;
+  --cabinet-brand-font: Georgia, 'Times New Roman', serif;
+  --cabinet-brand-weight: 700;
+  --cabinet-brand-spacing: 0.01em;
+}
+
+html.site-beauty .game-flight-reel__prize {
+  background: #fff;
+  border-color: #dbb433;
+  color: #0c0c0c;
+}
+
+html.site-beauty .game-flight-reel__prize.won {
+  background: #dbb433;
+  border-color: #0c0c0c;
+  box-shadow: 0 8px 22px rgba(219, 180, 51, 0.4);
+  color: #0c0c0c;
+}
+
+/* the "now watching" label of the card hangs over the top left corner of the image */
+html.site-beauty .product-card-image__discount {
+  top: 44px;
+}
+
+html.site-beauty .product-card-image__in-cart.lowered {
+  top: 88px;
+}

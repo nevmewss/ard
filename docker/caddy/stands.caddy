@@ -1,0 +1,11 @@
+test-1.storeforge.link {
+	import stand_host test-1 3107
+}
+
+test-2.storeforge.link {
+	import stand_host test-2 3108
+}
+
+test-3.storeforge.link {
+	import stand_host test-3 3109
+}

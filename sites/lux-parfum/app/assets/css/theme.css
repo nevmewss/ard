@@ -1,0 +1,54 @@
+:root {
+  --color-bg: #fff;
+  --color-bg-soft: #f1f1f1;
+  --color-text: #0c0c0c;
+  --color-text-muted: #6b6b6b;
+  --color-line: #ececec;
+  --color-line-strong: #d8d8d8;
+  --color-accent: #df1732;
+  --color-accent-hover: #aa0d24;
+  --color-selected: #df1732;
+  --color-cta: #df1732;
+  --color-counter: #d60000;
+  --color-gift-accent: #d60000;
+  --color-secondary: #2d38c8;
+  --color-secondary-dark: #18238f;
+  --color-premium: #b07b00;
+  --color-premium-soft: #fff8df;
+  --color-premium-star: #f8c307;
+  --color-backdrop: rgba(15, 15, 15, 0.55);
+  --color-action: #0c0c0c;
+  --color-action-hover: #1b1b1b;
+  --color-action-text: #fff;
+  --color-action-line: #fff;
+  --color-inverse-bg: #0c0c0c;
+  --color-inverse-text: #fff;
+  --color-inverse-muted: #b3b3b3;
+  --color-inverse-line: rgba(255, 255, 255, 0.12);
+  --color-marker-women: #f48fb1;
+  --color-marker-men: #1e88e5;
+  --color-marker-unisex: #9e9e9e;
+  --shadow-raised: 0 6px 20px rgba(15, 15, 15, 0.08);
+  --shadow-docked: 0 -5px 20px rgba(0, 0, 0, 0.12);
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-body: 14px;
+  --line-height-body: 1.45;
+  --container-width: 1180px;
+  --container-padding: 14px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --container-padding: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --container-padding: 24px;
+  }
+}

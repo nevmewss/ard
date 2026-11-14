@@ -1,0 +1,45 @@
+[Unit]
+Description=Шлюз заявок и заказов витрин
+# Падать и подниматься в цикле хуже, чем встать и ждать человека: витрина
+# на перезапуск отвечает ошибкой покупателю, а не ждёт.
+StartLimitIntervalSec=120
+StartLimitBurst=10
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gateway
+Group=gateway
+WorkingDirectory=/opt/sixnine/gateway/current
+ExecStart=/usr/local/bin/node /opt/sixnine/gateway/current/src/main.js
+EnvironmentFile=/opt/sixnine/gateway/gateway.env
+Environment=GATEWAY_DB=/opt/sixnine/gateway/data/gateway.db
+Environment=NODE_ENV=production
+
+Restart=always
+RestartSec=2
+
+# Запрос в опенкарт может ещё идти. Свой выход шлюз делает за 20 секунд.
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/sixnine/gateway/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=768M
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=gateway
+
+[Install]
+WantedBy=multi-user.target

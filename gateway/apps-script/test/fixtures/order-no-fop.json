@@ -1,0 +1,34 @@
+{
+  "about": "заказ без ФОП и без набора - строки ФОП быть НЕ должно",
+  "payload": {
+    "source": "https://lux-parfum.shop/store?utm_source=google&utm_medium=cpc&utm_campaign=brand",
+    "type": "order",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "Андрій",
+    "surname": "",
+    "phone": "0931234567",
+    "city": "Львів",
+    "warehouse": "Відділення №5: вул. Городоцька, 359",
+    "comment": "",
+    "premiumSet": "Ні",
+    "fop": "Оплата на ФОП - Ні",
+    "fopDiscount": "",
+    "items": "0207",
+    "fees": "Флакон: 1 × 11 = 11 грн; Спрей: 1 × 11 = 11 грн; Пакування: 23 грн",
+    "total": "234 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "orderNumber": "",
+    "transaction_id": "LUX-NOFOP",
+    "value": 234,
+    "currency": "UAH",
+    "ecommerceItems": [
+      { "item_id": "0207", "item_name": "Пробник №0207", "price": 189, "quantity": 1 }
+    ],
+    "attribution": {
+      "utm_source": "google",
+      "utm_medium": "cpc",
+      "utm_campaign": "brand"
+    }
+  }
+}

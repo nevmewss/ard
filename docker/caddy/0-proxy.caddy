@@ -1,0 +1,11 @@
+# The file name starts with a digit and sorts before 0-stand.caddy: Caddy reads the snippets in name order and a snippet has to be defined before whatever imports it.
+
+# While a container restarts its port refuses connections. Caddy keeps the request and retries until the site
+# answers again instead of answering 502 at once. Only a GET is sent again after a connection that was accepted
+# and then dropped, so a POST that arrives while the port is open but the site does not listen yet still gets 502.
+(upstream) {
+	reverse_proxy 127.0.0.1:{args[0]} {
+		lb_try_duration 30s
+		lb_try_interval 250ms
+	}
+}

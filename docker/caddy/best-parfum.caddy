@@ -1,0 +1,16 @@
+best-parfum.shop {
+	encode zstd gzip
+	import upstream 3101
+
+	log {
+		output file /var/log/caddy/best-parfum.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.best-parfum.shop {
+	redir https://best-parfum.shop{uri} permanent
+}

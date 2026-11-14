@@ -1,0 +1,30 @@
+{
+  "about": "прямой заход, меток нет вовсе - проверка блока «Без міток»",
+  "payload": {
+    "source": "https://lux-parfum.shop/store",
+    "type": "order",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "Марія Іваненко",
+    "surname": "Іваненко",
+    "phone": "0501112233",
+    "city": "Одеса",
+    "warehouse": "Поштомат №23145: вул. Дерибасівська, 1",
+    "comment": "",
+    "premiumSet": "Ні",
+    "fop": "Оплата на ФОП - Так",
+    "fopDiscount": "15 грн",
+    "items": "144, 144",
+    "fees": "Флакон: 2 × 11 = 22 грн; Спрей: 2 × 11 = 22 грн; Пакування: 23 грн",
+    "total": "465 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "orderNumber": "",
+    "transaction_id": "LUX-DIRECT",
+    "value": 465,
+    "currency": "UAH",
+    "ecommerceItems": [
+      { "item_id": "144", "item_name": "Пробник №144", "price": 199, "quantity": 2 }
+    ],
+    "attribution": {}
+  }
+}

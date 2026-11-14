@@ -1,0 +1,49 @@
+packages:
+  - packages/*
+  - sites/*
+  - apps/*
+  - e2e
+
+engineStrict: true
+
+catalog:
+  nuxt: 4.5.2
+  vue: 3.5.43
+  ufo: 1.6.4
+  maska: 3.2.1
+  pinia: 4.0.3
+  '@pinia/nuxt': 1.0.2
+  '@nuxt/ui': 4.12.0
+  '@tanstack/charts': 1.1.0
+  tailwindcss: 4.3.3
+  '@iconify-json/lucide': 1.2.136
+  zod: 4.6.5
+  hono: 4.13.8
+  '@hono/node-server': 2.1.1
+  hono-openapi: 1.3.3
+  '@scalar/hono-api-reference': 0.12.2
+  drizzle-orm: 0.45.3
+  drizzle-kit: 0.31.11
+  pg: 8.23.0
+  '@types/pg': 8.23.1
+  csv-parse: 7.0.2
+  sanitize-html: 2.17.7
+  '@types/sanitize-html': 2.16.1
+  sharp: 0.35.4
+  vitest: 5.0.1
+  '@playwright/test': 1.63.0
+  '@types/node': 24.13.6
+  typescript: 5.9.3
+  vue-tsc: 3.3.11
+  prettier: 3.9.8
+  eslint: 10.11.0
+  '@nuxt/eslint-config': 1.17.0
+  eslint-plugin-import-x: 4.17.1
+
+allowBuilds:
+  esbuild: true
+  unrs-resolver: false
+  vue-demi: false
+
+overrides:
+  tailwind-variants: 3.2.2

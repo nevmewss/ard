@@ -1,0 +1,200 @@
+name: limans
+
+services:
+  db:
+    image: postgres:17.11
+    restart: unless-stopped
+    env_file: env/db.env
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      retries: 12
+
+  migrate:
+    image: limans-api:${V_API:?}
+    env_file: env/api.env
+    command: ['node', 'scripts/migrate.ts']
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: limans-api:${V_API:?}
+    restart: unless-stopped
+    env_file: env/api.env
+    # the order gateway runs on the host under systemd, so the api reaches it without the public domain
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - images:/data/images
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3001/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      retries: 12
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  beauty:
+    image: limans-storefront-beauty:${V_BEAUTY:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      # not a secret, README rule 15: the panel only changes the browser that opened it
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3100:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  best-parfum:
+    image: limans-storefront-best-parfum:${V_BEST_PARFUM:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3101:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  parfumer:
+    image: limans-storefront-parfumer:${V_PARFUMER:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3103:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  top-parfum:
+    image: limans-storefront-top-parfum:${V_TOP_PARFUM:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3104:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  lux-parfum:
+    image: limans-storefront-lux-parfum:${V_LUX_PARFUM:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3105:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  one-parfum:
+    image: limans-storefront-one-parfum:${V_ONE_PARFUM:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3106:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  aroma-parfum:
+    image: limans-storefront-aroma-parfum:${V_AROMA_PARFUM:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3110:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  aromateka:
+    image: limans-storefront-aromateka:${V_AROMATEKA:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3111:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  frensis:
+    image: limans-storefront-frensis:${V_FRENSIS:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3112:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  stella:
+    image: limans-storefront-stella:${V_STELLA:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3113:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  admin:
+    image: limans-admin:${V_ADMIN:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+    ports:
+      - '127.0.0.1:3102:3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000/_nuxt/builds/latest.json').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      retries: 12
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db:
+  images:

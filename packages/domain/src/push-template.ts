@@ -1,0 +1,152 @@
+import { z } from 'zod'
+import { GIFT_VOLUMES } from './cabinet.ts'
+
+export const PUSH_OFFER_KINDS = ['gift', 'discount', 'delivery', 'wheel', 'none'] as const
+export const PUSH_SCHEDULE_KINDS = ['once', 'daily', 'after_consent'] as const
+
+export const PUSH_TITLE_MAX = 80
+export const PUSH_BODY_MAX = 250
+export const PUSH_DELAY_HOURS_MAX = 720
+
+// the file name of an uploaded template image, admin/pwa.ts saves it under IMAGES_DIR/original/push
+export const PUSH_IMAGE_PATH = /^\/images\/original\/push\/[0-9a-f]{12}\.jpg$/
+
+export type PushOfferKind = (typeof PUSH_OFFER_KINDS)[number]
+export type PushScheduleKind = (typeof PUSH_SCHEDULE_KINDS)[number]
+
+export type PushTemplateField =
+  | 'title'
+  | 'body'
+  | 'image'
+  | 'offerKind'
+  | 'giftMl'
+  | 'discountPercent'
+  | 'scheduleKind'
+  | 'sendAt'
+  | 'dailyTime'
+  | 'delayHours'
+  | 'enabled'
+
+// 'in_past' is the server's: a one-time send time must be in the future, which needs the clock
+export type PushTemplateProblem = 'empty' | 'too_long' | 'required' | 'not_allowed' | 'invalid' | 'in_past'
+
+const PROBLEMS: readonly string[] = ['empty', 'too_long', 'required', 'not_allowed'] satisfies PushTemplateProblem[]
+
+// characters, not UTF-16 units: a push text often holds an emoji
+function text(max: number) {
+  return z
+    .string()
+    .trim()
+    .refine(value => [...value].length >= 1, 'empty')
+    .refine(value => [...value].length <= max, 'too_long')
+}
+
+const baseSchema = z.strictObject({
+  title: text(PUSH_TITLE_MAX),
+  body: text(PUSH_BODY_MAX),
+  image: z.string().regex(PUSH_IMAGE_PATH).nullable(),
+  offerKind: z.enum(PUSH_OFFER_KINDS),
+  giftMl: z.literal(GIFT_VOLUMES).nullable(),
+  discountPercent: z.number().int().min(1).max(99).nullable(),
+  scheduleKind: z.enum(PUSH_SCHEDULE_KINDS),
+  sendAt: z.iso.datetime({ offset: true }).nullable(),
+  dailyTime: z
+    .string()
+    .regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)
+    .nullable(),
+  delayHours: z.number().int().min(0).max(PUSH_DELAY_HOURS_MAX).nullable(),
+  enabled: z.boolean(),
+})
+
+const OFFER_FIELDS = ['giftMl', 'discountPercent'] as const
+const SCHEDULE_FIELDS = ['sendAt', 'dailyTime', 'delayHours'] as const
+
+// an offer and a schedule each carry exactly the one field of their kind, the others stay null
+const offerField: Record<PushOfferKind, (typeof OFFER_FIELDS)[number] | null> = {
+  gift: 'giftMl',
+  discount: 'discountPercent',
+  delivery: null,
+  wheel: null,
+  none: null,
+}
+const scheduleField: Record<PushScheduleKind, (typeof SCHEDULE_FIELDS)[number]> = {
+  once: 'sendAt',
+  daily: 'dailyTime',
+  after_consent: 'delayHours',
+}
+
+export const pushTemplateSchema = baseSchema.superRefine((value, context) => {
+  const ties = [
+    { fields: OFFER_FIELDS, needed: offerField[value.offerKind] },
+    { fields: SCHEDULE_FIELDS, needed: scheduleField[value.scheduleKind] },
+  ]
+  for (const { fields, needed } of ties) {
+    for (const field of fields) {
+      if (field === needed && value[field] === null) {
+        context.addIssue({ code: 'custom', path: [field], message: 'required' })
+      }
+      if (field !== needed && value[field] !== null) {
+        context.addIssue({ code: 'custom', path: [field], message: 'not_allowed' })
+      }
+    }
+  }
+})
+
+export type PushTemplateInput = z.infer<typeof pushTemplateSchema>
+
+export function pushTemplateProblems(input: unknown): { field: PushTemplateField; problem: PushTemplateProblem }[] {
+  const parsed = pushTemplateSchema.safeParse(input)
+  if (parsed.success) {
+    return []
+  }
+  return parsed.error.issues.map(issue => ({
+    field: (typeof issue.path[0] === 'string' ? issue.path[0] : 'title') as PushTemplateField,
+    problem: (PROBLEMS.includes(issue.message) ? issue.message : 'invalid') as PushTemplateProblem,
+  }))
+}
+
+type OfferParts = { offerKind: PushOfferKind; giftMl: number | null; discountPercent: number | null }
+
+export function pushOfferText(template: OfferParts): string {
+  switch (template.offerKind) {
+    case 'gift':
+      return `Подарок ${template.giftMl} мл`
+    case 'discount':
+      return `Скидка ${template.discountPercent}%`
+    case 'delivery':
+      return 'Бесплатная доставка'
+    case 'wheel':
+      return 'Барабан'
+    case 'none':
+      return 'Просто открыть сайт'
+  }
+}
+
+type ScheduleParts = {
+  scheduleKind: PushScheduleKind | null
+  sendAt: string | Date | null
+  dailyTime: string | null
+  delayHours: number | null
+}
+
+const KYIV_MINUTES = new Intl.DateTimeFormat('ru-RU', {
+  timeZone: 'Europe/Kyiv',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+export function pushScheduleText(template: ScheduleParts): string {
+  switch (template.scheduleKind) {
+    case 'once':
+      return `Один раз ${KYIV_MINUTES.format(new Date(template.sendAt!)).replace(',', '')}`
+    case 'daily':
+      return `Каждый день в ${template.dailyTime}`
+    case 'after_consent':
+      return template.delayHours === 0 ? 'Сразу после подписки' : `Через ${template.delayHours} ч после подписки`
+    case null:
+      return 'Не отправляется'
+  }
+}

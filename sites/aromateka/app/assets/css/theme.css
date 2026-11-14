@@ -1,0 +1,76 @@
+:root {
+  --color-bg: #fff;
+  --color-bg-soft: #f4f4f4;
+  --color-text: #0a0a0a;
+  --color-text-muted: #6b6b6b;
+  --color-line: #d4d4d4;
+  --color-line-strong: #0a0a0a;
+  --color-accent: #0a0a0a;
+  --color-accent-hover: #000;
+  --color-selected: #0a0a0a;
+  --color-cta: #0a0a0a;
+  --color-secondary: #0a0a0a;
+  --color-secondary-dark: #000;
+  --color-premium: #0a0a0a;
+  --color-premium-soft: #f4f4f4;
+  --color-premium-star: #0a0a0a;
+  --color-backdrop: rgba(15, 15, 15, 0.55);
+  --color-action: #0a0a0a;
+  --color-action-hover: #2b2b2b;
+  --color-action-text: #fff;
+  --color-action-line: transparent;
+  --color-button-text: #fff;
+  --color-button-line: transparent;
+  --color-send: #0a0a0a;
+  --color-send-text: #fff;
+  --color-send-line: transparent;
+  --color-filter: #0a0a0a;
+  --color-filter-text: #fff;
+  --color-filter-line: transparent;
+  --color-cart: #0a0a0a;
+  --color-cart-text: #fff;
+  --color-cart-line: #0a0a0a;
+  --color-gift-bg: #fff;
+  --color-gift-text: #0a0a0a;
+  --color-gift-muted: #6b6b6b;
+  --color-gift-accent: #0a0a0a;
+  --color-gift-close: rgba(0, 0, 0, 0.08);
+  --color-gift-line: #0a0a0a;
+  --gradient-step: #0a0a0a;
+  --gradient-confirm: #0a0a0a;
+  --color-inverse-bg: #0a0a0a;
+  --color-inverse-text: #fff;
+  --color-inverse-muted: #b3b3b3;
+  --color-inverse-line: rgba(255, 255, 255, 0.12);
+  --color-section-divider: transparent;
+  --color-section-tile-line: #0a0a0a;
+  --section-gap: 5px;
+  --color-marker-women: #0a0a0a;
+  --color-marker-men: #8a8a8a;
+  --color-marker-unisex: #c4c4c4;
+  --shadow-raised: none;
+  --shadow-docked: none;
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --radius: 4px;
+  --radius-sm: 4px;
+  --radius-lg: 6px;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-body: 14px;
+  --font-size-card-title: 17px;
+  --font-weight-card-title: 800;
+  --line-height-body: 1.45;
+  --container-width: 1180px;
+  --container-padding: 14px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --container-padding: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --container-padding: 24px;
+  }
+}

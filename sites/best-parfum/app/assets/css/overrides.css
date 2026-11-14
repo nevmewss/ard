@@ -1,0 +1,762 @@
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('../fonts/playfair-display-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/noto-serif-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/noto-serif-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html.site-best-parfum {
+  --onyx: #070605;
+  --gold: #d4ae64;
+  --gold-light: #f3dea6;
+  --gold-line: #d8bd82;
+  --gold-hairline: rgba(186, 146, 72, 0.4);
+  --gold-metal: linear-gradient(100deg, #8a5a1c 0%, #f5dc9c 22%, #b3823a 48%, #f3d894 74%, #8a5a1c 100%);
+  --gold-text: linear-gradient(180deg, #fcecbd 0%, #e4c071 48%, #ad7c34 100%);
+  --bronze: #8b5e22;
+  --cream: #f4efe6;
+  --cream-card: #faf7f1;
+  --cream-deep: #f1e9dc;
+  --ink: #15110d;
+  --red: #c62828;
+  --error: #b3261e;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Noto Serif', Georgia, serif;
+  --silk:
+    radial-gradient(60% 55% at 88% 8%, rgba(201, 160, 90, 0.16), transparent 70%),
+    linear-gradient(
+      125deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.06) 30%,
+      transparent 39%,
+      rgba(255, 255, 255, 0.035) 54%,
+      transparent 62%,
+      rgba(255, 255, 255, 0.05) 78%,
+      transparent 88%
+    ),
+    linear-gradient(170deg, #15120f 0%, var(--onyx) 55%, #0f0c09 100%);
+  --black-gloss: linear-gradient(180deg, #2c2824 0%, #0b0908 55%, #050404 100%);
+  --lotus-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='0' x2='86'%3E%3Cstop offset='0' stop-color='%23d4ae64' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23d4ae64'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='200' x2='114'%3E%3Cstop offset='0' stop-color='%23d4ae64' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23d4ae64'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 13H86' stroke='url(%23l)' stroke-width='.8'/%3E%3Cpath d='M114 13H200' stroke='url(%23r)' stroke-width='.8'/%3E%3Cg fill='none' stroke='%23d4ae64' stroke-width='.9' stroke-linejoin='round'%3E%3Cpath d='M100 3c3.6 3.4 3.6 7.8 0 11.2c-3.6-3.4-3.6-7.8 0-11.2z'/%3E%3Cpath d='M100 14.2c-5-.6-8.4-3.8-9.2-8.2c4.7.6 7.9 4 9.2 8.2z'/%3E%3Cpath d='M100 14.2c5-.6 8.4-3.8 9.2-8.2c-4.7.6-7.9 4-9.2 8.2z'/%3E%3Cpath d='M100 14.2c-6.3 1.1-11.1-.3-13.9-3.9c5-1 9.9.6 13.9 3.9z'/%3E%3Cpath d='M100 14.2c6.3 1.1 11.1-.3 13.9-3.9c-5-1-9.9.6-13.9 3.9z'/%3E%3C/g%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='black' stroke-width='2.4'/%3E%3Cpath d='M15.5 15.5 21 21' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+
+  --color-bg: var(--cream-card);
+  --color-bg-soft: var(--cream-deep);
+  --color-text: var(--ink);
+  --color-text-muted: #7c7064;
+  --color-line: #e7dcc8;
+  --color-line-strong: #d4c09a;
+  --color-accent: var(--bronze);
+  --color-accent-hover: #6b4615;
+  --color-selected: var(--onyx);
+  --color-cta: var(--gold);
+  --color-secondary: var(--bronze);
+  --color-secondary-dark: #3a2a14;
+  --color-premium: var(--bronze);
+  --color-premium-soft: #f5e8c9;
+  --color-premium-star: var(--gold);
+  --color-backdrop: rgba(7, 6, 5, 0.62);
+  --color-action: var(--gold);
+  --color-action-hover: #c49b4d;
+  --color-action-text: var(--ink);
+  --color-action-line: rgba(255, 246, 220, 0.6);
+  --color-button-text: var(--ink);
+  --color-button-line: transparent;
+  --color-send: var(--onyx);
+  --color-send-text: var(--gold-light);
+  --color-send-line: var(--gold-line);
+  --color-filter: var(--onyx);
+  --color-filter-text: var(--gold-light);
+  --color-filter-line: var(--gold-line);
+  --color-cart: var(--onyx);
+  --color-cart-text: var(--gold-light);
+  --color-cart-line: var(--gold);
+  --color-gift-bg: var(--onyx);
+  --color-gift-text: #f5ecd8;
+  --color-gift-muted: #b8a88b;
+  --color-gift-accent: var(--gold);
+  --color-gift-close: rgba(255, 255, 255, 0.1);
+  --color-gift-line: var(--gold-line);
+  --color-inverse-bg: var(--onyx);
+  --color-inverse-text: #f5ecd8;
+  --color-inverse-muted: #a8987a;
+  --color-inverse-line: rgba(212, 174, 100, 0.22);
+  --color-section-divider: transparent;
+  --color-section-tile-line: var(--gold-line);
+  --section-gap: 6px;
+  --shadow-raised: 0 12px 26px -16px rgba(60, 40, 12, 0.45);
+  --shadow-docked: 0 -10px 24px rgba(60, 40, 12, 0.14);
+  --shadow-floating: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-card-title: 15.5px;
+  --font-weight-card-title: 600;
+}
+
+html.site-best-parfum body {
+  background: radial-gradient(120% 50% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%), var(--cream);
+  font-variant-numeric: lining-nums;
+}
+
+html.site-best-parfum .header-bar {
+  --color-bg: #110e0b;
+  --color-bg-soft: #2a2218;
+  --color-text: #f3ece0;
+  --color-text-muted: #a8987a;
+  --color-line: rgba(212, 174, 100, 0.16);
+  --color-line-strong: rgba(212, 174, 100, 0.34);
+  --color-accent: var(--gold);
+  --color-success: #5bd688;
+  padding-bottom: 18px;
+  background:
+    url('../images/dark-leaves-left.webp') left top / 120px auto no-repeat,
+    url('../images/dark-leaves-right.webp') right bottom / 190px auto no-repeat,
+    linear-gradient(180deg, transparent 70%, #2d251e 100%),
+    radial-gradient(70% 45% at 50% 0%, rgba(201, 160, 90, 0.14), transparent 75%),
+    linear-gradient(
+      125deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.05) 30%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.03) 58%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #3d332a 0%, #2d251e 100%);
+  border-bottom: 0;
+  color: var(--color-text);
+}
+
+html.site-best-parfum .header-brand__logo {
+  filter: drop-shadow(0 0 0.6px rgba(250, 226, 160, 0.9)) drop-shadow(0 0 14px rgba(212, 174, 100, 0.22));
+}
+
+html.site-best-parfum .header-addresses-item__pin {
+  color: var(--gold);
+}
+
+html.site-best-parfum .header-addresses-item-text__name {
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .search-picker-panel__item[aria-pressed='true'],
+html.site-best-parfum .search-picker-panel__item:hover {
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .search-picker__toggle,
+html.site-best-parfum .header-replace__toggle,
+html.site-best-parfum .header-director-copy__message,
+html.site-best-parfum .search-field {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+html.site-best-parfum .search-picker__toggle {
+  color: #f6eedd;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+html.site-best-parfum .search-picker__toggle:hover,
+html.site-best-parfum .search-picker__toggle[aria-expanded='true'] {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .header-replace__toggle,
+html.site-best-parfum .header-director-copy__message {
+  color: #f6eedd;
+  letter-spacing: 0.06em;
+}
+
+html.site-best-parfum .header-replace__toggle:hover,
+html.site-best-parfum .header-replace__toggle[aria-expanded='true'],
+html.site-best-parfum .header-director-copy__message:hover,
+html.site-best-parfum .header-director-copy__message[aria-expanded='true'] {
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .search-picker__toggle:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+html.site-best-parfum .footer-question-form-row__send {
+  background: var(--black-gloss);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+html.site-best-parfum .footer-question-form__error,
+html.site-best-parfum .checkout-fop-panel__error,
+html.site-best-parfum .checkout-wizard__error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+html.site-best-parfum .live-activity {
+  background: #2d251e;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+html.site-best-parfum .live-visitors,
+html.site-best-parfum .live-checkouts {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01) 60%), rgba(8, 7, 6, 0.92);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.25),
+    0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+html.site-best-parfum .live-visitors-text,
+html.site-best-parfum .live-checkouts {
+  color: #f3ece0;
+}
+
+html.site-best-parfum .live-checkouts {
+  font-weight: 500;
+}
+
+html.site-best-parfum .live-visitors-text__count,
+html.site-best-parfum .live-checkouts-text__count {
+  color: #f1d58f;
+}
+
+html.site-best-parfum .game-shell {
+  background: linear-gradient(180deg, var(--cream-card) 0%, var(--cream-deep) 100%);
+  border: 1px solid var(--gold-line);
+}
+
+html.site-best-parfum .home-page-block__title,
+html.site-best-parfum .section-page__title {
+  position: relative;
+  margin-right: calc(-1 * var(--container-padding));
+  margin-left: calc(-1 * var(--container-padding));
+  padding: 18px 58px 42px;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #e4c071;
+  font-family: var(--font-display);
+  font-size: clamp(14px, calc((100vw - 116px) / 14), 32px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  -webkit-text-fill-color: transparent;
+}
+
+html.site-best-parfum .home-page-block__title::before,
+html.site-best-parfum .section-page__title::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--lotus-rule) center bottom 10px / 290px 29px no-repeat,
+    var(--silk);
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline);
+  content: '';
+}
+
+html.site-best-parfum .home-page-block__title::after,
+html.site-best-parfum .section-page__title::after {
+  position: absolute;
+  top: calc(18px + 0.6em);
+  right: 12px;
+  left: 12px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent, var(--gold)) left / 40px 1px no-repeat,
+    linear-gradient(90deg, var(--gold), transparent) right / 40px 1px no-repeat;
+  content: '';
+}
+
+html.site-best-parfum .section-page__title {
+  font-size: clamp(19px, 5vw, 28px);
+}
+
+html.site-best-parfum .home-link {
+  font-weight: 700;
+}
+
+html.site-best-parfum .product-card {
+  background: linear-gradient(180deg, var(--cream-card) 0%, #f4eee4 100%);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 22px -16px rgba(60, 40, 12, 0.5);
+}
+
+html.site-best-parfum .product-card-image {
+  margin: 5px 5px 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 8px 14px -12px rgba(0, 0, 0, 0.4);
+}
+
+html.site-best-parfum .product-card-image__volume {
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: var(--black-gloss);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 8px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+html.site-best-parfum .product-card-image-badges {
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  flex-wrap: nowrap;
+}
+
+html.site-best-parfum .product-card-image-badges__badge {
+  padding: 4px 6px;
+  background: linear-gradient(180deg, #fff 0%, #f5f0e8 100%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.13);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}
+
+html.site-best-parfum .product-card-body__title {
+  font-family: var(--font-serif);
+  line-height: 1.25;
+}
+
+html.site-best-parfum .product-card-body__sku {
+  font-weight: 400;
+}
+
+html.site-best-parfum .product-card-body__notes::before {
+  display: inline-block;
+  width: 11px;
+  height: 13px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  background: currentColor;
+  -webkit-mask: var(--icon-pin) center / contain no-repeat;
+  mask: var(--icon-pin) center / contain no-repeat;
+  content: '';
+}
+
+html.site-best-parfum .product-card-body-volumes__option {
+  border-color: var(--gold-line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html.site-best-parfum .product-card-body-volumes__option[aria-pressed='true'] {
+  background: var(--black-gloss);
+  color: #fff;
+}
+
+html.site-best-parfum .product-card-body__price {
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+html.site-best-parfum .product-card-body-left__count,
+html.site-best-parfum .product-card-body-left__count.low {
+  background: var(--color-bg);
+  color: var(--red);
+}
+
+html.site-best-parfum .product-card-body__description-toggle {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  margin: 2px 4px 0;
+  padding: 8px 12px;
+  background: var(--black-gloss);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -6px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.site-best-parfum .product-card-body__description-toggle::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+html.site-best-parfum .product-card-body__description-toggle:hover,
+html.site-best-parfum .product-card-body__description-toggle[aria-expanded='true'] {
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .product-card-body__description-toggle[aria-expanded='true']::after {
+  transform: rotate(90deg);
+}
+
+html.site-best-parfum .product-card-body-description {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--gold-hairline);
+}
+
+html.site-best-parfum .product-card-body-important {
+  border-color: var(--gold-hairline);
+}
+
+html.site-best-parfum .product-card-body-important__title {
+  color: var(--bronze);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+html.site-best-parfum .product-card-body__buy {
+  border-radius: 999px;
+  outline: none;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+html.site-best-parfum .product-card-body__buy,
+html.site-best-parfum .cart-contents-actions__checkout,
+html.site-best-parfum .checkout-wizard-step__next,
+html.site-best-parfum .order-thanks-card__button,
+html.site-best-parfum .game-gift-card__to-cart,
+html.site-best-parfum .order-failure-card__retry {
+  background: linear-gradient(180deg, #f3dca2 0%, var(--gold) 48%, #ad803a 100%);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.85),
+    inset 0 -2px 4px rgba(90, 60, 15, 0.25),
+    0 10px 18px -10px rgba(120, 80, 20, 0.7);
+}
+
+html.site-best-parfum .product-card-body__buy:hover {
+  background: linear-gradient(180deg, #f6e3b2 0%, #dcb870 48%, #b3863f 100%);
+}
+
+html.site-best-parfum .product-card-body__buy:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+html.site-best-parfum .cart-modal-dialog__title,
+html.site-best-parfum .checkout-wizard-step__title,
+html.site-best-parfum .checkout-wizard-step-order__title,
+html.site-best-parfum .order-thanks-card__title,
+html.site-best-parfum .order-failure-card__title,
+html.site-best-parfum .game-gift-card__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+html.site-best-parfum .cart-contents-actions__continue,
+html.site-best-parfum .cart-contents-actions__checkout {
+  border-radius: 999px;
+}
+
+html.site-best-parfum .cart-contents-actions__continue {
+  border-color: var(--gold-line);
+  color: var(--bronze);
+}
+
+html.site-best-parfum .checkout-wizard-step__next,
+html.site-best-parfum .order-thanks-card__button,
+html.site-best-parfum .game-gift-card__to-cart,
+html.site-best-parfum .order-failure-card__link,
+html.site-best-parfum .order-failure-card__retry,
+html.site-best-parfum .cart-line-info-controls__remove,
+html.site-best-parfum .checkout-fop-panel-requisite__copy,
+html.site-best-parfum .checkout-fop-panel-attach__button {
+  border-radius: 999px;
+  outline: none;
+}
+
+html.site-best-parfum .checkout-wizard-step__next.confirm,
+html.site-best-parfum .order-failure-card__link:not(.viber) {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 18px -10px rgba(0, 0, 0, 0.7);
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .order-failure-card__retry {
+  color: var(--ink);
+}
+
+html.site-best-parfum .order-failure {
+  background: rgba(7, 6, 5, 0.9);
+}
+
+html.site-best-parfum .order-failure-card {
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+}
+
+html.site-best-parfum .checkout-fop-panel {
+  background: #fffdf8;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+}
+
+html.site-best-parfum .checkout-fop-panel-requisite {
+  border-color: var(--color-line-strong);
+}
+
+html.site-best-parfum .checkout-fop-panel-requisite__copy {
+  border-color: var(--gold-line);
+}
+
+html.site-best-parfum .checkout-wizard-step-field__input,
+html.site-best-parfum .checkout-delivery-field__input,
+html.site-best-parfum .cart-line-info-controls__quantity {
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+html.site-best-parfum .bottom-menu {
+  background: linear-gradient(180deg, #f8f4ed 0%, #efe8dc 100%);
+  border-top: 1px solid var(--gold-hairline);
+}
+
+html.site-best-parfum .search-field:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(212, 174, 100, 0.3),
+    0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+html.site-best-parfum .search-field__icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  background: var(--gold);
+  -webkit-mask: var(--icon-search) center / contain no-repeat;
+  mask: var(--icon-search) center / contain no-repeat;
+  font-size: 0;
+  transform: none;
+}
+
+html.site-best-parfum .search-field__input {
+  background: transparent;
+  color: #f6eedd;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+html.site-best-parfum .search-field__input::placeholder {
+  color: #f1e8d6;
+  font-size: clamp(11px, 3.1vw, 15px);
+  letter-spacing: 0.07em;
+}
+
+html.site-best-parfum .search-field__clear {
+  color: var(--gold-light);
+}
+
+html.site-best-parfum .bottom-menu-sections {
+  padding: 0 8px 8px;
+}
+
+html.site-best-parfum .bottom-menu-sections-link {
+  overflow: hidden;
+  background: linear-gradient(180deg, #faf7f2 0%, #f2ece2 100%);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1px var(--gold-line),
+    0 4px 10px -6px rgba(60, 40, 12, 0.35);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.site-best-parfum .bottom-menu-sections-link:hover,
+html.site-best-parfum .bottom-menu-sections-link:focus-visible {
+  background: var(--cream-card);
+}
+
+html.site-best-parfum .bottom-menu-sections-link.active {
+  font-weight: 600;
+}
+
+html.site-best-parfum .bottom-menu-sections-link.active::after {
+  background: var(--gold);
+}
+
+html.site-best-parfum .bottom-menu-sections-link::before {
+  box-shadow:
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+html.site-best-parfum .bottom-menu-sections-link:nth-child(4)::before,
+html.site-best-parfum .bottom-menu-sections-link:nth-child(5)::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  content: '';
+}
+
+html.site-best-parfum .bottom-menu-sections-link:nth-child(4)::before {
+  background: #d9a94e;
+}
+
+html.site-best-parfum .bottom-menu-sections-link:nth-child(5)::before {
+  background: #9b6fd6;
+}
+
+html.site-best-parfum .cart-button {
+  background: var(--black-gloss);
+  box-shadow:
+    0 0 0 1.5px var(--gold),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-floating);
+}
+
+html.site-best-parfum .cart-button__badge {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+html.site-best-parfum .cart-button__badge.empty {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f5ecd8;
+}
+
+html.site-best-parfum .site-footer {
+  background: var(--silk);
+}
+
+html.site-best-parfum .site-footer-box {
+  border-color: var(--gold-hairline);
+}
+
+html.site-best-parfum .site-footer-column__heading {
+  color: #ead08f;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  html.site-best-parfum .header-bar {
+    background-position:
+      left top,
+      right top 150px,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  html.site-best-parfum .home-page-block__title,
+  html.site-best-parfum .section-page__title {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  html.site-best-parfum .home-page-block__title::before,
+  html.site-best-parfum .section-page__title::before {
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  html.site-best-parfum .home-page-block__title::after,
+  html.site-best-parfum .section-page__title::after {
+    right: 18%;
+    left: 18%;
+  }
+}
+
+html.site-best-parfum {
+  --cabinet-bg: var(--cream);
+  --cabinet-top-bg: var(--silk);
+  --cabinet-top-text: #f5ecd8;
+  --cabinet-top-muted: #a8987a;
+  --cabinet-plate-bg: rgba(255, 255, 255, 0.04);
+  --cabinet-plate-line: var(--gold-hairline);
+  --cabinet-plate-radius: var(--radius);
+  --cabinet-mark: var(--bronze);
+  --cabinet-frame: var(--gold);
+  --cabinet-frame-text: var(--ink);
+  --cabinet-cta-bg: var(--black-gloss);
+  --cabinet-cta-text: var(--gold-light);
+  --cabinet-cta-line: var(--gold);
+  --cabinet-cta-radius: 999px;
+  --cabinet-cta-glow: var(--gold);
+  --cabinet-avatar-bg: var(--gold-metal);
+  --cabinet-avatar-text: var(--ink);
+  --cabinet-brand-font: var(--font-display);
+  --cabinet-brand-color: #ead08f;
+  --cabinet-brand-weight: 600;
+  --cabinet-brand-spacing: 0.04em;
+}

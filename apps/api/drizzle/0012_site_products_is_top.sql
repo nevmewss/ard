@@ -1,0 +1,1 @@
+ALTER TABLE "site_products" ADD COLUMN "is_top" boolean;

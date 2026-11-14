@@ -1,0 +1,39 @@
+api.storeforge.link {
+	encode zstd gzip
+
+	handle /health {
+		reverse_proxy 127.0.0.1:8080
+	}
+
+	# Заявки живут по пути, а не на корне: на этом же имени будет api платформы.
+	handle_path /gateway* {
+		reverse_proxy 127.0.0.1:8080 {
+			# Витрина сдаётся на 15-й секунде и показывает покупателю красный
+			# экран. Прокси обязан отпустить раньше, иначе запрос висит уже
+			# после того, как ответ никому не нужен.
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 12s
+			}
+		}
+	}
+
+	# Шлюз любой POST без проекта шлёт в группу как заявку, поэтому чужие пути
+	# до него не доходят: сканеры так давали мусорные заявки.
+	handle {
+		respond 404
+	}
+
+	request_body {
+		# Скриншот оплаты на ФОП приходит картинкой в base64 в теле заявки.
+		max_size 10MB
+	}
+
+	log {
+		output file /var/log/caddy/gateway.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}

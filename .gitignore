@@ -1,0 +1,16 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+apps/api/storage/
+/env/
+gateway/*/config.local*
+*.log
+!gateway/gateway/выкаты.log

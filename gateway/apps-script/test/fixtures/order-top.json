@@ -1,0 +1,28 @@
+{
+  "about": "заказ с top-parfum: свой счётчик номеров, поле project вместо темы",
+  "payload": {
+    "source": "https://top-parfum.shop/?utm_source=tiktok&utm_medium=cpc",
+    "type": "order",
+    "project": "TOP PARFUM",
+    "site": "top-parfum.shop",
+    "subject": "TOP PARFUM — Замовлення",
+    "name": "Ігор",
+    "surname": "",
+    "phone": "0671234567",
+    "city": "Харків",
+    "warehouse": "Відділення №3: просп. Науки, 14",
+    "comment": "",
+    "premiumSet": "Ні",
+    "fop": "Оплата на ФОП - Ні",
+    "fopDiscount": "",
+    "items": "77",
+    "total": "320 грн",
+    "context": "",
+    "transaction_id": "TOP-BASIC",
+    "attribution": {
+      "utm_source": "tiktok",
+      "utm_medium": "cpc",
+      "ttclid": "E.C.P.abc123"
+    }
+  }
+}

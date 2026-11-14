@@ -1,0 +1,46 @@
+{
+  "about": "заказ для OpenCart: три флакона, без набора и ФОП, суммы сходятся",
+  "payload": {
+    "type": "order",
+    "env": "test",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "Тест Опенкарт",
+    "surname": "",
+    "phone": "0631112233",
+    "city": "Київ",
+    "warehouse": "Відділення №1: вул. Хрещатик, 1",
+    "comment": "",
+    "premiumSet": "Ні",
+    "fop": "Оплата на ФОП - Ні",
+    "fopDiscount": "",
+    "items": "213, 378, 227",
+    "fees": "Флакон: 3 × 11 = 33 грн; Спрей: 3 × 11 = 33 грн; Пакування: 23 грн",
+    "total": "668 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "transaction_id": "LUX-OC-TEST-1",
+    "value": 668,
+    "currency": "UAH",
+    "ecommerceItems": [
+      {
+        "item_id": "213",
+        "item_name": "Парфуми №213",
+        "price": 193,
+        "quantity": 1
+      },
+      {
+        "item_id": "378",
+        "item_name": "Парфуми №378",
+        "price": 193,
+        "quantity": 1
+      },
+      {
+        "item_id": "227",
+        "item_name": "Парфуми №227",
+        "price": 193,
+        "quantity": 1
+      }
+    ],
+    "attribution": {}
+  }
+}

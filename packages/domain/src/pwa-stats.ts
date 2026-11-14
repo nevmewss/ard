@@ -1,0 +1,33 @@
+import type { PwaPlatform } from './pwa.ts'
+
+export type PwaCounts = {
+  pressed: number
+  inapp: number
+  installed: number
+  opened: number
+  registered: number
+  granted: number
+  denied: number
+  unanswered: number
+}
+
+export type PwaDevice = 'phone' | 'computer'
+
+// the storefront sets platform from the user agent, a phone is android or ios, anything else is a computer
+export const pwaDeviceOf = (platform: PwaPlatform): PwaDevice => (platform === 'other' ? 'computer' : 'phone')
+
+export type PwaShares = { granted: number | null; denied: number | null; unanswered: number | null }
+
+// one decimal, null when nobody registered in the period
+export function pwaPercent(part: number, whole: number): number | null {
+  return whole === 0 ? null : Math.round((part * 1000) / whole) / 10
+}
+
+// the shares are taken of the registered devices, 200 registered, 120 granted, 30 denied, 50 unanswered give 60.0, 15.0, 25.0
+export function pwaShares(counts: Pick<PwaCounts, 'registered' | 'granted' | 'denied' | 'unanswered'>): PwaShares {
+  return {
+    granted: pwaPercent(counts.granted, counts.registered),
+    denied: pwaPercent(counts.denied, counts.registered),
+    unanswered: pwaPercent(counts.unanswered, counts.registered),
+  }
+}

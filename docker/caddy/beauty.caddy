@@ -1,0 +1,16 @@
+beauty-parfum.shop {
+	encode zstd gzip
+	import upstream 3100
+
+	log {
+		output file /var/log/caddy/beauty.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.beauty-parfum.shop {
+	redir https://beauty-parfum.shop{uri} permanent
+}
