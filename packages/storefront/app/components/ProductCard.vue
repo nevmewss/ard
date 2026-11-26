@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { CatalogProduct } from '@limans/contracts/catalog'
+import { addAromaGroupIcons } from '@limans/domain/aroma-group-icons'
 import { discountPercent } from '@limans/domain/old-price'
 import { FEE_FREE_SECTION } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
 import { volumePair } from '@limans/domain/search'
+import { cardLabelText } from '@limans/domain/site-settings'
 import { isLeftLow } from '@limans/domain/stock-left'
 
 const TICKER_LEFT = 2
@@ -39,24 +41,31 @@ const oldPrice = computed(() => {
   return promo.value ? shown.value.price : (oldPriceOf?.(shown.value) ?? null)
 })
 const discount = computed(() => (oldPrice.value === null ? null : discountPercent(price.value, oldPrice.value)))
-const { number } = useSettings()
+const { number, text, list } = useSettings()
 const { add } = useCart()
 const cart = useCartStore()
 const isInCart = computed(() => cart.items.some(item => item.sku === shown.value.sku))
 const isDescriptionOpen = ref(false)
 // a set is not one perfume, so the perfume claims (longevity, oils, similarity to the original) and the fake sold / left counters do not apply
 const isSet = computed(() => shown.value.section === FEE_FREE_SECTION)
+const customLabel = computed(() =>
+  cardLabelText(text('labels.custom'), list('labels.customSections'), shown.value.section)
+)
+const volumeLabel = computed(() =>
+  cardLabelText(text('labels.volume'), list('labels.volumeSections'), shown.value.section, shown.value.volumeMl)
+)
 const badges = computed(() => {
   if (isSet.value) {
     return []
   }
-  const longevity = number('description.longevity')
-  const oils = number('description.oils')
+  const { section } = shown.value
   return [
-    longevity === null ? '' : card.badges.longevity.replace('{value}', String(longevity)),
-    oils === null ? '' : card.badges.oils.replace('{value}', String(oils)),
-  ].filter(Boolean)
+    cardLabelText(text('labels.longevity'), list('labels.longevitySections'), section, number('description.longevity')),
+    cardLabelText(text('labels.oils'), list('labels.oilsSections'), section, number('description.oils')),
+  ].filter(label => label !== null)
 })
+const inCartShown = computed(() => Boolean(card.inCart) && isInCart.value)
+const shownDescription = computed(() => addAromaGroupIcons(shown.value.descriptionHtml))
 
 function shownItem() {
   return { sku: shown.value.sku, title: title.value, price: price.value, quantity: 1 }
@@ -104,15 +113,28 @@ function buy() {
         {{ card.inCart.label }}
       </span>
       <span
-        v-if="shown.volumeMl"
+        v-if="customLabel"
+        :class="[
+          'product-card-image__custom',
+          {
+            'after-discount': discount && !inCartShown,
+            'after-in-cart': inCartShown && !discount,
+            'after-both': discount && inCartShown,
+          },
+        ]"
+      >
+        {{ customLabel }}
+      </span>
+      <span
+        v-if="volumeLabel"
         class="product-card-image__volume"
       >
-        {{ shown.volumeMl }} мл
+        {{ volumeLabel }}
       </span>
       <div class="product-card-image-badges">
         <span
-          v-for="badge in badges"
-          :key="badge"
+          v-for="(badge, index) in badges"
+          :key="index"
           class="product-card-image-badges__badge"
         >
           {{ badge }}
@@ -161,7 +183,7 @@ function buy() {
       <div
         v-if="isDescriptionOpen"
         class="product-card-body-description"
-        v-html="shown.descriptionHtml"
+        v-html="shownDescription"
       />
       <!-- eslint-enable vue/no-v-html -->
       <div
@@ -275,6 +297,40 @@ function buy() {
 
 .product-card-image__in-cart.lowered {
   top: 50px;
+}
+
+.product-card-image__custom {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  max-width: calc(100% - 70px);
+  padding: 3px 6px;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: var(--color-text);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 1.1;
+}
+
+/* the left top corner holds the discount circle and the in-cart tag, the custom label stands under them */
+.after-in-cart {
+  top: 32px;
+}
+
+.after-discount {
+  top: 50px;
+}
+
+.after-both {
+  top: 76px;
+}
+
+/* the "watching" badge of the brand hangs over the same corner */
+.product-card:has(.card-watching) .product-card-image__custom {
+  margin-top: 34px;
 }
 
 .product-card-image__volume {

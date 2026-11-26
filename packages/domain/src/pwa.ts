@@ -12,11 +12,14 @@ export const PWA_EVENT_KINDS = [
   'inapp_hint',
 ] as const
 export const PWA_PERMISSIONS = ['default', 'granted', 'denied'] as const
+// "declined" is the "Ні" of our own window, the browser never reports it
+export const PWA_PUSH_STATES = [...PWA_PERMISSIONS, 'declined'] as const
 export const PWA_INSTALL_PLACES = ['top', 'bottom'] as const
 
 export type PwaPlatform = (typeof PWA_PLATFORMS)[number]
 export type PwaEventKind = (typeof PWA_EVENT_KINDS)[number]
 export type PwaPermission = (typeof PWA_PERMISSIONS)[number]
+export type PwaPushState = (typeof PWA_PUSH_STATES)[number]
 export type PwaInstallPlace = (typeof PWA_INSTALL_PLACES)[number]
 
 export const pwaEventSchema = z.object({
@@ -41,7 +44,7 @@ export const pwaRegisterSchema = z.object({
 
 export const pwaPermissionSchema = z.object({
   browserId: z.uuid(),
-  permission: z.enum(PWA_PERMISSIONS),
+  permission: z.enum(PWA_PUSH_STATES),
 })
 
 export const pwaPushOpenSchema = z.object({

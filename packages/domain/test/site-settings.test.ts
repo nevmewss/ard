@@ -66,6 +66,19 @@ function commonSettings(): Record<SettingKey, SettingValue> {
     'cart.fopCard': '5408810041856260',
     'description.oils': 35,
     'description.longevity': 28,
+    'labels.custom': '',
+    'labels.customSections': [],
+    'labels.volume': '{число} мл',
+    'labels.volumeSections': [],
+    'labels.longevity': 'Стійкість {число} год',
+    'labels.longevitySections': [],
+    'labels.oils': '{число}% масел',
+    'labels.oilsSections': [],
+    'labels.menuWomen': 'Від 139 грн',
+    'labels.menuMen': 'Від 136 грн',
+    'labels.menuUnisex': 'Від 137 грн',
+    'labels.menuMini': 'Від 29 грн',
+    'labels.menuMini10': 'Від 45 грн',
     'sale.timerMinutes': 10,
     'pixels.meta': ['1104238154433554'],
     'pixels.tiktok': ['DAHF0DRC77U250DBOL5G'],
@@ -81,13 +94,13 @@ function distinctAddresses(count: number) {
 }
 
 describe('SS-1 registry', () => {
-  test('SS-1 the registry lists exactly thirty entries in screen order with group, kind, label, scope and optional', () => {
+  test('SS-1 the registry lists exactly forty-three entries in screen order with group, kind, label, scope and optional', () => {
     const withoutHints = SETTINGS.map(setting => {
       const { hint: _hint, ...rest } = setting
       return rest
     })
     const site = { scope: 'site', optional: true } as const
-    expect(withoutHints).toHaveLength(30)
+    expect(withoutHints).toHaveLength(43)
     expect(withoutHints.filter(setting => setting.group === 'pixels').sort((a, b) => (a.key < b.key ? -1 : 1))).toEqual(
       [
         { key: 'pixels.gtm', group: 'pixels', kind: 'gtmContainers', label: 'Google Tag Manager', ...site },
@@ -134,6 +147,43 @@ describe('SS-1 registry', () => {
         label: 'Стойкость, часов',
         scope: 'site',
       },
+      { key: 'labels.custom', group: 'labels', kind: 'label', label: 'Свій текст', scope: 'both' },
+      {
+        key: 'labels.customSections',
+        group: 'labels',
+        kind: 'sections',
+        label: 'Свій текст, разделы',
+        scope: 'both',
+      },
+      { key: 'labels.volume', group: 'labels', kind: 'label', label: "Об'єм", scope: 'both' },
+      {
+        key: 'labels.volumeSections',
+        group: 'labels',
+        kind: 'sections',
+        label: "Об'єм, разделы",
+        scope: 'both',
+      },
+      { key: 'labels.longevity', group: 'labels', kind: 'label', label: 'Стійкість', scope: 'both' },
+      {
+        key: 'labels.longevitySections',
+        group: 'labels',
+        kind: 'sections',
+        label: 'Стійкість, разделы',
+        scope: 'both',
+      },
+      { key: 'labels.oils', group: 'labels', kind: 'label', label: 'Масла', scope: 'both' },
+      {
+        key: 'labels.oilsSections',
+        group: 'labels',
+        kind: 'sections',
+        label: 'Масла, разделы',
+        scope: 'both',
+      },
+      { key: 'labels.menuWomen', group: 'labels', kind: 'label', label: 'Нижнє меню, женские', ...site },
+      { key: 'labels.menuMen', group: 'labels', kind: 'label', label: 'Нижнє меню, мужские', ...site },
+      { key: 'labels.menuUnisex', group: 'labels', kind: 'label', label: 'Нижнє меню, унисекс', ...site },
+      { key: 'labels.menuMini', group: 'labels', kind: 'label', label: 'Нижнє меню, 5 мл', ...site },
+      { key: 'labels.menuMini10', group: 'labels', kind: 'label', label: 'Нижнє меню, 10 мл', ...site },
       {
         key: 'sale.timerMinutes',
         group: 'sale',
@@ -144,12 +194,12 @@ describe('SS-1 registry', () => {
     ])
   })
 
-  test('SS-1 scope counts are sixteen site, eight common and six both', () => {
+  test('SS-1 scope counts are twenty-one site, eight common and fourteen both', () => {
     const count = (scope: string) => SETTINGS.filter(setting => setting.scope === scope).length
-    expect([count('site'), count('common'), count('both')]).toEqual([16, 8, 6])
+    expect([count('site'), count('common'), count('both')]).toEqual([21, 8, 14])
   })
 
-  test('SS-1 optional is on exactly thirteen entries, the eight counters, the addresses, the sale timer and the three pixel lists', () => {
+  test('SS-1 optional is on exactly eighteen entries, the eight counters, the addresses, the five bottom menu prices, the sale timer and the three pixel lists', () => {
     const optionalKeys = SETTINGS.filter(setting => setting.optional === true).map(setting => setting.key)
     expect(optionalKeys.filter(key => !PIXEL_KEYS.includes(key as (typeof PIXEL_KEYS)[number]))).toEqual([
       'home.visitors',
@@ -161,6 +211,11 @@ describe('SS-1 registry', () => {
       'card.watchingTop',
       'card.watchingRegular',
       'contacts.addresses',
+      'labels.menuWomen',
+      'labels.menuMen',
+      'labels.menuUnisex',
+      'labels.menuMini',
+      'labels.menuMini10',
       'sale.timerMinutes',
     ])
     expect(optionalKeys.filter(key => PIXEL_KEYS.includes(key as (typeof PIXEL_KEYS)[number])).sort()).toEqual([
@@ -181,7 +236,7 @@ describe('SS-1 registry', () => {
 
   test('SS-1 no key repeats', () => {
     const keys = SETTINGS.map(setting => setting.key)
-    expect(new Set(keys).size).toBe(30)
+    expect(new Set(keys).size).toBe(43)
   })
 
   test('SS-3 RANGE_MAX is one million', () => {
@@ -227,7 +282,7 @@ describe('SS-2 isSettingKey', () => {
   })
 
   test('SS-2 every registry key is recognised', () => {
-    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(30).fill(true))
+    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(43).fill(true))
   })
 })
 
@@ -291,9 +346,15 @@ const SITE_ONLY_KEYS: SettingKey[] = [
   'cart.setPrice',
   'description.oils',
   'description.longevity',
+  'labels.menuWomen',
+  'labels.menuMen',
+  'labels.menuUnisex',
+  'labels.menuMini',
+  'labels.menuMini10',
   'sale.timerMinutes',
   'pixels.meta',
   'pixels.tiktok',
+  'pixels.gtm',
 ]
 const COMMON_AND_BOTH_KEYS: SettingKey[] = [
   'contacts.phone1',
@@ -310,6 +371,14 @@ const COMMON_AND_BOTH_KEYS: SettingKey[] = [
   'cart.fopIban',
   'cart.fopTaxId',
   'cart.fopCard',
+  'labels.custom',
+  'labels.customSections',
+  'labels.volume',
+  'labels.volumeSections',
+  'labels.longevity',
+  'labels.longevitySections',
+  'labels.oils',
+  'labels.oilsSections',
 ]
 
 function commonWithoutSiteKeys() {
@@ -334,7 +403,7 @@ function ownSiteValues(): Partial<Record<SettingKey, SettingValue>> {
 }
 
 describe('SS-20 resolveSettings', () => {
-  test('SS-20 empty own gives exactly the fourteen common and both keys and none of the fifteen site keys', () => {
+  test('SS-20 empty own gives exactly the twenty-two common and both keys and none of the twenty-one site keys', () => {
     const result = resolveSettings(commonSettings(), {})
     expect(Object.keys(result).sort()).toEqual([...COMMON_AND_BOTH_KEYS].sort())
     for (const key of SITE_ONLY_KEYS) {
@@ -346,14 +415,14 @@ describe('SS-20 resolveSettings', () => {
   test('SS-20 one own site key gives only itself among the site keys', () => {
     const result = resolveSettings(commonSettings(), { 'home.visitors': { min: 803, max: 842 } })
     expect(result['home.visitors']).toEqual({ min: 803, max: 842 })
-    expect(Object.keys(result)).toHaveLength(15)
+    expect(Object.keys(result)).toHaveLength(23)
     expect(Object.hasOwn(result, 'home.checkouts')).toBe(false)
     expect(result['contacts.phone1']).toBe('+38 063 581 84 20')
   })
 
-  test('SS-20 a live-shaped input gives the fourteen shared keys plus the eleven own site keys', () => {
+  test('SS-20 a live-shaped input gives the twenty-two shared keys plus the eleven own site keys', () => {
     const result = resolveSettings(commonWithoutSiteKeys(), ownSiteValues())
-    expect(Object.keys(result)).toHaveLength(25)
+    expect(Object.keys(result)).toHaveLength(33)
     expect(result['sale.timerMinutes']).toBe(15)
     expect(result['cart.setPrice']).toBe(139)
     expect(result['description.longevity']).toBe(30)
@@ -403,7 +472,7 @@ describe('SS-20 resolveSettings', () => {
     const result = resolveSettings(common, {})
     expect(Object.hasOwn(result, 'contacts.viber')).toBe(false)
     expect(Object.hasOwn(result, 'contacts.hours')).toBe(false)
-    expect(Object.keys(result)).toHaveLength(12)
+    expect(Object.keys(result)).toHaveLength(20)
   })
 
   test('SS-20 properties that are not registry keys never reach the result', () => {
@@ -413,7 +482,7 @@ describe('SS-20 resolveSettings', () => {
     )
     expect(Object.hasOwn(result, 'card.watchingOn')).toBe(false)
     expect(Object.hasOwn(result, 'home.nothing')).toBe(false)
-    expect(Object.keys(result)).toHaveLength(14)
+    expect(Object.keys(result)).toHaveLength(22)
   })
 
   test('SS-20 inputs are not modified', () => {
@@ -444,7 +513,7 @@ describe('SS-19 missingSettings', () => {
     expect(missingSettings(resolved)).toEqual(['cart.setPrice'])
   })
 
-  test('SS-19 an empty object names the seventeen required keys in registry order', () => {
+  test('SS-19 an empty object names the twenty-five required keys in registry order', () => {
     expect(missingSettings({})).toEqual([
       'contacts.phone1',
       'contacts.phone2',
@@ -463,6 +532,14 @@ describe('SS-19 missingSettings', () => {
       'cart.fopCard',
       'description.oils',
       'description.longevity',
+      'labels.custom',
+      'labels.customSections',
+      'labels.volume',
+      'labels.volumeSections',
+      'labels.longevity',
+      'labels.longevitySections',
+      'labels.oils',
+      'labels.oilsSections',
     ])
   })
 })

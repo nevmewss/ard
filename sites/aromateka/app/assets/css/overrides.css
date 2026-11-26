@@ -307,7 +307,8 @@ html.site-aromateka .product-card-image-badges {
   flex-wrap: nowrap;
 }
 
-html.site-aromateka .product-card-image-badges__badge {
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
   padding: 4px 6px;
   background: linear-gradient(180deg, #fff 0%, #f5f0e8 100%);
   border: 1px solid rgba(0, 0, 0, 0.07);
@@ -806,7 +807,8 @@ html.site-aromateka .product-card-image__volume {
   color: var(--v-dark-text);
 }
 
-html.site-aromateka .product-card-image-badges__badge {
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
   background: var(--v-badge-bg);
   border-color: var(--v-card-line);
   box-shadow: none;
@@ -1214,7 +1216,8 @@ html.site-aromateka .product-card .product-card-body-important-list__item {
   line-height: 1.35;
 }
 
-html.site-aromateka .product-card-image-badges__badge {
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
   border-color: transparent;
   color: #4a4a4a;
   font-size: 10px;
@@ -1314,7 +1317,8 @@ html.site-aromateka .product-card .product-card-body__description-toggle {
 }
 
 html.site-aromateka .product-card .product-card-body-important__title,
-html.site-aromateka .product-card-image-badges__badge {
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
   font-size: 11px;
 }
 
@@ -2494,7 +2498,8 @@ html.site-aromateka .product-card-image__in-cart {
   color: var(--y);
 }
 
-html.site-aromateka .product-card-image-badges__badge {
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
   padding: 3px 6px;
   background: var(--y);
   border: 0;
@@ -2891,6 +2896,10 @@ html.site-aromateka .product-card-image__discount {
 html.site-aromateka .product-card-image__in-cart {
   right: 8px;
   left: auto;
+}
+
+html.site-aromateka .product-card-image__custom {
+  top: 37px;
 }
 
 html.site-aromateka .product-card-image-badges {
@@ -3578,6 +3587,7 @@ html.site-aromateka .product-card::after {
 
 html.site-aromateka .product-card .product-card-image__volume,
 html.site-aromateka .product-card .product-card-image-badges__badge,
+html.site-aromateka .product-card .product-card-image__custom,
 html.site-aromateka .product-card .product-card-body-left__count,
 html.site-aromateka .product-card .product-card-body-left__count.low {
   background: #fff;

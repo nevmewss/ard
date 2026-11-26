@@ -2212,11 +2212,11 @@ check('нет токена партнёра при включённом руби
   assert(script.logs.error.length > 0, 'молчать тут нельзя, рубильник включён а отправить нечем');
 });
 
-check('GF-8 doGet отдаёт версию 49 - заказ без следа рекламы с PRYAMO', () => {
+check('GF-8 doGet отдаёт версию 51 - заказ без следа рекламы с PRYAMO', () => {
   const script = loadScript({ properties: PARTNER });
   const ответ = JSON.parse(script.sandbox.doGet().getContent());
 
-  assertEqual(ответ.version, 49, 'версия поднимается тем же коммитом, что и правка');
+  assertEqual(ответ.version, 51, 'версия поднимается тем же коммитом, что и правка');
 });
 
 /* ------------------------------------------------------------------ */
@@ -3326,6 +3326,237 @@ check('GIFT-INT тело OpenCart для товара и CABINET-GIFT-10ML це�
     referer: 'missing',
     options: { bottle: 11, spray: 11, pack: 23, wheel_prize: 1 },
     total: 205
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* LIMANS: «Заміна аромату» уходит в OpenCart сообщением (версия 50)    */
+/* ------------------------------------------------------------------ */
+
+const LIMANS_MESSAGE_URL = 'https://crm.limans.shop/index.php?route=extension/order/tilda_order/message';
+
+function limansProps(extra) {
+  return Object.assign({}, PARTNER, {
+    OPENCART_ORDER_URL: 'https://crm.limans.shop/index.php?route=extension/order/tilda_order/create',
+    OPENCART_TOKEN: 'oc-token',
+    OPENCART_ENABLED_LIMANS: 'on'
+  }, extra || {});
+}
+
+function limansAroma(extra) {
+  return Object.assign({
+    type: 'callback',
+    subject: 'LIMANS — Заміна аромату',
+    name: 'Світлана',
+    phone: '+380968251712',
+    project: 'LIMANS',
+    source: 'https://limans.shop/'
+  }, extra || {});
+}
+
+/**
+ * Скрипт, у которого запросы в OpenCart (crm.limans.shop) отвечают заданным ответом
+ * и записываются целиком вместе с параметрами, а всё остальное идёт обычной очередью
+ * песочницы. Так порядок «Telegram или OpenCart первым» ни на что не влияет.
+ */
+function loadLimans(properties, opencartAnswer) {
+  const script = loadScript({ properties, responses: [{ code: 200, body: '{"ok":true}' }] });
+  const opencart = [];
+  const original = script.sandbox.UrlFetchApp.fetch;
+
+  script.sandbox.UrlFetchApp.fetch = (url, params) => {
+    if (url.indexOf('https://crm.limans.shop') !== 0) {
+      return original(url, params);
+    }
+
+    opencart.push({
+      url,
+      method: params.method,
+      contentType: params.contentType,
+      authorization: params.headers && params.headers.Authorization,
+      payload: params.payload
+    });
+
+    const answer = opencartAnswer || { code: 200, body: '{"success":true}' };
+
+    return {
+      getResponseCode: () => answer.code,
+      getContentText: () => answer.body
+    };
+  };
+
+  return { script, opencart };
+}
+
+function toPartnerGroup(script) {
+  return script.requests.filter((r) => r.url.indexOf('bot999:PARTNER') !== -1);
+}
+
+check('LIMANS «Заміна аромату»: один POST в /message с Bearer и телом из четырёх полей, в ответе opencart: true', () => {
+  const { script, opencart } = loadLimans(limansProps());
+
+  const ответ = readResponse(post(script, limansAroma()));
+
+  assertEqual(opencart.length, 1, 'ровно один запрос в OpenCart');
+  assertEqual(opencart[0].url, LIMANS_MESSAGE_URL, '/create заменён на /message');
+  assertEqual(opencart[0].method, 'post');
+  assertEqual(opencart[0].contentType, 'application/json');
+  assertEqual(opencart[0].authorization, 'Bearer oc-token');
+  nodeAssert.deepStrictEqual(JSON.parse(opencart[0].payload), {
+    name: 'Світлана',
+    phone: '+380968251712',
+    subject: 'Заміна аромату',
+    source: 'Limans'
+  });
+  assertEqual(ответ.ok, true);
+  assertEqual(ответ.opencart, true);
+});
+
+check('LIMANS «Заміна аромату» всё равно переносится в партнёрскую группу клиента', () => {
+  const { script } = loadLimans(limansProps());
+
+  readResponse(post(script, limansAroma()));
+
+  assertEqual(toPartnerGroup(script).length, 1, 'одно сообщение в группу клиента');
+});
+
+check('та же тема с другого проекта (FRENSIS) в /message не уходит', () => {
+  const { script, opencart } = loadLimans(limansProps({ OPENCART_ENABLED_FRENSIS: 'on' }));
+
+  post(script, limansAroma({ project: 'FRENSIS', source: 'https://frensis.shop/', subject: 'FRENSIS — Заміна аромату' }));
+
+  assertEqual(opencart.length, 0);
+});
+
+check('LIMANS callback с другой темой в /message не уходит', () => {
+  const { script, opencart } = loadLimans(limansProps());
+
+  post(script, limansAroma({ subject: 'Зворотний зв’язок' }));
+
+  assertEqual(opencart.length, 0);
+});
+
+check('проба (env: test) в OpenCart не уходит, причина в ответе', () => {
+  const { script, opencart } = loadLimans(limansProps({ PARTNER_CHAT_ID_TEST: '-1003' }));
+
+  const ответ = readResponse(post(script, limansAroma({ env: 'test' })));
+
+  assertEqual(opencart.length, 0);
+  assertEqual(ответ.ok, true);
+  assert(typeof ответ.opencartReason === 'string' && ответ.opencartReason.length > 0,
+    'причина, почему не ушло, должна быть в ответе');
+});
+
+check('OPENCART_ENABLED_LIMANS не равно on - в /message ничего не уходит', () => {
+  ['off', 'true', ''].forEach((value) => {
+    const { script, opencart } = loadLimans(limansProps({ OPENCART_ENABLED_LIMANS: value }));
+
+    post(script, limansAroma());
+
+    assertEqual(opencart.length, 0, 'значение "' + value + '" не включает пересылку');
+  });
+});
+
+check('OPENCART_ORDER_URL без /create на конце - в OpenCart ничего не уходит, причина в ответе', () => {
+  const { script, opencart } = loadLimans(limansProps({
+    OPENCART_ORDER_URL: 'https://crm.limans.shop/index.php?route=extension/order/tilda_order/other'
+  }));
+
+  const ответ = readResponse(post(script, limansAroma()));
+
+  assertEqual(opencart.length, 0);
+  assertEqual(ответ.ok, true);
+  assert(typeof ответ.opencartReason === 'string' && ответ.opencartReason.length > 0,
+    'причина, почему не ушло, должна быть в ответе');
+});
+
+check('OpenCart ответил HTTP 500 - ответ ok: true и перенос в группу клиента состоялся', () => {
+  const { script } = loadLimans(limansProps(), { code: 500, body: 'Internal Server Error' });
+
+  const ответ = readResponse(post(script, limansAroma()));
+
+  assertEqual(ответ.ok, true);
+  assert(ответ.opencart !== true, 'отказ не выдаётся за успех');
+  assertEqual(toPartnerGroup(script).length, 1, 'заявка клиенту дошла');
+});
+
+check('OpenCart ответил success: false (Invalid api_key) - ответ ok: true и перенос в группу клиента состоялся', () => {
+  const { script } = loadLimans(limansProps(), {
+    code: 200,
+    body: '{"success":false,"error":"Invalid api_key"}'
+  });
+
+  const ответ = readResponse(post(script, limansAroma()));
+
+  assertEqual(ответ.ok, true);
+  assert(ответ.opencart !== true, 'отказ не выдаётся за успех');
+  assertEqual(toPartnerGroup(script).length, 1, 'заявка клиенту дошла');
+});
+
+check('G51-1 callback с текстом: после темы строка "Повідомлення:" и экранированный текст, служебные строки отброшены; без текста сообщение как в версии 50', () => {
+  const script = loadScript({ properties: CONFIGURED });
+  const lead = limansAroma({ message: 'Проєкт: LIMANS\nСайт: limans.shop\nХочу <b>інший</b> & свіжіший аромат' });
+  const project = script.sandbox.resolveProject_(lead);
+
+  const html = script.sandbox.buildMessage_(lead, { project, orderNumber: '' });
+  const withText = plain(html);
+
+  assert(withText.indexOf('📌 Тема: Заміна аромату\n📝 Повідомлення:\nХочу &lt;b&gt;інший&lt;/b&gt; &amp; свіжіший аромат') !== -1,
+    'строка и экранированный текст сразу после темы: ' + withText);
+  assert(html.indexOf('📝 <b>Повідомлення:</b>') !== -1, 'заголовок строки жирным');
+  assert(withText.indexOf('Проєкт: LIMANS') === -1, 'служебная строка "Проєкт:" осталась');
+  assertEqual((withText.match(/Сайт: limans\.shop/g) || []).length, 1, 'служебная строка "Сайт:" дублирует шапку');
+
+  const without = plain(script.sandbox.buildMessage_(limansAroma(), { project, orderNumber: '' }));
+  const onlyService = plain(script.sandbox.buildMessage_(
+    limansAroma({ message: 'Проєкт: LIMANS\nСайт: limans.shop' }), { project, orderNumber: '' }
+  ));
+
+  assert(without.indexOf('📝') === -1 && without.indexOf('Повідомлення:') === -1, 'без текста строки быть не должно');
+  assertEqual(onlyService, without, 'после очистки текста нет - сообщение как без текста');
+});
+
+check('G51-2 группа клиента: callback с текстом - "enquiry: <тема>" и текст строкой ниже, без текста - только тема, без обоих - нет строки enquiry', () => {
+  const script = loadScript({ properties: PARTNER });
+  const project = script.sandbox.resolveProject_(limansAroma());
+  const build = (extra) => String(script.sandbox.buildPartnerMessage_(limansAroma(extra), project, 'callback')).split('\n');
+
+  const withText = build({ message: 'Хочу інший аромат' });
+  const at = withText.indexOf('enquiry: Заміна аромату');
+  assert(at !== -1, 'строка enquiry с темой: ' + withText.join(' | '));
+  assertEqual(withText[at + 1], 'Хочу інший аромат', 'текст на новой строке сразу после темы');
+
+  const withoutText = build();
+  assert(withoutText.indexOf('enquiry: Заміна аромату') !== -1, 'тема без текста: ' + withoutText.join(' | '));
+  assert(withoutText.indexOf('Хочу інший аромат') === -1);
+
+  const neither = build({ subject: '' });
+  assertEqual(neither.filter((line) => line.indexOf('enquiry:') === 0).length, 0, 'без темы и текста строки enquiry нет');
+});
+
+check('G51-3 LIMANS «Заміна аромату» с текстом: в /message уходит тело { name, phone, subject: "Заміна аромату: <текст>", source }, без текста тема прежняя', () => {
+  const { script, opencart } = loadLimans(limansProps());
+
+  readResponse(post(script, limansAroma({ message: 'Хочу інший аромат' })));
+
+  assertEqual(opencart.length, 1, 'ровно один запрос в OpenCart');
+  assertEqual(opencart[0].url, LIMANS_MESSAGE_URL);
+  nodeAssert.deepStrictEqual(JSON.parse(opencart[0].payload), {
+    name: 'Світлана',
+    phone: '+380968251712',
+    subject: 'Заміна аромату: Хочу інший аромат',
+    source: 'Limans'
+  });
+
+  const empty = loadLimans(limansProps());
+
+  readResponse(post(empty.script, limansAroma({ message: '' })));
+
+  nodeAssert.deepStrictEqual(JSON.parse(empty.opencart[0].payload), {
+    name: 'Світлана',
+    phone: '+380968251712',
+    subject: 'Заміна аромату',
+    source: 'Limans'
   });
 });
 

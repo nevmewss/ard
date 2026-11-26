@@ -31,15 +31,15 @@ export default defineAppConfig({
   search: { placeholder: 'Пошук за назвою аромату', place: 'site' },
   bottomMenu: {
     sections: [
-      { section: 'women', title: 'Жіночі', volume: '100 мл', from: 'Від 137 грн', marker: 'women' },
-      { section: 'men', title: 'Чоловічі', volume: '100 мл', from: 'Від 133 грн', marker: 'men' },
-      { section: 'unisex', title: 'Унісекс', volume: '100 мл', from: 'Від 138 грн', marker: 'unisex' },
-      { section: 'mini', title: 'Парфуми', volume: '5 мл', from: 'Від 29 грн' },
-      { section: 'mini10', title: 'Парфуми', volume: '10 мл', from: 'Від 45 грн' },
+      { section: 'women', title: 'Жіночі', volume: '100 мл', marker: 'women' },
+      { section: 'men', title: 'Чоловічі', volume: '100 мл', marker: 'men' },
+      { section: 'unisex', title: 'Унісекс', volume: '100 мл', marker: 'unisex' },
+      { section: 'mini', title: 'Парфуми', volume: '5 мл' },
+      { section: 'mini10', title: 'Парфуми', volume: '10 мл' },
     ],
   },
   catalog: {
-    cleanTitles: true,
+    cleanTitles: 'withNumber',
     sectionTitles: {
       women: 'Жіночі парфуми 100 мл',
       men: 'Чоловічі парфуми 100 мл',
@@ -49,7 +49,7 @@ export default defineAppConfig({
     },
   },
   headerToast: { confetti: false },
-  checkout: { courier: true },
+  checkout: { courier: true, paymentStep: true, linePriceNote: 'Ціна за рідину' },
   cartButton: {
     icon: 'bag',
   },
@@ -60,7 +60,6 @@ export default defineAppConfig({
     gameGroup: 3,
   },
   card: {
-    badges: { longevity: 'Стійкість {value} год', oils: '{value}% масел' },
     description: { showLabel: 'опис аромату', hideLabel: 'опис аромату' },
     important: {
       title: 'НАША ФІЛОСОФІЯ',

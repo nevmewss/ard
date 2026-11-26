@@ -23,10 +23,15 @@ export function useSettings() {
     return Array.isArray(value) ? (value as Address[]) : []
   }
 
+  function list(key: SettingKey): string[] {
+    const value = store.settings?.[key]
+    return Array.isArray(value) ? (value as string[]) : []
+  }
+
   function pixelIds(key: PixelKey): string[] {
     const value = store.settings?.[key]
     return Array.isArray(value) ? (value as string[]) : []
   }
 
-  return { range, number, text, addresses, pixelIds }
+  return { range, number, text, list, addresses, pixelIds }
 }

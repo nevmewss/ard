@@ -7,6 +7,7 @@ import {
   PUSH_DELAY_HOURS_MAX,
   PUSH_TITLE_MAX,
   pushTemplateProblems,
+  pushTextLength,
   type PushOfferKind,
   type PushScheduleKind,
   type PushTemplateField,
@@ -46,6 +47,41 @@ const problemTexts: Record<PushTemplateField, Partial<Record<PushTemplateProblem
   enabled: { invalid: 'Выберите значение' },
 }
 
+const EMOJIS = [
+  '🎁',
+  '🔥',
+  '⏰',
+  '⚠️',
+  '👍',
+  '❤️',
+  '🎉',
+  '✨',
+  '💥',
+  '💸',
+  '🧴',
+  '🫙',
+  '🧪',
+  '⚗️',
+  '💐',
+  '🌸',
+  '🌹',
+  '🌷',
+  '🌿',
+  '💄',
+  '💎',
+  '🎀',
+  '🛍️',
+  '1️⃣',
+  '2️⃣',
+  '3️⃣',
+  '4️⃣',
+  '5️⃣',
+  '6️⃣',
+  '7️⃣',
+  '8️⃣',
+  '9️⃣',
+]
+
 const tooltipUi = { content: 'h-auto max-w-72 py-2 text-sm', text: 'whitespace-normal overflow-visible' }
 
 const api = useAdminApi()
@@ -70,6 +106,18 @@ const isUploading = ref(false)
 const isSaving = ref(false)
 const attempted = ref(false)
 const serverProblems = ref<{ field: PushTemplateField; problem: PushTemplateProblem }[]>([])
+const bodyField = useTemplateRef<{ textareaRef: HTMLTextAreaElement | null }>('bodyField')
+
+function insertEmoji(emoji: string) {
+  const textarea = bodyField.value!.textareaRef!
+  const start = textarea.selectionStart
+  form.body = form.body.slice(0, start) + emoji + form.body.slice(textarea.selectionEnd)
+  const caret = start + emoji.length
+  void nextTick(() => {
+    textarea.focus()
+    textarea.setSelectionRange(caret, caret)
+  })
+}
 
 function fill(template: AdminPushTemplate | null) {
   attempted.value = false
@@ -231,13 +279,30 @@ async function save() {
             </span>
           </template>
           <UTextarea
+            ref="bodyField"
             v-model="form.body"
             :rows="3"
             aria-label="Текст пуша"
             placeholder="Для вас подарунок у {site}. Натисніть, щоб забрати"
             class="push-template-modal__field"
           />
-          <p class="push-template-modal__count">{{ [...form.body.trim()].length }} из {{ PUSH_BODY_MAX }}</p>
+          <div
+            class="push-template-modal__emojis"
+            role="group"
+            aria-label="Вставить эмодзи"
+          >
+            <button
+              v-for="emoji in EMOJIS"
+              :key="emoji"
+              type="button"
+              class="push-template-modal__emoji"
+              :aria-label="`Вставить ${emoji}`"
+              @click="insertEmoji(emoji)"
+            >
+              {{ emoji }}
+            </button>
+          </div>
+          <p class="push-template-modal__count">{{ pushTextLength(form.body.trim()) }} из {{ PUSH_BODY_MAX }}</p>
         </UFormField>
 
         <UFormField
@@ -447,6 +512,28 @@ async function save() {
   height: 14px;
   color: var(--ui-text-dimmed);
   cursor: help;
+}
+
+.push-template-modal__emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.push-template-modal__emoji {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-bg);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.push-template-modal__emoji:hover {
+  background: var(--ui-bg-elevated);
 }
 
 .push-template-modal__count {

@@ -4,6 +4,7 @@ import {
   isPixelKey,
   isSettingKey,
   pixelChangeJournal,
+  sectionsChangeJournal,
   settingChangeJournal,
   settingDefinition,
   SETTINGS,
@@ -145,7 +146,7 @@ export async function saveSettings(changes: AdminSettingChange[], accountId: num
         }
         await tx.delete(siteSettings).where(cell)
         await writeJournal(
-          { accountId, action: `Вернул "${label}" к общему, было ${formatSettingValue(own.value)}`, scope },
+          { accountId, action: `Вернул "${label}" к общему, было ${formatSettingValue(own.value, key)}`, scope },
           tx
         )
         continue
@@ -161,9 +162,12 @@ export async function saveSettings(changes: AdminSettingChange[], accountId: num
           .values({ key, siteId: id, value: change.value })
           .onConflictDoUpdate({ target: [siteSettings.key, siteSettings.siteId], set: { value: change.value } })
       }
+      const kind = settingDefinition(key).kind
       const entry = isPixelKey(key)
         ? pixelChangeJournal(label, (before ?? []) as string[], change.value as string[])
-        : settingChangeJournal(label, (before ?? '') as PlainSettingValue, change.value as PlainSettingValue)
+        : kind === 'sections'
+          ? sectionsChangeJournal(label, (before ?? []) as string[], change.value as string[])
+          : settingChangeJournal(label, (before ?? '') as PlainSettingValue, change.value as PlainSettingValue)
       if (entry) {
         await writeJournal({ accountId, ...entry, scope }, tx)
       }

@@ -1,5 +1,5 @@
 /**
- * Шлюз заявок с сайтов на Tilda в Telegram.
+ * Шлюз заказов и заявок платформы в OpenCart и Telegram.
  *
  * Один скрипт на все сайты. Проект определяется из payload заявки,
  * а не отдельным деплоем на каждый домен.
@@ -21,7 +21,9 @@
  *   - honeypot по полям website/email: поле на сайте называется contact_url,
  *     а прежняя проверка молча выбрасывала живые заявки, заполненные автозаполнителем.
  *
- * Секреты живут в свойствах скрипта (Project Settings -> Script Properties):
+ * Секреты - свойства скрипта. На VPS это переменные окружения из /opt/sixnine/gateway/gateway.env
+ * (platform.js шлюза), в Apps Script - Project Settings -> Script Properties.
+ * Плюс PARTNER_* (второй бот для заявок) и GATEWAY_SHARED_SECRET (server.js шлюза).
  *   TELEGRAM_BOT_TOKEN              - обязательный
  *   TELEGRAM_CHAT_ID                - обязательный, ID группы лидов
  *   TELEGRAM_CHAT_ID_TEST           - необязательный, куда уходят заявки с env:"test"
@@ -400,12 +402,19 @@ function isTestLead_(data) {
        "5 мл подарок", "бесплатная доставка", "барабан, 10 мл подарок") уходит
        блоком "Пуш: ..." в комментарий OpenCart рядом с "Личный кабинет" и
        строкой "📲 Пуш: ..." в телеграм. Цены строк у заказа со скидкой пуша
-       уже со скидкой, шлюз их не пересчитывает (14.11). */
+       уже со скидкой, шлюз их не пересчитывает (14.11).
+  50 - заявка LIMANS "Заміна аромату" (кнопка "Залишити повідомлення") кроме
+       группы клиента уходит в OpenCart "Продажі → Повідомлення": адрес заказов
+       с `/message` вместо `/create`, тот же ключ и рубильник (20.11, `#735207`).
+  51 - у той же заявки поле текста (22.11, `#735614`): текст покупателя идёт
+       строкой "📝 Повідомлення" в нашу группу, в `enquiry:` группы клиента под
+       темой и в OpenCart темой "Заміна аромату: <текст>" - у адреса сообщений
+       своего поля для текста нет. Без текста всё как в 50. */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 49
+    version: 51
   });
 }
 
@@ -469,6 +478,8 @@ function doPost(e) {
       sendToTelegram_(message, project, config, isTest);
     }
 
+    var crm = type === 'callback' ? sendMessageToOpenCart_(data, project, config, isTest) : null;
+
     /* Причину неотправки отдаём наружу намеренно. Без неё "дубль не ушёл"
        неотличимо от "рубильник выключен", "чата нет" и "токена нет", а свойства
        скрипта снаружи не прочитать. 11.09 на этом потеряли полчаса: проба
@@ -478,7 +489,9 @@ function doPost(e) {
       type: type,
       test: isTest || undefined,
       partner: partner.sent || undefined,
-      partnerReason: partner.sent ? undefined : partner.reason
+      partnerReason: partner.sent ? undefined : partner.reason,
+      opencart: crm && crm.ok || undefined,
+      opencartReason: crm && !crm.ok ? (crm.reason || crm.error) : undefined
     });
   } catch (error) {
     console.error(error);
@@ -865,25 +878,9 @@ function handleCabinetGames_(data, isTest) {
   return json_({ ok: true, type: 'cabinet-games', test: isTest || undefined });
 }
 
-/** "гра" по числу: 1, 21 - гра; 2-4, 22-24 - гри; остальные, и 11-14, - ігор. */
-function gamesWord_(count) {
-  var lastTwo = count % 100;
-  var last = count % 10;
-
-  if (lastTwo >= 11 && lastTwo <= 14) {
-    return count + ' ігор';
-  }
-
-  if (last === 1) {
-    return count + ' гра';
-  }
-
-  return count + (last >= 2 && last <= 4 ? ' гри' : ' ігор');
-}
-
 /**
- * Текст отчёта по играм кабинета. Чистая функция, её и проверяют тесты.
- * Вид утверждён 04.11, правила - `docs/specs/cabinet-games-report.md`
+ * Текст отчёта по играм кабинета. Чистая функция, её и проверяют пробы.
+ * Вид по Владу 24.11, правила - `docs/specs/cabinet-games-report.md`
  * платформы. Пусто, если тело отчёта неверное.
  */
 function buildCabinetGamesMessage_(data) {
@@ -893,68 +890,36 @@ function buildCabinetGamesMessage_(data) {
     return '';
   }
 
-  var entries = [];
-  var idle = [];
   var games = 0;
   var ordered = 0;
 
   PROJECTS.forEach(function (project) {
     data.projects.forEach(function (row) {
-      if (text_(row.project).toUpperCase() !== project.name) {
-        return;
-      }
-
-      var entry = {
-        site: partnerSite_(project),
-        games: Number(row.games) || 0,
-        ordered: Number(row.ordered) || 0
-      };
-
-      games += entry.games;
-      ordered += entry.ordered;
-
-      if (entry.games || entry.ordered) {
-        entries.push(entry);
-      } else {
-        idle.push(entry.site.replace(/\.shop$/, ''));
+      if (text_(row.project).toUpperCase() === project.name) {
+        games += Number(row.games) || 0;
+        ordered += Number(row.ordered) || 0;
       }
     });
   });
 
-  entries.sort(function (a, b) {
-    return b.games - a.games || b.ordered - a.ordered || (a.site < b.site ? -1 : a.site > b.site ? 1 : 0);
-  });
+  var month = MONTHS_UK[Number(dayMatch[2]) - 1];
+  var monthGames = Number(data.month.games) || 0;
+  var monthOrdered = Number(data.month.ordered) || 0;
 
-  var lines = ['Ігри кабінету за ' + dayMatch[3] + '.' + dayMatch[2] + '.' + dayMatch[1]];
+  return [
+    'Ігри кабінету за ' + dayMatch[3] + '.' + dayMatch[2] + '.' + dayMatch[1],
+    'Зіграли: ' + games,
+    'Замовили з подарунком: ' + ordered,
+    'Конверсія за день: ' + conversion_(ordered, games),
+    '',
+    'За ' + month + ' зіграли: ' + monthGames,
+    'За ' + month + ' замовили з подарунком: ' + monthOrdered,
+    'Конверсія за ' + month + ': ' + conversion_(monthOrdered, monthGames)
+  ].join('\n');
+}
 
-  if (!games && !ordered) {
-    lines.push('Ігор не було');
-  } else {
-    lines.push('Зіграли ' + games + ', замовили з подарунком ' + ordered);
-
-    if (games) {
-      lines.push('Подарунки: 5 мл - ' + (Number(data.gifts['5']) || 0)
-        + ', 10 мл - ' + (Number(data.gifts['10']) || 0)
-        + ', 100 мл - ' + (Number(data.gifts['100']) || 0));
-    }
-
-    lines.push('');
-
-    entries.forEach(function (entry) {
-      lines.push(entry.site + ' - ' + gamesWord_(entry.games) + ', замовили ' + entry.ordered);
-    });
-
-    if (idle.length) {
-      lines.push('Без ігор: ' + idle.join(', '));
-    }
-
-    lines.push('');
-  }
-
-  lines.push('За ' + MONTHS_UK[Number(dayMatch[2]) - 1] + ': '
-    + gamesWord_(Number(data.month.games) || 0) + ', замовили ' + (Number(data.month.ordered) || 0));
-
-  return lines.join('\n');
+function conversion_(ordered, games) {
+  return games ? (Math.round(ordered * 1000 / games) / 10).toFixed(1).replace('.', ',') + '%' : '-';
 }
 
 /* ------------------------------------------------------------------ */
@@ -988,6 +953,7 @@ function buildMessage_(data, ctx) {
     appendIfValue_(lines, '👤 <b>Ім’я:</b> ', displayName_(data));
     appendIfValue_(lines, '📞 <b>Телефон:</b> ', data.phone);
     appendIfValue_(lines, '📌 <b>Тема:</b> ', meaningfulSubject_(data.subject));
+    appendMessageBody_(lines, data.message);
   } else if (type === 'payment') {
     lines.push('💰 <b>ПОВІДОМЛЕННЯ ПРО ОПЛАТУ</b>');
     appendProjectLines_(lines, data, ctx);
@@ -1005,11 +971,7 @@ function buildMessage_(data, ctx) {
        Подвалы люкса и топа шлют заголовок формы, он отбрасывается. */
     appendIfValue_(lines, '📌 <b>Тема:</b> ', meaningfulSubject_(data.subject));
 
-    var body = cleanMessageBody_(data.message);
-    if (body) {
-      lines.push('📝 <b>Повідомлення:</b>');
-      lines.push(esc_(body));
-    }
+    appendMessageBody_(lines, data.message);
   } else if (type === 'test') {
     lines.length = 0;
     lines.push('✅ <b>Telegram підключено</b>');
@@ -1184,6 +1146,14 @@ function appendProjectLines_(lines, data, ctx) {
  * Они уже есть в шапке, поэтому из тела убираются - иначе одно и то же
  * написано дважды подряд.
  */
+function appendMessageBody_(lines, message) {
+  var body = cleanMessageBody_(message);
+  if (body) {
+    lines.push('📝 <b>Повідомлення:</b>');
+    lines.push(esc_(body));
+  }
+}
+
 function cleanMessageBody_(value) {
   return text_(value)
     .split('\n')
@@ -1417,7 +1387,8 @@ function buildPartnerMessage_(data, project, type) {
     if (name) { lines.push('username: ' + name); }
     lines.push('user_phone: ' + phone);
 
-    if (тема) { lines.push('enquiry: ' + тема); }
+    var текст = partnerEnquiry_(data.message);
+    if (тема || текст) { lines.push('enquiry: ' + [тема, текст].filter(Boolean).join('\n')); }
   } else {
     lines.push('Зворотній звязок');
     lines.push('');
@@ -2255,7 +2226,35 @@ function dropMissingProducts_(built, missing) {
  * в лог и в ответ, но покупатель уже получил подтверждение, а менеджер - сообщение.
  * Возвращает объект с итогом, чтобы вызывающий мог его залогировать.
  */
-function sendToOpenCart_(payload, config, project) {
+/* Старый limans.shop клал "Залишити повідомлення" в "Продажі → Повідомлення" OpenCart,
+   клиент 19.11 (`#735207`) попросил так же; не дошло - заявка всё равно в группе клиента. */
+function sendMessageToOpenCart_(data, project, config, isTest) {
+  var subject = text_(data.subject);
+
+  if (!project || project.name !== 'LIMANS' || subject.indexOf('Заміна аромату') === -1) {
+    return null;
+  }
+
+  if (isTest) {
+    return { ok: false, reason: 'проба: в боевую базу клиента не отправляем' };
+  }
+
+  if (!/\/create$/.test(config.opencart.url)) {
+    return { ok: false, reason: 'адрес заказов OpenCart не кончается на /create' };
+  }
+
+  var body = cleanMessageBody_(data.message);
+  var result = sendToOpenCart_({
+    name: text_(data.name),
+    phone: text_(data.phone),
+    subject: body ? 'Заміна аромату: ' + body : 'Заміна аромату',
+    source: project.source
+  }, config, project, config.opencart.url.replace(/\/create$/, '/message'));
+
+  return result.skipped ? { ok: false, reason: result.reason } : result;
+}
+
+function sendToOpenCart_(payload, config, project, url) {
   var settings = config.opencart;
   var toggle = settings.switchFor(project);
 
@@ -2290,7 +2289,7 @@ function sendToOpenCart_(payload, config, project) {
 
   for (var attempt = 1; attempt <= OPENCART_ATTEMPTS; attempt++) {
     try {
-      var response = UrlFetchApp.fetch(settings.url, {
+      var response = UrlFetchApp.fetch(url || settings.url, {
         method: 'post',
         contentType: 'application/json',
         headers: { Authorization: 'Bearer ' + settings.token },

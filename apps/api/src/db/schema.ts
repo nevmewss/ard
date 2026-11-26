@@ -1,5 +1,5 @@
 import type { LeadKind } from '@limans/domain/lead'
-import type { PwaInstallPlace, PwaPlatform } from '@limans/domain/pwa'
+import type { PwaInstallPlace, PwaPlatform, PwaPushState } from '@limans/domain/pwa'
 import type { AttributionKey } from '@limans/domain/order'
 import type { SettingValue } from '@limans/domain/site-settings'
 import type { JournalChange, JournalProduct } from '@limans/contracts/admin-journal'
@@ -206,6 +206,8 @@ export const orders = pgTable(
     visitId: integer('visit_id').references(() => visits.id),
     browserId: uuid('browser_id'),
     fromApp: boolean('from_app').notNull().default(false),
+    opencartStatusId: integer('opencart_status_id'),
+    opencartStatusCheckedAt: timestamp('opencart_status_checked_at', { withTimezone: true }),
     gatewayBody: jsonb('gateway_body').$type<Record<string, unknown>>().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
@@ -426,7 +428,7 @@ export const pwaInstalls = pgTable(
     registeredAt: timestamp('registered_at', { withTimezone: true }),
     name: text(),
     phone: text(),
-    pushState: text('push_state').$type<'granted' | 'denied' | 'default'>(),
+    pushState: text('push_state').$type<PwaPushState>(),
     pushStateAt: timestamp('push_state_at', { withTimezone: true }),
     grantedAt: timestamp('granted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -435,7 +437,7 @@ export const pwaInstalls = pgTable(
     unique().on(t.siteId, t.browserId),
     check('pwa_installs_platform_known', sql`${t.platform} in ('android', 'ios', 'other')`),
     check('pwa_installs_prompt_result_known', sql`${t.promptResult} in ('accepted', 'dismissed')`),
-    check('pwa_installs_push_state_known', sql`${t.pushState} in ('granted', 'denied', 'default')`),
+    check('pwa_installs_push_state_known', sql`${t.pushState} in ('granted', 'denied', 'default', 'declined')`),
   ]
 )
 

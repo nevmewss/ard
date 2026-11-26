@@ -174,6 +174,7 @@ export function usePushOffer() {
     refuseGift,
     spinWheel,
     openPending,
+    refresh,
     showOffer: (offer: PushOffer | null) => setOffer(offer, false),
     forgetOffer: () => setOffer(null, false),
   }

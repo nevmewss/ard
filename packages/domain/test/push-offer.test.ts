@@ -4,6 +4,8 @@ import {
   pushDiscountPrice,
   pushGiftLine,
   pushGiftVolume,
+  PUSH_OFFER_MS,
+  pushOfferSecondsLeft,
   pushOrderOffer,
   pushTokenSchema,
 } from '../src/push-offer.ts'
@@ -65,4 +67,18 @@ test('OR-17 a push token is exactly 43 characters of base64url', () => {
   expect(pushTokenSchema.safeParse('a'.repeat(42) + '+').success).toBe(false)
   expect(pushTokenSchema.safeParse('a'.repeat(42) + '=').success).toBe(false)
   expect(pushTokenSchema.safeParse(null).success).toBe(false)
+})
+
+test('PO-15 the offer lives 24 hours: the seconds left are ceil((sentAt + 24 h - now) / 1000), and exactly 24 hours is already 0', () => {
+  const sentAt = new Date('2026-11-22T11:00:00.000Z')
+  const after = (ms: number) => new Date(sentAt.getTime() + ms)
+
+  expect(PUSH_OFFER_MS).toBe(86_400_000)
+  expect(pushOfferSecondsLeft(sentAt, after(0))).toBe(86_400)
+  expect(pushOfferSecondsLeft(sentAt, after(3_600_000))).toBe(82_800)
+  expect(pushOfferSecondsLeft(sentAt, after(3_600_500))).toBe(82_800)
+  expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS - 1))).toBe(1)
+  expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS))).toBeLessThanOrEqual(0)
+  expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS + 1))).toBeLessThanOrEqual(0)
+  expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS + 5_000))).toBe(-5)
 })

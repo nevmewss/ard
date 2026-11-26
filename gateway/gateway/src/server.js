@@ -44,9 +44,10 @@ function createServer(options) {
       return health(res, core, started, log);
     }
 
-    /* Шлюз стоит за Cloudflare и слушает открытый порт. Файрвол пускает только
-       адреса Cloudflare, но они общие на всех: секрет отличает наш обработчик
-       от чужого сайта, живущего за тем же Cloudflare. */
+    /* Шлюз слушает порт 8080 на адресе из GATEWAY_HOST, снаружи порт закрыт ufw,
+       публичный адрес только через Caddy на хосте. Бэкенд ходит к нему через
+       host.docker.internal и заголовок x-gateway-secret не шлёт, поэтому
+       GATEWAY_SHARED_SECRET в gateway.env задавать нельзя, иначе все запросы получат 403. */
     const secret = process.env.GATEWAY_SHARED_SECRET;
 
     if (secret && req.headers['x-gateway-secret'] !== secret) {

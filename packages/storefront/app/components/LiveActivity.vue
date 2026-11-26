@@ -11,7 +11,7 @@
 <style scoped>
 .live-activity {
   position: sticky;
-  top: 0;
+  top: var(--sticky-top);
   z-index: 1;
   padding: 10px 0;
   background: var(--color-bg);

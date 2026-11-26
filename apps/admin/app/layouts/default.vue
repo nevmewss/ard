@@ -17,7 +17,6 @@ const sections: (NavigationMenuItem & { to: string })[] = [
 
 const session = useSessionStore()
 const isNarrow = useIsNarrow()
-const feedbackOpen = ref(false)
 
 const isBuyer = session.account?.isBuyer === true
 
@@ -63,24 +62,10 @@ const visibleSections = computed(() =>
       </template>
       <template #footer="{ collapsed }">
         <ThemePicker :collapsed="collapsed" />
-        <UButton
-          v-if="!isBuyer"
-          :label="collapsed ? undefined : 'Обратная связь'"
-          icon="i-lucide-message-circle-warning"
-          color="neutral"
-          variant="outline"
-          :block="!collapsed"
-          aria-label="Обратная связь"
-          @click="feedbackOpen = true"
-        />
         <AccountButton :collapsed="collapsed" />
       </template>
     </UDashboardSidebar>
     <slot />
-    <FeedbackModal
-      v-if="!isBuyer"
-      v-model:open="feedbackOpen"
-    />
   </UDashboardGroup>
 </template>
 

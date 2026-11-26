@@ -13,7 +13,7 @@
 <style scoped>
 .live-strip {
   position: sticky;
-  top: 0;
+  top: var(--sticky-top);
   z-index: 50;
   min-height: 60px;
   background: rgba(255, 255, 255, 0.96);

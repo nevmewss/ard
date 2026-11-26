@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AdminPwaLeadPush, AdminPwaLeadRow } from '@limans/contracts/admin-pwa'
+import { PWA_ORDER_STATUS_LABELS } from '@limans/domain/pwa-stats'
 
 defineProps<{ rows: AdminPwaLeadRow[]; total: number; pageSize: number; filtered: boolean }>()
 const page = defineModel<number>('page', { required: true })
@@ -25,6 +26,9 @@ const deviceLabels: Record<AdminPwaLeadRow['device'], string> = {
 }
 
 const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
+
+// a status not asked from OpenCart yet stays empty, it fills in within 15 minutes
+const statusOf = (row: AdminPwaLeadRow) => (row.order?.status ? PWA_ORDER_STATUS_LABELS[row.order.status] : '')
 </script>
 
 <template>
@@ -62,9 +66,30 @@ const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
           <span class="strong">{{ row.name ?? '-' }}</span>
           <span>{{ row.phone ? formatPhone(row.phone) : '-' }}</span>
         </span>
+        <span
+          v-if="row.order"
+          class="pwa-leads-table-card__line"
+        >
+          <span class="strong">№ {{ row.order.number ?? '-' }}</span>
+          <span>{{ row.order.total }} грн</span>
+          <span class="muted">{{ statusOf(row) }}</span>
+          <span
+            v-if="row.order.push"
+            class="pwa-leads-table__star"
+            aria-label="Купил по пушу"
+          >
+            ★
+          </span>
+        </span>
         <span class="muted">Устройство {{ deviceLabels[row.device] }}</span>
         <span class="muted">Установка {{ dateOf(row.installedAt) }}</span>
         <span class="muted">Регистрация {{ dateOf(row.registeredAt) }}</span>
+        <span
+          v-if="row.removedAt"
+          class="pwa-leads-table__removed"
+        >
+          Удалил приложение {{ dateOf(row.removedAt) }}
+        </span>
         <span class="pwa-leads-table-card__buy">
           Покупка
           <span
@@ -88,12 +113,29 @@ const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
       <table class="pwa-leads-table__table">
         <thead>
           <tr>
+            <th>№ заказа</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th class="center pwa-leads-table__order-end">Push</th>
             <th>Сайт</th>
             <th>ФИО</th>
             <th>Телефон</th>
             <th>Устройство</th>
             <th>Дата установки</th>
             <th>Дата реги</th>
+            <th class="center">
+              <UTooltip
+                text="Да - пуш вернулся без доставки: приложение удалено с телефона или в настройках отключены уведомления. Видно только у тех, кто разрешил уведомления. Наведите на Да, чтобы увидеть дату"
+                :delay-duration="0"
+              >
+                <span
+                  class="pwa-leads-table__hint"
+                  tabindex="0"
+                >
+                  Удаление
+                </span>
+              </UTooltip>
+            </th>
             <th class="center">Пуши</th>
             <th class="center">Покупка</th>
           </tr>
@@ -103,12 +145,39 @@ const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
             v-for="row in rows"
             :key="row.id"
           >
+            <td class="strong nowrap">{{ row.order?.number ?? '' }}</td>
+            <td class="nowrap">{{ row.order ? `${row.order.total} грн` : '' }}</td>
+            <td class="nowrap">{{ statusOf(row) }}</td>
+            <td class="center pwa-leads-table__order-end">
+              <span
+                v-if="row.order?.push"
+                class="pwa-leads-table__star"
+                aria-label="Купил по пушу"
+              >
+                ★
+              </span>
+            </td>
             <td class="muted nowrap">{{ row.site.title }}</td>
             <td class="strong">{{ row.name ?? '-' }}</td>
             <td class="nowrap">{{ row.phone ? formatPhone(row.phone) : '-' }}</td>
             <td class="nowrap">{{ deviceLabels[row.device] }}</td>
             <td class="nowrap">{{ dateOf(row.installedAt) }}</td>
             <td class="nowrap">{{ dateOf(row.registeredAt) }}</td>
+            <td class="center">
+              <UTooltip
+                v-if="row.removedAt"
+                :text="`Видно с ${dateOf(row.removedAt)}`"
+                :delay-duration="0"
+              >
+                <span
+                  class="pwa-leads-table__removed"
+                  tabindex="0"
+                >
+                  Да
+                </span>
+              </UTooltip>
+              <span v-else>-</span>
+            </td>
             <td class="center">
               <UTooltip
                 :text="pushLabels[row.push]"
@@ -220,6 +289,16 @@ const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
   color: var(--ui-success);
 }
 
+.pwa-leads-table__order-end {
+  border-right: 1px solid var(--ui-border);
+}
+
+.pwa-leads-table__star {
+  color: #facc15;
+  font-size: 20px;
+  line-height: 1;
+}
+
 .pwa-leads-table__push {
   width: 20px;
   height: 20px;
@@ -232,6 +311,16 @@ const dateOf = (iso: string | null) => (iso ? formatKyivSeconds(iso) : '-')
 
 .pwa-leads-table__push.denied {
   color: var(--ui-error);
+}
+
+.pwa-leads-table__removed {
+  color: var(--ui-error);
+  font-weight: 600;
+}
+
+.pwa-leads-table__hint {
+  border-bottom: 1px dashed currentColor;
+  cursor: help;
 }
 
 .pwa-leads-table__push.none {

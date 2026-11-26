@@ -11,7 +11,7 @@ const schema = z
       .min(1)
       .transform(dir => resolve(dir)),
     OPENCART_STOCK_URL: z.url(),
-    OPENCART_ACCOUNT_URL: z.url().default('https://limans.shop/index.php?route=extension/order/ndr_account'),
+    OPENCART_ACCOUNT_URL: z.url().default('https://crm.limans.shop/index.php?route=extension/order/ndr_account'),
     OPENCART_ACCOUNT_KEY: z.string().min(1).optional(),
     STOCK_TTL_SECONDS: z.coerce.number().int().nonnegative().default(60),
     GATEWAY_URL: z.url(),

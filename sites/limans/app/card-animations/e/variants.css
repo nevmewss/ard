@@ -1,0 +1,625 @@
+/* Run e: hands and cut notes over the product photo. Sizes use --u = 1% of the photo width, set by variants.js on each play. */
+
+.anim-e-host {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anim-e-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.anim-e-v5 {
+  --T: 4s;
+}
+
+.anim-e-stage {
+  position: absolute;
+}
+
+.anim-e-stage > * {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.anim-e-patch {
+  background: #fdfdfd;
+  border-radius: calc(var(--u) * 3);
+  box-shadow: 0 0 calc(var(--u) * 2) calc(var(--u) * 1.2) #fdfdfd;
+  opacity: 0;
+  animation: anim-e-patch var(--T) linear both;
+}
+
+@keyframes anim-e-patch {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-e-v5 .anim-e-patch-masked {
+  animation-name: anim-e-patch5;
+}
+
+@keyframes anim-e-patch5 {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  36%,
+  72% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-e-patch-masked {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.anim-e-floor {
+  height: calc(var(--u) * 3.2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 30, 20, 0.28), rgba(40, 30, 20, 0));
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  animation: anim-e-floor var(--T) ease both;
+}
+
+@keyframes anim-e-floor {
+  0%,
+  21%,
+  79%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  36%,
+  64% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+}
+
+.anim-e-lift,
+.anim-e-hand,
+.anim-e-cut {
+  inset: 0;
+}
+
+.anim-e-lift {
+  position: absolute;
+}
+
+.anim-e-cut {
+  position: absolute;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.anim-e-cutimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+
+.anim-e-hand {
+  position: absolute;
+}
+
+.anim-e-handimg {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  display: block;
+  filter: drop-shadow(0 calc(var(--u) * 0.6) calc(var(--u) * 1.1) rgba(70, 40, 25, 0.32));
+}
+
+.anim-e-puff {
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+  margin: calc(var(--s) * var(--u) / -2) 0 0 calc(var(--s) * var(--u) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(146, 164, 196, 0.58),
+    rgba(170, 184, 212, 0.34) 45%,
+    rgba(196, 206, 226, 0)
+  );
+  opacity: 0;
+  animation: anim-e-puff 1.5s cubic-bezier(0.12, 0.7, 0.3, 1) var(--d) both;
+}
+
+@keyframes anim-e-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.12);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(var(--sc));
+  }
+}
+
+.anim-e-mistdrop {
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+  margin: calc(var(--s) * var(--u) / -2) 0 0 calc(var(--s) * var(--u) / -2);
+  border-radius: 50%;
+  background: rgba(110, 140, 185, 0.75);
+  opacity: 0;
+  animation: anim-e-mistdrop 0.95s cubic-bezier(0.1, 0.75, 0.35, 1) var(--d) both;
+}
+
+@keyframes anim-e-mistdrop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u)));
+  }
+}
+
+.anim-e-nozzle {
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  margin: calc(var(--u) * -3.5) 0 0 calc(var(--u) * -3.5);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.95),
+    rgba(170, 196, 230, 0.6) 45%,
+    rgba(170, 196, 230, 0)
+  );
+  opacity: 0;
+  animation: anim-e-nozzle 0.45s ease-out var(--d) both;
+}
+
+@keyframes anim-e-nozzle {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* cut notes: every part runs on the note's own clock, --T long and --t0 late */
+.anim-e-note {
+  --w: calc(var(--n) * var(--u));
+  width: var(--w);
+  height: var(--w);
+  margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+}
+
+.anim-e-note > * {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.anim-e-note svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 calc(var(--u) * 0.5) calc(var(--u) * 0.8) rgba(60, 40, 20, 0.28));
+}
+
+.anim-e-glow {
+  inset: -7%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.97),
+    rgba(255, 255, 255, 0.9) 62%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: anim-e-glow calc(var(--T) * 0.8) ease-out var(--t0);
+}
+
+@keyframes anim-e-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  15%,
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.anim-e-whole {
+  inset: 0;
+  animation: anim-e-whole calc(var(--T) * 0.31) ease-out var(--t0);
+}
+
+@keyframes anim-e-whole {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-14deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.12) rotate(3deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(0.96) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.anim-e-half {
+  inset: 0;
+}
+
+.anim-e-half-l {
+  clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%);
+  transform-origin: 38% 100%;
+  animation: anim-e-half-l calc(var(--T) * 0.65) cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--t0) + var(--T) * 0.31);
+}
+
+.anim-e-half-r {
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+  transform-origin: 62% 100%;
+  animation: anim-e-half-r calc(var(--T) * 0.65) cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--t0) + var(--T) * 0.31);
+}
+
+@keyframes anim-e-half-l {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--w) * -0.14), calc(var(--w) * -0.04)) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--w) * -0.3), calc(var(--w) * 0.22)) rotate(-30deg);
+  }
+}
+
+@keyframes anim-e-half-r {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--w) * 0.14), calc(var(--w) * -0.04)) rotate(12deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--w) * 0.3), calc(var(--w) * 0.22)) rotate(30deg);
+  }
+}
+
+.anim-e-slash {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 0.05);
+  height: calc(var(--w) * 1.2);
+  margin: calc(var(--w) * -0.6) 0 0 calc(var(--w) * -0.025);
+  opacity: 1;
+  transform: rotate(13.5deg);
+}
+
+.anim-e-slash-i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(90deg, rgba(34, 40, 54, 0.85) 0 38%, #fff 50%, rgba(34, 40, 54, 0.85) 62% 100%);
+  transform-origin: 50% 0;
+  opacity: 0;
+  animation: anim-e-slash calc(var(--T) * 0.17) ease-in calc(var(--t0) + var(--T) * 0.27);
+}
+
+@keyframes anim-e-slash {
+  0% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+.anim-e-blot {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 0.8);
+  height: calc(var(--w) * 0.8);
+  margin: calc(var(--w) * -0.4) 0 0 calc(var(--w) * -0.4);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c) 0 40%, var(--cl) 66%, rgba(255, 255, 255, 0));
+  animation: anim-e-blot calc(var(--T) * 0.4) ease-out calc(var(--t0) + var(--T) * 0.31);
+}
+
+@keyframes anim-e-blot {
+  0% {
+    opacity: 1;
+    transform: scale(0.1);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.anim-e-ray {
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  opacity: 1;
+  transform: rotate(var(--a));
+}
+
+.anim-e-ray-i {
+  position: absolute;
+  left: calc(var(--u) * -0.6);
+  top: 0;
+  width: calc(var(--u) * 1.2);
+  height: calc(var(--l) * var(--u) * var(--k));
+  border-radius: 999px;
+  background: var(--c);
+  opacity: 0;
+  animation: anim-e-ray calc(var(--T) * 0.28) ease-out calc(var(--t0) + var(--T) * 0.31);
+}
+
+@keyframes anim-e-ray {
+  0% {
+    opacity: 1;
+    transform: translateY(calc(var(--u) * var(--k) * -5)) scaleY(0.2);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(calc(var(--u) * var(--k) * -14)) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * var(--k) * -22)) scaleY(0.3);
+  }
+}
+
+.anim-e-drop {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+  margin: calc(var(--s) * var(--u) / -2) 0 0 calc(var(--s) * var(--u) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  animation: anim-e-drop calc(var(--T) * 0.5) cubic-bezier(0.2, 0.5, 0.4, 1)
+    calc(var(--t0) + var(--T) * 0.31 + var(--dl));
+}
+
+.anim-e-drop-light {
+  background: var(--cl);
+}
+
+@keyframes anim-e-drop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * var(--u) * 0.8), calc(var(--dy) * var(--u))) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * var(--u)), calc((var(--dy) + var(--fy)) * var(--u))) scale(0.55);
+  }
+}
+
+/* reduced motion: one soft fade, no travel */
+.anim-e-calm {
+  opacity: 0;
+  animation: anim-e-calm 1.4s ease-in-out both;
+}
+
+.anim-e-mist-calm {
+  --w: calc(var(--n) * var(--u));
+  width: var(--w);
+  height: var(--w);
+  margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(146, 164, 196, 0.5), rgba(196, 206, 226, 0));
+}
+
+.anim-e-note-calm {
+  --w: calc(var(--n) * var(--u));
+  width: var(--w);
+  height: var(--w);
+  margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+}
+
+.anim-e-note-calm svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes anim-e-calm {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* e5: open hand reaches in, swaps to the gripping hand behind the bottle, lifts it, puts it back, leaves */
+.anim-e-v5 .anim-e-lift {
+  animation: anim-e-lift5 var(--T) cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes anim-e-lift5 {
+  0%,
+  34% {
+    transform: none;
+  }
+  48%,
+  62% {
+    transform: translateY(-5%) rotate(-5deg);
+  }
+  74%,
+  100% {
+    transform: none;
+  }
+}
+
+.anim-e-v5 .anim-e-hand {
+  animation: anim-e-hand5 var(--T) cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes anim-e-hand5 {
+  0% {
+    transform: translate(70%, 25%);
+  }
+  24%,
+  80% {
+    transform: translate(0, 0);
+  }
+  98%,
+  100% {
+    transform: translate(70%, 25%);
+  }
+}
+
+.anim-e-v5 .anim-e-floor {
+  animation: anim-e-floor5 var(--T) ease both;
+}
+
+@keyframes anim-e-floor5 {
+  0%,
+  30%,
+  76%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  44%,
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+}
+
+.anim-e-hand-open {
+  animation: anim-e-swap-open var(--T) linear both;
+}
+
+.anim-e-hand-hold {
+  opacity: 0;
+  animation: anim-e-swap-hold var(--T) linear both;
+}
+
+@keyframes anim-e-swap-open {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  30%,
+  72% {
+    opacity: 0;
+  }
+  80%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes anim-e-swap-hold {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  30%,
+  72% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}

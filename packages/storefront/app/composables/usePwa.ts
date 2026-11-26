@@ -32,6 +32,8 @@ const registerRejected = ref(false)
 const installPrompt = shallowRef<InstallPromptEvent | null>(null)
 let vapidPublicKey = ''
 let subscribedOnServer = false
+// once granted, the window never comes back, even after the permission was switched off in the phone settings
+let consentedBefore = false
 
 function send(kind: PwaEventKind) {
   $fetch('/api/pwa/events', {
@@ -132,7 +134,7 @@ async function afterRegistration() {
     }
     return
   }
-  if (Notification.permission === 'default') {
+  if (Notification.permission === 'default' && !consentedBefore) {
     stage.value = 'consent'
   }
 }
@@ -149,6 +151,7 @@ async function openApp() {
   }
   vapidPublicKey = answer.vapidPublicKey
   subscribedOnServer = answer.subscribed
+  consentedBefore = answer.consented
   if (answer.registrationRequired) {
     registerFields.value = { name: answer.nameField, phone: answer.phoneField }
     stage.value = 'register'
@@ -191,8 +194,9 @@ async function enableNotifications() {
   post('permission', { permission }).catch(() => undefined)
 }
 
-function skipNotifications() {
+function declineNotifications() {
   stage.value = null
+  post('permission', { permission: 'declined' }).catch(() => undefined)
 }
 
 export function startPwa() {
@@ -292,7 +296,7 @@ export function usePwa() {
     closeStrip,
     register,
     enableNotifications,
-    skipNotifications,
+    declineNotifications,
     closeHint: () => {
       hint.value = null
     },

@@ -330,7 +330,8 @@ html.site-frensis .product-card-image-badges {
   flex-wrap: nowrap;
 }
 
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   padding: 4px 6px;
   background: linear-gradient(180deg, #fff 0%, #f5f0e8 100%);
   border: 1px solid rgba(0, 0, 0, 0.07);
@@ -887,7 +888,8 @@ html.site-frensis .product-card-image__volume {
   color: var(--v-dark-text);
 }
 
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   background: var(--v-badge-bg);
   border-color: var(--v-card-line);
   box-shadow: none;
@@ -1296,7 +1298,8 @@ html.site-frensis .product-card .product-card-body-important-list__item {
   line-height: 1.35;
 }
 
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   border-color: transparent;
   color: #4a4a4a;
   font-size: 10px;
@@ -1433,7 +1436,8 @@ html.site-frensis .product-card .product-card-body__description-toggle {
 }
 
 html.site-frensis .product-card .product-card-body-important__title,
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   font-size: 11px;
 }
 
@@ -2250,6 +2254,14 @@ html.site-frensis .product-card-image__in-cart {
   line-height: 14.5px;
 }
 
+html.site-frensis .product-card-image__custom.after-in-cart {
+  top: 36px;
+}
+
+html.site-frensis .product-card-image__custom.after-both {
+  top: 79px;
+}
+
 html.site-frensis .brand-header-actions {
   scroll-margin-top: 10px;
 }
@@ -2628,13 +2640,15 @@ html.site-frensis .product-card-image__in-cart {
   color: #fff;
 }
 
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   border: 0;
   border-radius: 999px !important;
   box-shadow: var(--p-shadow-soft);
 }
 
-html.site-frensis .product-card-image-badges__badge:nth-child(1) {
+html.site-frensis .product-card-image-badges__badge:nth-child(1),
+html.site-frensis .product-card-image__custom {
   background: var(--p-rose-pale);
   color: var(--p-rose-text);
 }
@@ -3223,7 +3237,8 @@ html.site-frensis .live-checkouts__dot {
   height: 8px;
 }
 
-html.site-frensis .product-card-image-badges__badge {
+html.site-frensis .product-card-image-badges__badge,
+html.site-frensis .product-card-image__custom {
   padding: 3px 5px;
   font-size: 10px;
   font-weight: 600;

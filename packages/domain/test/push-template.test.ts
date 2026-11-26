@@ -1,0 +1,59 @@
+import { expect, test } from 'vitest'
+import { pushTemplateSchema, pushTextLength } from '../src/push-template.ts'
+
+function template(fields: { title?: string; body?: string } = {}) {
+  return {
+    title: fields.title ?? 'Привіт',
+    body: fields.body ?? 'Текст',
+    image: null,
+    offerKind: 'none',
+    giftMl: null,
+    discountPercent: null,
+    scheduleKind: 'daily',
+    sendAt: null,
+    dailyTime: '10:00',
+    delayHours: null,
+    enabled: false,
+  }
+}
+
+test('R7 pushTextLength counts "⚠️", "1️⃣" and "🎁" as one character each', () => {
+  expect(pushTextLength('⚠️')).toBe(1)
+  expect(pushTextLength('1️⃣')).toBe(1)
+  expect(pushTextLength('🎁')).toBe(1)
+  expect(pushTextLength('a⚠️1️⃣🎁')).toBe(4)
+})
+
+test('R7 a body of 250 emoji characters is accepted and 251 is rejected', () => {
+  expect(pushTemplateSchema.safeParse(template({ body: '⚠️'.repeat(250) })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ body: '1️⃣'.repeat(250) })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ body: '🎁'.repeat(250) })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ body: '⚠️'.repeat(251) })).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(template({ body: '1️⃣'.repeat(251) })).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(template({ body: '🎁'.repeat(251) })).success).toBe(false)
+})
+
+test('R7 the body length is taken after trim, so 250 characters with spaces around are accepted', () => {
+  expect(pushTemplateSchema.safeParse(template({ body: `  ${'⚠️'.repeat(250)}  ` })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ body: `  ${'⚠️'.repeat(251)}  ` })).success).toBe(false)
+})
+
+test('R7 a title of 1 to 80 emoji characters is accepted, an empty one and 81 are rejected', () => {
+  expect(pushTemplateSchema.safeParse(template({ title: '⚠️' })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ title: '1️⃣'.repeat(80) })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ title: '1️⃣'.repeat(81) })).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(template({ title: '   ' })).success).toBe(false)
+})
+
+test('R7 a body over 1000 code points or a title over 320 is rejected as too_long even when the grapheme count fits', () => {
+  const family = '👨‍👩‍👧‍👦'
+  const longBody = pushTemplateSchema.safeParse(template({ body: family.repeat(160) }))
+  const longTitle = pushTemplateSchema.safeParse(template({ title: family.repeat(70) }))
+
+  expect(longBody.success).toBe(false)
+  expect(JSON.stringify(longBody.error?.issues)).toContain('too_long')
+  expect(longTitle.success).toBe(false)
+  expect(JSON.stringify(longTitle.error?.issues)).toContain('too_long')
+  expect(pushTemplateSchema.safeParse(template({ body: '⚠️'.repeat(250) })).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(template({ title: '⚠️'.repeat(80) })).success).toBe(true)
+})

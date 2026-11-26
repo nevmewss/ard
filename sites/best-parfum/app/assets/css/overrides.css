@@ -368,7 +368,8 @@ html.site-best-parfum .product-card-image-badges {
   flex-wrap: nowrap;
 }
 
-html.site-best-parfum .product-card-image-badges__badge {
+html.site-best-parfum .product-card-image-badges__badge,
+html.site-best-parfum .product-card-image__custom {
   padding: 4px 6px;
   background: linear-gradient(180deg, #fff 0%, #f5f0e8 100%);
   border: 1px solid rgba(0, 0, 0, 0.07);

@@ -10,3 +10,9 @@ export function displayTitle(catalogTitle: string): string {
 export function displayTitleWithoutKind(catalogTitle: string): string {
   return displayTitle(catalogTitle).replace(/^Парфум\s+/u, '')
 }
+
+export function displayTitleWithNumber(catalogTitle: string): string {
+  const number = /^(?:Парфуми|Пробник)\s*№\s*(\d+)/u.exec(catalogTitle)?.[1]
+  const title = displayTitle(catalogTitle)
+  return number ? title.replace(/^(Парфум|Пробник)/u, `$1 №${number}`) : title
+}

@@ -10,6 +10,12 @@ export type PushOffer =
 
 export type PushOrderOffer = Exclude<PushOffer, { kind: 'wheel' }> | { kind: 'wheel'; token: string; wheelMl: 5 | 10 }
 
+export const PUSH_OFFER_MS = 24 * 60 * 60 * 1000
+
+export function pushOfferSecondsLeft(sentAt: Date, now: Date): number {
+  return Math.ceil((sentAt.getTime() + PUSH_OFFER_MS - now.getTime()) / 1000)
+}
+
 // 32 random bytes in base64url, apps/api/src/push/payload.ts
 export const pushTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 

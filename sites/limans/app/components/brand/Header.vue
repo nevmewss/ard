@@ -5,6 +5,12 @@ const { brand } = useAppConfig()
 const { text } = useSettings()
 const { show: showCabinet, state: cabinet } = useCabinet()
 const sections = await useSiteSections()
+const tiles = await useCatalogTiles()
+const collections = computed(() => [
+  ...tiles.value.seasons,
+  ...tiles.value.tastes,
+  ...tiles.value.rows.flat().filter(tile => tile.key === 'unusual' || tile.key === 'sets'),
+])
 const phones = computed(() => [text('contacts.phone1'), text('contacts.phone2')].filter(Boolean))
 </script>
 
@@ -108,6 +114,21 @@ const phones = computed(() => [text('contacts.phone1'), text('contacts.phone2')]
             active-class="active"
           >
             {{ item.title }}
+          </NuxtLink>
+        </nav>
+        <nav
+          v-if="collections.length"
+          class="site-header-menu collections"
+          aria-label="Підбірки ароматів"
+        >
+          <NuxtLink
+            v-for="item in collections"
+            :key="item.key"
+            :to="item.to"
+            class="site-header-menu__link"
+            active-class="active"
+          >
+            {{ item.label }}
           </NuxtLink>
         </nav>
       </PageContainer>
@@ -402,6 +423,14 @@ const phones = computed(() => [text('contacts.phone1'), text('contacts.phone2')]
       border-color 0.15s ease;
   }
 
+  .site-header-menu.collections {
+    margin-top: -8px;
+  }
+
+  .site-header-menu.collections .site-header-menu__link {
+    font-weight: 800;
+  }
+
   .site-header-menu__link:hover {
     color: var(--lm-orange);
   }
@@ -412,6 +441,7 @@ const phones = computed(() => [text('contacts.phone1'), text('contacts.phone2')]
 
   .brand-header-actions {
     max-width: 560px;
+    margin-right: 0;
   }
 }
 </style>

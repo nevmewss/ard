@@ -58,6 +58,7 @@ function onSent() {
       <HeaderLeadForm
         v-if="open === 'replace'"
         kind="replace"
+        with-message
         @sent="onSent"
       />
       <HeaderLeadForm
@@ -175,8 +176,15 @@ function onSent() {
 @media (min-width: 960px) {
   .header-notices {
     grid-template-columns: minmax(0, 360px) auto;
-    justify-content: center;
-    gap: 14px 48px;
+    justify-content: start;
+    gap: 14px 64px;
+  }
+
+  .header-notices-links {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 60px;
+    padding-top: 12px;
   }
 }
 </style>

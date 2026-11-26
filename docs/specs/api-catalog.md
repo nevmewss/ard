@@ -31,7 +31,7 @@ type CatalogResponse = {
     image: { original: string; small: string; width: number; height: number } // CAT-23, a product without an image is not in the answer
   }[]
   hits: string[] // CAT-18, skus of products with isTop in the one common hits order
-  settings: Partial<Record<SettingKey, SettingValue>> // domain-site-settings.md; every key of SETTINGS, only the ten optional ones (SS-1) may be absent (CAT-12)
+  settings: Partial<Record<SettingKey, SettingValue>> // domain-site-settings.md; every key of SETTINGS, only the eighteen optional ones (SS-1) may be absent (CAT-12)
 }
 ```
 

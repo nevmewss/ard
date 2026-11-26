@@ -5,6 +5,8 @@ import {
   DISCOUNT_MAX,
   FEE_MAX,
   HOURS_MAX,
+  LABEL_MAX,
+  MENU_FROM_KEYS,
   PERCENT_MAX,
   PIXEL_KEYS,
   SETTINGS,
@@ -66,6 +68,9 @@ const tooLargeLimits = { percent: PERCENT_MAX, hours: HOURS_MAX, fee: FEE_MAX, d
 
 function problemText(key: SettingKey, problem: SettingProblem): string {
   const kind = SETTINGS.find(setting => setting.key === key)?.kind
+  if (problem === 'too_long' && kind === 'label') {
+    return `не больше ${LABEL_MAX} символов`
+  }
   if (problem === 'too_large' && kind && kind in tooLargeLimits) {
     return `не больше ${tooLargeLimits[kind as keyof typeof tooLargeLimits]}`
   }
@@ -102,6 +107,12 @@ const groups: { key: SettingGroup; title: string; description: string }[] = [
     description: 'Остатки, просмотры и заказы, которые видны в карточке товара',
   },
   {
+    key: 'labels',
+    title: 'Надписи на фото товару',
+    description:
+      'Четыре надписи на фото карточки товара. Каждую можно переписать как угодно, показать только в нужных разделах или убрать, пустое поле значит, что надписи нет. Метка {число} в "Об\'єм", "Стійкість" и "Масла" заменяется числом товара. Общее значение действует на всех сайтах, у сайта может быть своё',
+  },
+  {
     key: 'description',
     title: 'Описание товаров',
     description:
@@ -134,6 +145,8 @@ const matrixKinds: Record<SettingKind, MatrixRow['kind']> = {
   metaPixels: 'text',
   tiktokPixels: 'text',
   gtmContainers: 'text',
+  label: 'text',
+  sections: 'sections',
 }
 
 const suffixes: Partial<Record<SettingKind, string>> = {
@@ -201,6 +214,10 @@ const problems = computed(() =>
   })
 )
 
+const menuSites = computed(() =>
+  matrixSites.value.filter(site => menuKeys.some(key => draft[key]?.sites[site.slug] !== undefined))
+)
+
 const pixelSites = computed<MatrixSite[]>(() => sitesStore.sites.map(site => ({ slug: site.slug, title: site.title })))
 
 const pixelRows = computed<PixelRow[]>(() =>
@@ -236,9 +253,15 @@ function marks(key: SettingKey): Record<string, MatrixMark> {
 
 const setTextKeys: SettingKey[] = ['cart.setTitle', 'cart.setText']
 
-function rowsOf(group: SettingGroup): MatrixRow[] {
+const menuKeys: SettingKey[] = Object.values(MENU_FROM_KEYS)
+
+function rowsOf(group: SettingGroup, isMenu = false): MatrixRow[] {
   return SETTINGS.filter(
-    setting => setting.group === group && !setTextKeys.includes(setting.key) && draft[setting.key]
+    setting =>
+      setting.group === group &&
+      !setTextKeys.includes(setting.key) &&
+      menuKeys.includes(setting.key) === isMenu &&
+      draft[setting.key]
   ).map(setting => ({
     key: setting.key,
     label: setting.label,
@@ -421,6 +444,21 @@ async function discardAll() {
             @common="onCommon"
             @site="onSite"
           />
+          <template v-if="group.key === 'labels' && menuSites.length">
+            <div class="settings-page__heading">
+              <h3 class="settings-page__subtitle">Нижнє меню</h3>
+              <p class="settings-page__description">
+                Строка "Від ... грн" на плитках нижнего меню у каждого сайта своя. Пустое поле значит, что строки на
+                плитке нет. Плитки limans правятся на странице "Особенности", в блоке "Плитки каталога"
+              </p>
+            </div>
+            <SiteMatrix
+              :rows="rowsOf(group.key, true)"
+              :sites="menuSites"
+              @common="onCommon"
+              @site="onSite"
+            />
+          </template>
           <ul
             v-if="problems.some(item => item.group === group.key)"
             class="settings-page__errors"
@@ -534,6 +572,11 @@ async function discardAll() {
 
 .settings-page__title {
   font-size: 16px;
+  font-weight: 600;
+}
+
+.settings-page__subtitle {
+  font-size: 14px;
   font-weight: 600;
 }
 

@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { LABEL_SECTION_TITLES, LABEL_SECTIONS, type LabelSection } from '@limans/domain/site-settings'
 import type { PropType } from 'vue'
 import type { MatrixAddress, MatrixRange, MatrixValue } from './SiteMatrix.vue'
 
 // type null: an empty cell is null, which a constructor list would reject at runtime
 const props = defineProps({
-  kind: { type: String as PropType<'number' | 'range' | 'text' | 'addresses'>, required: true },
+  kind: { type: String as PropType<'number' | 'range' | 'text' | 'addresses' | 'sections'>, required: true },
   modelValue: { type: null as unknown as PropType<MatrixValue>, required: true },
   label: { type: String, required: true },
   tone: { type: String as PropType<'common' | 'own'>, default: 'common' },
@@ -31,8 +32,18 @@ function toText(value: MatrixValue) {
   return value === null || typeof value === 'object' ? '' : String(value)
 }
 
+const pickedSections = computed(() => (props.modelValue ?? []) as string[])
+
+function toggleSection(section: LabelSection) {
+  const picked = pickedSections.value
+  emit(
+    'update:modelValue',
+    LABEL_SECTIONS.filter(item => (item === section ? !picked.includes(item) : picked.includes(item)))
+  )
+}
+
 const modalOpen = ref(props.autofocus && props.kind === 'addresses')
-const addressList = computed(() => (Array.isArray(props.modelValue) ? props.modelValue : []))
+const addressList = computed(() => (Array.isArray(props.modelValue) ? (props.modelValue as MatrixAddress[]) : []))
 const addressSummary = computed(() => plural(addressList.value.length, 'адрес', 'адреса', 'адресов'))
 
 function closeModal() {
@@ -182,6 +193,25 @@ function commit() {
     @keydown.enter="commitText"
   />
   <span
+    v-else-if="kind === 'sections'"
+    class="matrix-sections"
+    :class="{ own: tone === 'own' }"
+    role="group"
+    :aria-label="label"
+  >
+    <button
+      v-for="section in LABEL_SECTIONS"
+      :key="section"
+      type="button"
+      class="matrix-sections__chip"
+      :class="{ active: pickedSections.includes(section) }"
+      :aria-pressed="pickedSections.includes(section)"
+      @click="toggleSection(section)"
+    >
+      {{ LABEL_SECTION_TITLES[section] }}
+    </button>
+  </span>
+  <span
     v-else-if="kind === 'addresses'"
     class="matrix-addresses"
   >
@@ -272,6 +302,35 @@ function commit() {
   align-items: center;
   gap: 8px;
   font-size: 14px;
+}
+
+.matrix-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 230px;
+}
+
+.matrix-sections.own {
+  padding: 4px;
+  background: var(--admin-own-bg);
+  border-radius: var(--ui-radius);
+}
+
+.matrix-sections__chip {
+  padding: 3px 10px;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: calc(var(--ui-radius) * 3);
+  background: transparent;
+  color: var(--ui-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.matrix-sections__chip.active {
+  border-color: var(--ui-primary);
+  background: var(--ui-primary);
+  color: var(--ui-text-inverted);
 }
 
 .matrix-range {

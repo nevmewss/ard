@@ -20,18 +20,17 @@ declare module '@nuxt/schema' {
         section: string
         title: string
         volume: string
-        from?: string
         marker?: 'women' | 'men' | 'unisex'
       }[]
     }
     catalog: {
-      cleanTitles: boolean | 'withoutKind'
+      cleanTitles: boolean | 'withoutKind' | 'withNumber'
       sectionTitles: Record<string, string>
     }
     headerToast: {
       confetti: boolean
     }
-    checkout?: { courier: boolean }
+    checkout?: { courier: boolean; paymentStep?: boolean; linePriceNote?: string }
     cartButton: { icon: 'bag' | 'basket' } | { emoji: string }
     scrollTop?: { label: string; target: string }
     cart: {
@@ -42,7 +41,6 @@ declare module '@nuxt/schema' {
     }
     certificate?: { text: string; note?: string; image: string }
     card: {
-      badges: { longevity: string; oils: string }
       description: { showLabel: string; hideLabel: string }
       important?: { title: string; items: string[] }
       left: { label: string }

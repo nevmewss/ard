@@ -22,6 +22,7 @@ export type PwaOpenResponse =
       nameField: boolean
       phoneField: boolean
       subscribed: boolean
+      consented: boolean
       vapidPublicKey: string
     }
   | { error: 'X-Site header is missing' }
@@ -55,7 +56,7 @@ export type PwaPushOpenResponse =
   | { error: 'invalid_push_open' }
 
 export type PwaOfferResponse =
-  | { offer: PushOffer | null; pending: { token: string; text: string } | null }
+  | { offer: PushOffer | null; pending: { token: string; text: string; secondsLeft: number } | null }
   | { error: 'X-Site header is missing' }
   | { error: `Unknown site ${string}` }
   | { error: 'invalid_offer_query' }

@@ -1,5 +1,5 @@
 import type { GiftVolume } from '@limans/domain/cabinet'
-import type { PushOffer } from '@limans/domain/push-offer'
+import { pushOfferSecondsLeft, type PushOffer } from '@limans/domain/push-offer'
 import { randomInt } from 'node:crypto'
 import { and, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import { db, type Tx } from '../db/client.ts'
@@ -41,26 +41,39 @@ async function latestDelivery(siteId: number, browserId: string) {
   return row ?? null
 }
 
+function secondsLeft(row: typeof pushDeliveries.$inferSelect): number {
+  return pushOfferSecondsLeft(row.status === 'sent' ? row.sentAt! : row.createdAt, new Date())
+}
+
 export async function liveOffer(
   siteId: number,
   browserId: string,
   attemptOrderId: number | null
 ): Promise<LiveOffer | null> {
   const row = await latestDelivery(siteId, browserId)
-  if (!row || row.openedAt === null || (row.orderId !== null && row.orderId !== attemptOrderId)) {
+  if (
+    !row ||
+    row.openedAt === null ||
+    (row.orderId !== null && row.orderId !== attemptOrderId) ||
+    secondsLeft(row) <= 0
+  ) {
     return null
   }
   const offer = offerOf(row)
   return offer && { deliveryId: row.id, offer }
 }
 
-export async function pendingOffer(siteId: number, browserId: string): Promise<{ token: string; text: string } | null> {
+export async function pendingOffer(
+  siteId: number,
+  browserId: string
+): Promise<{ token: string; text: string; secondsLeft: number } | null> {
   const row = await latestDelivery(siteId, browserId)
   // body is null for a delivery sent before the snapshot column existed, such a push has no text to show
   if (!row || row.openedAt !== null || row.body === null || offerOf(row) === null) {
     return null
   }
-  return { token: row.token, text: row.body }
+  const left = secondsLeft(row)
+  return left > 0 ? { token: row.token, text: row.body, secondsLeft: left } : null
 }
 
 export async function openPush(siteId: number, browserId: string, token: string): Promise<PushOffer | null> {

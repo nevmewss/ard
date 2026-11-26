@@ -1,4 +1,4 @@
-import type { PwaEvent, PwaOpen, PwaPermission, PwaRegister, PwaSubscription } from '@limans/domain/pwa'
+import type { PwaEvent, PwaOpen, PwaPushState, PwaRegister, PwaSubscription } from '@limans/domain/pwa'
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import { db } from './db/client.ts'
 import { pushSubscriptions, pwaInstalls, pwaSettings } from './db/schema.ts'
@@ -46,18 +46,23 @@ export async function getPwaSettings() {
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
 // push_state_at moves only when the state changes, granted_at only the first time it becomes granted
-async function applyPermission(tx: Tx, siteId: number, browserId: string, permission: PwaPermission) {
+async function applyPermission(tx: Tx, siteId: number, browserId: string, permission: PwaPushState) {
   const now = new Date()
   const row = and(eq(pwaInstalls.siteId, siteId), eq(pwaInstalls.browserId, browserId))
+  // the browser still says "default" after our own "Ні", and that is no change of the answer
+  const state =
+    permission === 'default'
+      ? sql`case when ${pwaInstalls.pushState} = 'declined' then 'declined' else 'default' end`
+      : sql`${permission}`
   await tx
     .update(pwaInstalls)
     .set({
-      pushState: permission,
-      pushStateAt: sql`case when ${pwaInstalls.pushState} is distinct from ${permission} then ${now} else ${pwaInstalls.pushStateAt} end`,
+      pushState: state,
+      pushStateAt: sql`case when ${pwaInstalls.pushState} is distinct from ${state} then ${now} else ${pwaInstalls.pushStateAt} end`,
       ...(permission === 'granted' && { grantedAt: sql`coalesce(${pwaInstalls.grantedAt}, ${now})` }),
     })
     .where(row)
-  if (permission !== 'granted') {
+  if (permission === 'denied' || permission === 'default') {
     await tx
       .update(pushSubscriptions)
       .set({ disabledAt: now, disabledReason: permission })
@@ -91,7 +96,7 @@ export async function openPwa(siteId: number, open: PwaOpen, settings: { nameFie
           registeredAt: firstValue(pwaInstalls.registeredAt),
         },
       })
-      .returning({ registeredAt: pwaInstalls.registeredAt })
+      .returning({ registeredAt: pwaInstalls.registeredAt, grantedAt: pwaInstalls.grantedAt })
     if (open.permission) {
       await applyPermission(tx, siteId, open.browserId, open.permission)
     }
@@ -106,7 +111,7 @@ export async function openPwa(siteId: number, open: PwaOpen, settings: { nameFie
         )
       )
       .limit(1)
-    return { registered: row?.registeredAt != null, subscribed: live !== undefined }
+    return { registered: row?.registeredAt != null, subscribed: live !== undefined, consented: row?.grantedAt != null }
   })
 }
 
@@ -132,7 +137,7 @@ export async function registerPwa(
   return existing ? 'ok' : 'unknown'
 }
 
-export async function savePwaPermission(siteId: number, browserId: string, permission: PwaPermission) {
+export async function savePwaPermission(siteId: number, browserId: string, permission: PwaPushState) {
   await db.transaction(tx => applyPermission(tx, siteId, browserId, permission))
 }
 

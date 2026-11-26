@@ -7,6 +7,7 @@ export type E2eSite = Readonly<{
   priceOffset: number
   buyLabel: string
   warehouseLabel: string
+  paymentStep: boolean
   port: number
 }>
 
@@ -18,6 +19,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 0,
       buyLabel: 'Додати в кошик',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3100,
     },
     {
@@ -26,6 +28,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 7,
       buyLabel: 'Додати в кошик',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3110,
     },
     {
@@ -34,6 +37,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 14,
       buyLabel: 'Додати в кошик',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3111,
     },
     {
@@ -42,6 +46,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 21,
       buyLabel: 'Купити',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3112,
     },
     {
@@ -50,6 +55,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 28,
       buyLabel: 'Купити',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3113,
     },
     {
@@ -58,6 +64,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 35,
       buyLabel: 'Додати в кошик',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3114,
     },
     {
@@ -66,6 +73,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 42,
       buyLabel: 'Додати в кошик',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3115,
     },
     {
@@ -74,6 +82,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 49,
       buyLabel: 'Купити',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3116,
     },
     {
@@ -82,6 +91,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 56,
       buyLabel: 'Купити',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3117,
     },
     {
@@ -90,6 +100,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 63,
       buyLabel: 'Купити',
       warehouseLabel: 'Нова пошта',
+      paymentStep: false,
       port: 3118,
     },
     {
@@ -98,6 +109,7 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       priceOffset: 70,
       buyLabel: 'Купити',
       warehouseLabel: 'Відділення',
+      paymentStep: true,
       port: 3119,
     },
   ].map(site => Object.freeze(site))

@@ -774,6 +774,14 @@ const COMMON_AND_BOTH_KEYS = Object.freeze([
   'cart.fopIban',
   'cart.fopTaxId',
   'cart.fopCard',
+  'labels.custom',
+  'labels.customSections',
+  'labels.volume',
+  'labels.volumeSections',
+  'labels.longevity',
+  'labels.longevitySections',
+  'labels.oils',
+  'labels.oilsSections',
 ])
 
 const SEEDED_SITE_VALUES = Object.freeze({
@@ -829,6 +837,7 @@ test('CAT-12 a site takes its own site values, its own eyes range, and the commo
         k =>
           k !== 'card.watchingRegular' &&
           k !== 'sale.timerMinutes' &&
+          !k.startsWith('labels.menu') &&
           k !== 'pixels.meta' &&
           k !== 'pixels.tiktok' &&
           k !== 'pixels.gtm'

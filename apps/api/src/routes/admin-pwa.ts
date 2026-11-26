@@ -7,6 +7,7 @@ import type {
   AdminPwaSettingsResponse,
 } from '@limans/contracts/admin-pwa'
 import { PWA_INSTALL_PLACES } from '@limans/domain/pwa'
+import { PWA_ORDER_STATUS_IDS, type PwaOrderStatus } from '@limans/domain/pwa-stats'
 import { pushTemplateProblems, pushTemplateSchema } from '@limans/domain/push-template'
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -58,6 +59,10 @@ const leadsQuerySchema = z.object({
   push: param(z.enum(['granted', 'denied', 'none'])),
   bought: param(z.enum(['yes', 'no'])),
   device: param(z.enum(['iphone', 'android', 'computer'])),
+  q: param(z.string().trim().min(1).max(64)),
+  status: param(z.enum(Object.keys(PWA_ORDER_STATUS_IDS) as [PwaOrderStatus, ...PwaOrderStatus[]])),
+  pushOrder: param(z.enum(['yes', 'no'])),
+  removed: param(z.enum(['yes', 'no'])),
   page: param(
     z
       .string()
@@ -142,7 +147,7 @@ export const adminPwaRoute = new Hono<AdminEnv>()
     if (!parsed.success) {
       return c.json({ error: 'invalid_request' } satisfies AdminPwaLeadsResponse, 400)
     }
-    const { sites, from, to, push, bought, device, page } = parsed.data
+    const { sites, from, to, push, bought, device, q, status, pushOrder, removed, page } = parsed.data
     const filters = {
       sites: sites?.split(',').filter(Boolean) ?? [],
       from,
@@ -150,6 +155,10 @@ export const adminPwaRoute = new Hono<AdminEnv>()
       push,
       bought: bought === undefined ? undefined : bought === 'yes',
       device,
+      search: q,
+      orderStatus: status,
+      pushOrder: pushOrder === undefined ? undefined : pushOrder === 'yes',
+      removed: removed === undefined ? undefined : removed === 'yes',
       page: page ?? 1,
     }
     const [leads, stats] = await Promise.all([pwaLeads(filters), pwaStats(filters)])

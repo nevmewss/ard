@@ -67,12 +67,13 @@ export const pwaRoute = new Hono<{ Variables: { site: Site } }>()
     }
 
     const settings = await getPwaSettings()
-    const { registered, subscribed } = await openPwa(c.get('site').id, parsed.data, settings)
+    const { registered, subscribed, consented } = await openPwa(c.get('site').id, parsed.data, settings)
     return c.json({
       registrationRequired: !registered,
       nameField: settings.nameField,
       phoneField: settings.phoneField,
       subscribed,
+      consented,
       vapidPublicKey: env.VAPID_PUBLIC_KEY ?? '',
     } satisfies PwaOpenResponse)
   })

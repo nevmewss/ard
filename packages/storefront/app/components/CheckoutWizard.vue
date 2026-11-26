@@ -8,8 +8,16 @@ const order = useOrderStore()
 const push = usePushOfferStore()
 const { rows, totals, fullTotals, catalogTotal, rates } = useCart()
 const { submit } = useOrderSubmit()
-const { text } = useSettings()
+const paymentStep = Boolean(useSiteConfig().checkout?.paymentStep)
+const confirmStep = paymentStep ? 4 : 3
 const error = ref('')
+const deliveryAddress = computed(() =>
+  checkout.deliveryType === 'courier'
+    ? [checkout.city, `кур’єр, ${checkout.street} ${checkout.house}`, checkout.flat && `кв. ${checkout.flat}`]
+        .filter(Boolean)
+        .join(', ')
+    : `${checkout.city}, ${checkout.warehouse}`
+)
 const root = useTemplateRef('root')
 
 function validContacts(): boolean {
@@ -54,6 +62,14 @@ function validCourier(): boolean {
   return !error.value && !checkout.courierErrors.street && !checkout.courierErrors.house
 }
 
+function validPayment(): boolean {
+  if (paymentStep && !checkout.payment) {
+    error.value = 'Оберіть спосіб оплати.'
+    return false
+  }
+  return true
+}
+
 function goTo(step: number) {
   error.value = ''
   checkout.step = step
@@ -66,9 +82,14 @@ function prefillPhone() {
 }
 
 function confirm() {
-  if (validContacts() && validDelivery()) {
-    submit()
+  if (!validContacts() || !validDelivery()) {
+    return
   }
+  if (!validPayment()) {
+    checkout.step = 3
+    return
+  }
+  submit()
 }
 
 watch(
@@ -80,11 +101,18 @@ watch(
     await nextTick()
     root.value
       ?.querySelector<HTMLElement>(
-        `[data-step="${step}"] input:not(:disabled):not([type='checkbox']), [data-step="${step}"] textarea`
+        `[data-step="${step}"] input:not(:disabled):not([type='checkbox']):not([type='radio']), [data-step="${step}"] textarea`
       )
       ?.focus({ preventScroll: true })
   },
   { immediate: true }
+)
+
+watch(
+  () => checkout.payment,
+  () => {
+    error.value = ''
+  }
 )
 
 watch(catalogTotal, () => {
@@ -141,7 +169,25 @@ watch(
       <div class="checkout-wizard-step-order">
         <h3 class="checkout-wizard-step-order__title">Ваше замовлення</h3>
         <CheckoutLines />
-        <p class="checkout-wizard-step-order__total">
+        <template v-if="paymentStep">
+          <CheckoutFees />
+          <p class="checkout-wizard-step__total">
+            <span>Сума замовлення:</span>
+            <strong>
+              <s
+                v-if="fullTotals"
+                class="checkout-wizard-step__old-total"
+              >
+                {{ formatPrice(fullTotals.total) }}
+              </s>
+              {{ formatPrice(order.serverTotal ?? totals.total) }}
+            </strong>
+          </p>
+        </template>
+        <p
+          v-else
+          class="checkout-wizard-step-order__total"
+        >
           <span>Вартість парфумів:</span>
           <strong>
             <s
@@ -153,12 +199,19 @@ watch(
             {{ formatPrice(totals.products) }}
           </strong>
         </p>
-        <small class="checkout-wizard-step-order__note">Без вартості флакона, спрею та пакування</small>
+        <small
+          v-if="!paymentStep"
+          class="checkout-wizard-step-order__note"
+        >
+          Без вартості флакона, спрею та пакування
+        </small>
       </div>
       <div class="checkout-wizard-step-progress">
-        <span class="checkout-wizard-step-progress__bar active" />
-        <span class="checkout-wizard-step-progress__bar" />
-        <span class="checkout-wizard-step-progress__bar" />
+        <span
+          v-for="bar in confirmStep"
+          :key="bar"
+          :class="['checkout-wizard-step-progress__bar', { active: bar <= 1 }]"
+        />
       </div>
       <h3 class="checkout-wizard-step__title">Контактні дані</h3>
       <label class="checkout-wizard-step-field">
@@ -214,9 +267,11 @@ watch(
         ← Назад
       </button>
       <div class="checkout-wizard-step-progress">
-        <span class="checkout-wizard-step-progress__bar active" />
-        <span class="checkout-wizard-step-progress__bar active" />
-        <span class="checkout-wizard-step-progress__bar" />
+        <span
+          v-for="bar in confirmStep"
+          :key="bar"
+          :class="['checkout-wizard-step-progress__bar', { active: bar <= 2 }]"
+        />
       </div>
       <h3 class="checkout-wizard-step__title">Доставка</h3>
       <div class="checkout-wizard-step-order">
@@ -237,11 +292,12 @@ watch(
         class="checkout-wizard-step__next"
         @click="validDelivery() && goTo(3)"
       >
-        Перейти до підтвердження
+        {{ paymentStep ? 'Перейти до оплати' : 'Перейти до підтвердження' }}
       </button>
     </section>
 
     <section
+      v-if="paymentStep"
       v-show="checkout.step === 3"
       class="checkout-wizard-step"
       data-step="3"
@@ -254,67 +310,80 @@ watch(
         ← Назад
       </button>
       <div class="checkout-wizard-step-progress">
-        <span class="checkout-wizard-step-progress__bar active" />
-        <span class="checkout-wizard-step-progress__bar active" />
-        <span class="checkout-wizard-step-progress__bar active" />
+        <span
+          v-for="bar in confirmStep"
+          :key="bar"
+          :class="['checkout-wizard-step-progress__bar', { active: bar <= 3 }]"
+        />
+      </div>
+      <h3 class="checkout-wizard-step__title">Спосіб оплати</h3>
+      <CheckoutPayment />
+      <p class="checkout-wizard-step__total">
+        <span>Сума замовлення:</span>
+        <strong>
+          <s
+            v-if="fullTotals"
+            class="checkout-wizard-step__old-total"
+          >
+            {{ formatPrice(fullTotals.total) }}
+          </s>
+          {{ formatPrice(order.serverTotal ?? totals.total) }}
+        </strong>
+      </p>
+      <button
+        type="button"
+        class="checkout-wizard-step__next"
+        @click="validPayment() && goTo(4)"
+      >
+        Перейти до підтвердження
+      </button>
+    </section>
+
+    <section
+      v-show="checkout.step === confirmStep"
+      class="checkout-wizard-step"
+      :data-step="confirmStep"
+    >
+      <button
+        type="button"
+        class="checkout-wizard-step__back"
+        @click="goTo(confirmStep - 1)"
+      >
+        ← Назад
+      </button>
+      <div class="checkout-wizard-step-progress">
+        <span
+          v-for="bar in confirmStep"
+          :key="bar"
+          :class="['checkout-wizard-step-progress__bar', { active: bar <= confirmStep }]"
+        />
       </div>
       <h3 class="checkout-wizard-step__title">Підтвердження замовлення</h3>
       <CheckoutLines />
-      <p
-        v-if="checkout.premiumSet"
-        class="checkout-wizard-step-premium"
+      <CheckoutFees />
+      <div
+        v-if="paymentStep"
+        class="checkout-wizard-step-details"
       >
-        <span>★ {{ text('cart.setTitle') }}</span>
-        <strong>{{ formatPrice(rates.premiumSetPrice) }}</strong>
-      </p>
-      <div class="checkout-wizard-step-fees">
-        <p
-          v-if="totals.feeUnits"
-          class="checkout-wizard-step-fees-row"
-        >
-          <span
-            class="checkout-wizard-step-fees-row__icon"
-            aria-hidden="true"
-          >
-            🧪
-          </span>
-          <span class="checkout-wizard-step-fees-row__name">
-            Флакон
-            <small v-if="totals.feeUnits">× {{ totals.feeUnits }}</small>
-          </span>
-          <span aria-hidden="true">—</span>
-          <strong>{{ formatPrice(totals.bottle) }}</strong>
+        <p class="checkout-wizard-step-details-row">
+          <span>Отримувач:</span>
+          <strong>
+            {{ checkout.name }} {{ checkout.surname }},
+            <span class="checkout-wizard-step-details-row__phone">{{ checkout.phone }}</span>
+          </strong>
         </p>
-        <p
-          v-if="totals.feeUnits"
-          class="checkout-wizard-step-fees-row"
-        >
-          <span
-            class="checkout-wizard-step-fees-row__icon"
-            aria-hidden="true"
-          >
-            💧
-          </span>
-          <span class="checkout-wizard-step-fees-row__name">
-            Спрей
-            <small v-if="totals.feeUnits">× {{ totals.feeUnits }}</small>
-          </span>
-          <span aria-hidden="true">—</span>
-          <strong>{{ formatPrice(totals.spray) }}</strong>
+        <p class="checkout-wizard-step-details-row">
+          <span>Доставка:</span>
+          <strong>{{ deliveryAddress }}</strong>
         </p>
-        <p class="checkout-wizard-step-fees-row">
-          <span
-            class="checkout-wizard-step-fees-row__icon"
-            aria-hidden="true"
-          >
-            🎁
-          </span>
-          <span class="checkout-wizard-step-fees-row__name">Пакування</span>
-          <span aria-hidden="true">—</span>
-          <strong>{{ formatPrice(totals.packing) }}</strong>
+        <p class="checkout-wizard-step-details-row">
+          <span>Оплата:</span>
+          <strong>
+            {{ checkout.fop ? `на ФОП одразу, знижка ${rates.fopDiscountPercent}%` : 'Післяплата на Новій Пошті' }}
+          </strong>
         </p>
       </div>
-      <CheckoutFop />
+      <CheckoutFop v-else />
       <p class="checkout-wizard-step__total">
         <span>Підсумкова сума:</span>
         <strong>
@@ -401,7 +470,6 @@ watch(
 }
 
 .checkout-wizard-step-order__total strong,
-.checkout-wizard-step-premium strong,
 .checkout-wizard-step__total strong {
   color: var(--color-accent);
 }
@@ -420,7 +488,8 @@ watch(
 
 .checkout-wizard-step-progress {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 7px;
   margin: 14px 0 16px;
 }
@@ -480,56 +549,27 @@ watch(
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 14%, transparent);
 }
 
-.checkout-wizard-step-premium {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.checkout-wizard-step-details {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.checkout-wizard-step-details-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
   gap: 10px;
-  margin: 12px 0;
-  padding: 10px;
-  background: linear-gradient(
-    135deg,
-    var(--color-premium-soft) 0%,
-    var(--color-bg) 60%,
-    color-mix(in srgb, var(--color-secondary) 6%, var(--color-bg)) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
-  border-radius: var(--radius);
+  margin: 0;
   font-weight: 800;
 }
 
-.checkout-wizard-step-premium strong {
+.checkout-wizard-step-details-row strong {
+  text-align: right;
+}
+
+.checkout-wizard-step-details-row__phone {
   white-space: nowrap;
-}
-
-.checkout-wizard-step-fees {
-  margin: 16px 0;
-  padding-top: 6px;
-}
-
-.checkout-wizard-step-fees-row {
-  display: grid;
-  grid-template-columns: 42px 1fr auto auto;
-  align-items: center;
-  gap: 10px;
-  margin: 11px 0;
-}
-
-.checkout-wizard-step-fees-row__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  background: color-mix(in srgb, var(--color-secondary) 6%, var(--color-bg));
-  border: 1px solid color-mix(in srgb, var(--color-secondary) 22%, transparent);
-  border-radius: var(--radius-sm);
-  font-size: 23px;
-}
-
-.checkout-wizard-step-fees-row__name {
-  font-size: 18px;
-  font-weight: 900;
 }
 
 .checkout-wizard-step__total {

@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     site: '',
     siteSections: '',
     catalogTtlSeconds: 60,
-    gatewayUrl: 'https://api.storeforge.link/gateway',
+    gatewayUrl: 'https://api.limans.shop/gateway',
     gatewayProject: '',
     gatewayEnv: 'test',
     debugKey: '',

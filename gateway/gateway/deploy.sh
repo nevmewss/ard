@@ -21,7 +21,7 @@ NOTE="${1:-}"
 SSH_KEY="$HOME/.ssh/sixnine_vps"
 SSH_HOST="root@173.242.48.189"
 REMOTE="/opt/sixnine/gateway"
-PUBLIC="https://api.storeforge.link/gateway"
+PUBLIC="https://api.limans.shop/gateway"
 LOGFILE="$HERE/выкаты.log"
 
 ssh_do() { ssh -o BatchMode=yes -i "$SSH_KEY" "$SSH_HOST" "$@"; }

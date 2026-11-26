@@ -10,7 +10,7 @@ SSH_KEY="$HOME/.ssh/sixnine_vps"
 SSH_HOST="root@173.242.48.189"
 REMOTE=/opt/sixnine/limans
 CADDY_DIR=/opt/sixnine/caddy
-GATEWAY_PUBLIC=https://api.storeforge.link/gateway/health
+GATEWAY_PUBLIC=https://api.limans.shop/gateway/health
 BUILD_LOG=/tmp/limans-release-build.log
 PACKER=docker/storefront.prebuilt.Dockerfile
 

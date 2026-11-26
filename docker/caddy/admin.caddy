@@ -1,4 +1,4 @@
-admin.storeforge.link {
+admin.limans.shop {
 	encode zstd gzip
 	header {
 		X-Robots-Tag "noindex, nofollow"

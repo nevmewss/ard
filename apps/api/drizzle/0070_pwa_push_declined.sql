@@ -1,0 +1,2 @@
+ALTER TABLE "pwa_installs" DROP CONSTRAINT "pwa_installs_push_state_known";--> statement-breakpoint
+ALTER TABLE "pwa_installs" ADD CONSTRAINT "pwa_installs_push_state_known" CHECK ("pwa_installs"."push_state" in ('granted', 'denied', 'default', 'declined'));

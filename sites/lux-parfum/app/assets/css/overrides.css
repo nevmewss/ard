@@ -381,6 +381,10 @@ html.site-lux-parfum .product-card-image__discount {
   font-size: 9.5px;
 }
 
+html.site-lux-parfum .product-card-image__custom.after-discount {
+  top: 38px;
+}
+
 html.site-lux-parfum .product-card-image__volume {
   position: static;
   z-index: 3;
@@ -400,7 +404,8 @@ html.site-lux-parfum .product-card-image-badges {
   margin: 0 -1px;
 }
 
-html.site-lux-parfum .product-card-image-badges__badge {
+html.site-lux-parfum .product-card-image-badges__badge,
+html.site-lux-parfum .product-card-image__custom {
   color: #3a3a3a;
   font-size: 9.5px;
 }

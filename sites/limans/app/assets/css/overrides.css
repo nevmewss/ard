@@ -150,7 +150,8 @@ html.site-limans .product-card-image__in-cart {
   text-transform: uppercase;
 }
 
-html.site-limans .product-card-image-badges__badge {
+html.site-limans .product-card-image-badges__badge,
+html.site-limans .product-card-image__custom {
   padding: 3px 4px;
   font-size: 9.5px;
   letter-spacing: 0;
@@ -169,7 +170,13 @@ html.site-limans .product-card-body__title {
   overflow-wrap: anywhere;
 }
 
-html.site-limans .product-card-body__sku,
+html.site-limans .product-card-body__sku {
+  order: 1;
+  margin: 2px 0 0;
+  padding: 0 4px;
+  text-align: left;
+}
+
 html.site-limans .product-card-body__notes,
 html.site-limans .product-card-body__ordered {
   display: none;
@@ -330,6 +337,14 @@ html.site-limans .product-card-body__buy::after {
   html.site-limans .product-card-image__in-cart {
     font-size: 13px;
     line-height: 20px;
+  }
+
+  html.site-limans .product-card-image__custom.after-in-cart {
+    top: 36px;
+  }
+
+  html.site-limans .product-card-image__custom.after-both {
+    top: 80px;
   }
 
   html.site-limans .home-page-block-head {
@@ -522,6 +537,29 @@ html.site-limans .order-thanks-card__certificate {
 @keyframes stand-certificate-blink {
   50% {
     transform: scale(1.04);
+  }
+}
+
+html.site-limans .cart-line__price,
+html.site-limans .cart-contents__sum,
+html.site-limans .checkout-lines-row__price,
+html.site-limans .checkout-premium-set__price,
+html.site-limans .checkout-wizard-step-order__total strong,
+html.site-limans .checkout-wizard-step__total strong,
+html.site-limans .checkout-wizard-step-fees-row strong,
+html.site-limans .checkout-wizard-step-premium strong,
+html.site-limans .checkout-payment-method__badge,
+html.site-limans .checkout-payment-method__extra {
+  color: var(--color-red-text);
+}
+
+html.site-limans .checkout-premium-set {
+  animation: premium-set-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes premium-set-pulse {
+  50% {
+    transform: scale(1.05);
   }
 }
 

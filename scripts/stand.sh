@@ -84,4 +84,4 @@ new=$(ssh_do "docker images -q $name")
 ssh_do "rm -rf $work"
 ssh_do "docker builder prune -f --max-used-space 5GB >/dev/null" || true
 
-echo "stand test-$n is up: https://test-$n.storeforge.link"
+echo "stand test-$n is up on its address from docker/caddy/stands.caddy"

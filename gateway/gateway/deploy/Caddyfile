@@ -1,4 +1,4 @@
-api.storeforge.link {
+api.limans.shop {
 	encode zstd gzip
 
 	handle /health {

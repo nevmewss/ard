@@ -1,11 +1,8 @@
-test-1.storeforge.link {
-	import stand_host test-1 3107
-}
-
-test-2.storeforge.link {
-	import stand_host test-2 3108
-}
-
-test-3.storeforge.link {
-	import stand_host test-3 3109
-}
+# Стенды выключены 26.11.2026, их адреса жили на домене прежнего разработчика.
+# Чтобы поднять стенд test-<n>, заведите запись DNS своего адреса на сервер и впишите сюда блок:
+#
+# test-1.<ваш домен> {
+# 	import stand_host test-1 3107
+# }
+#
+# Порты стендов 3107 (test-1), 3108 (test-2), 3109 (test-3).

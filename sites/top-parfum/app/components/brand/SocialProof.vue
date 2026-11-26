@@ -13,7 +13,7 @@
 <style scoped>
 .search-strip {
   position: sticky;
-  top: 0;
+  top: var(--sticky-top);
   z-index: 3;
   padding: 7px 0;
   background: rgba(255, 255, 255, 0.97);
@@ -31,7 +31,7 @@
 
 .live-strip {
   position: sticky;
-  top: 62px;
+  top: calc(62px + var(--sticky-top));
   z-index: 2;
   display: flex;
   flex-direction: column;

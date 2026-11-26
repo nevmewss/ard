@@ -113,6 +113,14 @@ html.site-beauty .product-card-image__discount {
   top: 44px;
 }
 
+html.site-beauty .product-card-image__custom {
+  top: 10px;
+}
+
+html.site-beauty .product-card-image__custom.after-discount {
+  top: 54px;
+}
+
 html.site-beauty .product-card-image__in-cart.lowered {
   top: 88px;
 }

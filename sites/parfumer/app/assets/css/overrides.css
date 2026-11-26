@@ -2,7 +2,8 @@ html.site-parfumer button {
   font-family: inherit;
 }
 
-html.site-parfumer .product-card-image-badges__badge {
+html.site-parfumer .product-card-image-badges__badge,
+html.site-parfumer .product-card-image__custom {
   color: #3a3a3a;
 }
 

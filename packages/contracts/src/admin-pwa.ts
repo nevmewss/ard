@@ -1,4 +1,4 @@
-import type { GiftVolume } from '@limans/domain/cabinet'
+import type { GiftVolume, StatusGroup } from '@limans/domain/cabinet'
 import type {
   PushOfferKind,
   PushScheduleKind,
@@ -49,6 +49,14 @@ export type AdminPwaSettingsResponse = AdminPwaSettings | Rejected
 
 export type AdminPwaLeadPush = 'granted' | 'denied' | 'none'
 
+/** The last app order of the device that reached the gateway; status is null until OpenCart answered once. */
+export type AdminPwaLeadOrder = {
+  number: string | null
+  total: number
+  status: StatusGroup | null
+  push: boolean
+}
+
 export type AdminPwaLeadRow = {
   id: number
   site: AdminSite
@@ -58,10 +66,25 @@ export type AdminPwaLeadRow = {
   installedAt: string | null
   registeredAt: string | null
   push: AdminPwaLeadPush
+  /** When a push came back as "no such subscription" and the device has no live subscription left. */
+  removedAt: string | null
   bought: boolean
+  order: AdminPwaLeadOrder | null
 }
 
-export type AdminPwaStats = { counts: PwaCounts; shares: PwaShares }
+/** App orders of the period, test ones left out; averageCheck in whole UAH, null without orders. */
+export type AdminPwaOrderStats = { bought: number; boughtPush: number; averageCheck: number | null }
+
+export type AdminPwaStats = {
+  counts: PwaCounts
+  shares: PwaShares
+  /** Devices that gave the consent for push inside the period, and how many of them deleted the app since. */
+  consented: number
+  removed: number
+  /** Kyiv days of the chosen period up to today; without a start date, from the first push consent ever. */
+  days: number
+  orders: AdminPwaOrderStats
+}
 
 export type AdminPwaLeadsResponse =
   { rows: AdminPwaLeadRow[]; total: number; pageSize: number; stats: AdminPwaStats } | Rejected

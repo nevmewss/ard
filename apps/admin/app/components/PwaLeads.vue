@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import type { AdminPwaLeadsResponse } from '@limans/contracts/admin-pwa'
+import {
+  PWA_ORDER_STATUS_IDS,
+  PWA_ORDER_STATUS_LABELS,
+  pwaPercent,
+  type PwaOrderStatus,
+} from '@limans/domain/pwa-stats'
 
 const api = useAdminApi()
 const sites = useSitesStore()
@@ -10,10 +16,19 @@ const filters = useUrlFilters({
   push: raw => (raw === 'granted' || raw === 'denied' || raw === 'none' ? raw : undefined),
   bought: raw => (raw === 'yes' || raw === 'no' ? raw : undefined),
   device: raw => (raw === 'iphone' || raw === 'android' || raw === 'computer' ? raw : undefined),
+  q: raw => raw?.trim().slice(0, 64) || undefined,
+  status: raw => (raw && Object.hasOwn(PWA_ORDER_STATUS_IDS, raw) ? raw : undefined),
+  pushOrder: raw => (raw === 'yes' || raw === 'no' ? raw : undefined),
+  removed: raw => (raw === 'yes' || raw === 'no' ? raw : undefined),
   page: raw => (raw && /^[1-9]\d*$/.test(raw) && raw !== '1' ? raw : undefined),
 })
 
 const page = computed(() => Number(filters.values.value.page ?? 1))
+
+const searchInput = useUrlText(
+  computed(() => filters.values.value.q),
+  value => filters.update({ q: value, page: undefined })
+)
 
 const query = computed(() => ({
   sites: sites.selected.length === sites.sites.length ? undefined : sites.selected.join(','),
@@ -22,6 +37,10 @@ const query = computed(() => ({
   push: filters.values.value.push,
   bought: filters.values.value.bought,
   device: filters.values.value.device,
+  q: filters.values.value.q,
+  status: filters.values.value.status,
+  pushOrder: filters.values.value.pushOrder,
+  removed: filters.values.value.removed,
   page: page.value,
 }))
 
@@ -57,7 +76,27 @@ const deviceItems = [
   { label: 'Компьютер', value: 'computer' },
 ]
 
-function pick(key: 'push' | 'bought' | 'device', value: string) {
+const statusItems = [
+  { label: 'Все статусы', value: 'all' },
+  ...(Object.keys(PWA_ORDER_STATUS_IDS) as PwaOrderStatus[]).map(status => ({
+    label: PWA_ORDER_STATUS_LABELS[status],
+    value: status,
+  })),
+]
+
+const pushOrderItems = [
+  { label: 'Push: все', value: 'all' },
+  { label: 'Купили по пушу', value: 'yes' },
+  { label: 'Не по пушу', value: 'no' },
+]
+
+const removedItems = [
+  { label: 'Удаление: все', value: 'all' },
+  { label: 'Удалили', value: 'yes' },
+  { label: 'Не удалили', value: 'no' },
+]
+
+function pick(key: 'push' | 'bought' | 'device' | 'status' | 'pushOrder' | 'removed', value: string) {
   filters.update({ [key]: value === 'all' ? undefined : value, page: undefined })
 }
 
@@ -68,6 +107,10 @@ function reset() {
     push: undefined,
     bought: undefined,
     device: undefined,
+    q: undefined,
+    status: undefined,
+    pushOrder: undefined,
+    removed: undefined,
     page: undefined,
   })
 }
@@ -79,14 +122,26 @@ watch(
 
 const tooltipUi = { content: 'h-auto max-w-72 py-2 text-sm', text: 'whitespace-normal overflow-visible' }
 
-type NumberCard = { key: string; label: string; value: string; note?: string; hint?: string }
+type NumberCard = {
+  key: string
+  label: string
+  value: string
+  note?: string
+  hint?: string
+  average?: string
+  bold?: boolean
+  heavy?: boolean
+  red?: boolean
+  star?: boolean
+}
 
 const numbers = computed<NumberCard[]>(() => {
   const stats = result.value?.stats
   if (!stats) {
     return []
   }
-  const { counts, shares } = stats
+  const { counts, shares, orders, removed, consented, days } = stats
+  const receiving = consented - removed
   return [
     { key: 'pressed', label: 'Нажали "Установить"', value: String(counts.pressed) },
     {
@@ -97,13 +152,30 @@ const numbers = computed<NumberCard[]>(() => {
     },
     { key: 'installed', label: 'Установили', value: String(counts.installed) },
     { key: 'opened', label: 'Открыли приложение', value: String(counts.opened) },
-    { key: 'registered', label: 'Зарегистрировались', value: String(counts.registered) },
+    { key: 'registered', label: 'Зарегистрировались', value: String(counts.registered), heavy: true },
     {
       key: 'granted',
       label: 'Разрешили уведомления',
       value: formatShare(shares.granted),
       note: `${counts.granted} из ${counts.registered}`,
       hint: 'Доля от зарегистрировавшихся за период',
+      heavy: true,
+    },
+    {
+      key: 'bought',
+      label: 'Купили',
+      value: String(orders.bought),
+      average: orders.averageCheck === null ? undefined : `${orders.averageCheck} грн`,
+      hint: 'Заказы из приложения за период, без тестовых. Красным - средний чек этих заказов',
+      bold: true,
+    },
+    {
+      key: 'boughtPush',
+      label: 'Купили Push',
+      value: String(orders.boughtPush),
+      hint: 'Заказы из приложения за период, в которых покупатель взял предложение из пуша',
+      heavy: true,
+      star: true,
     },
     {
       key: 'denied',
@@ -113,11 +185,29 @@ const numbers = computed<NumberCard[]>(() => {
       hint: 'Доля от зарегистрировавшихся за период',
     },
     {
-      key: 'unanswered',
-      label: 'Не ответили на вопрос об уведомлениях',
-      value: formatShare(shares.unanswered),
-      note: `${counts.unanswered} из ${counts.registered}`,
-      hint: 'Доля от зарегистрировавшихся за период',
+      key: 'removed',
+      label: 'Удалили приложение',
+      value: consented === 0 ? '0%' : formatShare(pwaPercent(removed, consented)),
+      note: `${removed} из ${consented}`,
+      hint: 'Доля от тех, кто разрешил уведомления за период. Удаление видно по пушу, который вернулся без доставки, и человек, который отключил уведомления в настройках телефона, тоже может сюда попасть',
+      bold: true,
+    },
+    {
+      key: 'receiving',
+      label: 'Получают Push',
+      value: String(receiving),
+      average: formatShare(pwaPercent(receiving, counts.registered)),
+      hint: 'Разрешили уведомления за период минус те из них, кто удалил приложение, - столько человек получат пуш. Процент - доля от зарегистрировавшихся за период',
+      heavy: true,
+      red: true,
+    },
+    {
+      key: 'growth',
+      label: 'Прирост Push',
+      value: formatPerDay(receiving, days),
+      hint: 'Сколько в среднем в день прибавляется тех, кто получает пуш: "Получают Push", делённое на дни периода. Без дат - с первого разрешения уведомлений до сегодня',
+      heavy: true,
+      red: true,
     },
   ]
 })
@@ -161,6 +251,35 @@ const numbers = computed<NumberCard[]>(() => {
         class="pwa-leads__select"
         @update:model-value="pick('bought', $event)"
       />
+      <UInput
+        v-model="searchInput"
+        icon="i-lucide-search"
+        placeholder="№ заказа, телефон или имя"
+        aria-label="Поиск лида по номеру заказа, телефону или имени"
+        class="pwa-leads__search"
+      />
+      <USelect
+        :model-value="filters.values.value.status ?? 'all'"
+        :items="statusItems"
+        aria-label="Статус заказа в OpenCart"
+        class="pwa-leads__select"
+        @update:model-value="pick('status', $event)"
+      />
+      <USelect
+        :model-value="filters.values.value.pushOrder ?? 'all'"
+        :items="pushOrderItems"
+        aria-label="Купили по пушу"
+        class="pwa-leads__select"
+        @update:model-value="pick('pushOrder', $event)"
+      />
+      <USelect
+        :model-value="filters.values.value.removed ?? 'all'"
+        :items="removedItems"
+        aria-label="Удалили приложение"
+        class="pwa-leads__select"
+        @update:model-value="pick('removed', $event)"
+      />
+      <SiteFilter />
       <UButton
         v-if="hasFilters"
         label="Сбросить фильтры"
@@ -174,16 +293,27 @@ const numbers = computed<NumberCard[]>(() => {
     <template v-if="result">
       <p class="pwa-leads__note">
         Числа за выбранные даты, сайты и устройство, каждое по дню своего события: нажатие, установка, открытие,
-        регистрация. Человек, который нажал в понедельник, а установил в среду, попадает в нажатия понедельника и в
-        установки среды. Установили - столько же, сколько строк в таблице. Фильтры "Уведомления" и "Покупка" двигают
-        только таблицу, фильтр "Устройство" двигает и числа.
+        регистрация. Удалили приложение - из тех, кто разрешил уведомления в эти дни. Человек, который нажал в
+        понедельник, а установил в среду, попадает в нажатия понедельника и в установки среды. Установили - столько же,
+        сколько строк в таблице. Купили - заказы из приложения по дню заказа, один человек с двумя заказами даёт два. С
+        фильтром "Купили" или "Купили по пушу" таблица показывает тех, кто купил в эти даты, когда бы ни установил.
+        Фильтры "Уведомления", "Покупка", поиск, статус, Push и "Удаление" двигают только таблицу, фильтры "Устройство"
+        и сайты двигают и числа.
       </p>
       <dl class="pwa-leads__numbers">
         <div
           v-for="number in numbers"
           :key="number.key"
           class="pwa-leads-number"
+          :class="{ bold: number.bold, heavy: number.heavy, red: number.red }"
         >
+          <span
+            v-if="number.star"
+            class="pwa-leads-number__star"
+            aria-hidden="true"
+          >
+            ★
+          </span>
           <dt class="pwa-leads-number__label">
             {{ number.label }}
             <UTooltip
@@ -206,6 +336,12 @@ const numbers = computed<NumberCard[]>(() => {
           >
             {{ number.value }}
             <span
+              v-if="number.average"
+              class="pwa-leads-number__average"
+            >
+              {{ number.average }}
+            </span>
+            <span
               v-if="number.note"
               class="pwa-leads-number__note"
             >
@@ -222,7 +358,11 @@ const numbers = computed<NumberCard[]>(() => {
         :filtered="
           filters.values.value.push !== undefined ||
           filters.values.value.bought !== undefined ||
-          filters.values.value.device !== undefined
+          filters.values.value.device !== undefined ||
+          filters.values.value.q !== undefined ||
+          filters.values.value.status !== undefined ||
+          filters.values.value.pushOrder !== undefined ||
+          filters.values.value.removed !== undefined
         "
         @update:page="filters.update({ page: String($event) })"
       />
@@ -247,6 +387,10 @@ const numbers = computed<NumberCard[]>(() => {
   width: 190px;
 }
 
+.pwa-leads__search {
+  width: 240px;
+}
+
 .pwa-leads__note {
   max-width: 760px;
   margin-bottom: 12px;
@@ -262,6 +406,7 @@ const numbers = computed<NumberCard[]>(() => {
 }
 
 .pwa-leads-number {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -269,6 +414,32 @@ const numbers = computed<NumberCard[]>(() => {
   padding: 12px;
   border: 1px solid var(--ui-border);
   border-radius: 8px;
+}
+
+.pwa-leads-number.bold {
+  border: 3px solid var(--ui-text-highlighted);
+}
+
+.pwa-leads-number.heavy {
+  border: 6px solid var(--ui-text-highlighted);
+}
+
+.pwa-leads-number.red .pwa-leads-number__value {
+  color: var(--ui-error);
+}
+
+.pwa-leads-number__star {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: #facc15;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.pwa-leads-number__average {
+  margin-left: 8px;
+  color: var(--ui-error);
 }
 
 .pwa-leads-number__label {
@@ -298,7 +469,8 @@ const numbers = computed<NumberCard[]>(() => {
 }
 
 @media (max-width: 767px) {
-  .pwa-leads__select {
+  .pwa-leads__select,
+  .pwa-leads__search {
     flex: 1 1 100%;
     width: 100%;
   }

@@ -1,4 +1,4 @@
-export type SettingGroup = 'home' | 'card' | 'contacts' | 'cart' | 'description' | 'sale' | 'pixels'
+export type SettingGroup = 'home' | 'card' | 'labels' | 'contacts' | 'cart' | 'description' | 'sale' | 'pixels'
 export type SettingKind =
   | 'range'
   | 'phone'
@@ -19,6 +19,8 @@ export type SettingKind =
   | 'metaPixels'
   | 'tiktokPixels'
   | 'gtmContainers'
+  | 'label'
+  | 'sections'
 export type Range = { min: number; max: number }
 export type Address = { name: string; line: string }
 export type PlainSettingValue = Range | string | Address[] | number
@@ -62,6 +64,19 @@ export type SettingKey =
   | 'cart.fopCard'
   | 'description.oils'
   | 'description.longevity'
+  | 'labels.custom'
+  | 'labels.customSections'
+  | 'labels.volume'
+  | 'labels.volumeSections'
+  | 'labels.longevity'
+  | 'labels.longevitySections'
+  | 'labels.oils'
+  | 'labels.oilsSections'
+  | 'labels.menuWomen'
+  | 'labels.menuMen'
+  | 'labels.menuUnisex'
+  | 'labels.menuMini'
+  | 'labels.menuMini10'
   | 'sale.timerMinutes'
   | 'pixels.meta'
   | 'pixels.tiktok'
@@ -93,6 +108,25 @@ export const FEE_MAX = 500
 export const DISCOUNT_MAX = 99
 export const SET_TITLE_MAX = 80
 export const SET_TEXT_MAX = 200
+export const LABEL_MAX = 40
+export const LABEL_MARK = '{число}'
+export const LABEL_SECTIONS = ['women', 'men', 'unisex', 'mini', 'mini10', 'sets'] as const
+export type LabelSection = (typeof LABEL_SECTIONS)[number]
+export const LABEL_SECTION_TITLES: Record<LabelSection, string> = {
+  women: 'Женские',
+  men: 'Мужские',
+  unisex: 'Унисекс',
+  mini: '5 мл',
+  mini10: '10 мл',
+  sets: 'Наборы',
+}
+export const MENU_FROM_KEYS: Readonly<Record<string, SettingKey>> = {
+  women: 'labels.menuWomen',
+  men: 'labels.menuMen',
+  unisex: 'labels.menuUnisex',
+  mini: 'labels.menuMini',
+  mini10: 'labels.menuMini10',
+}
 export const PIXEL_KEYS = ['pixels.meta', 'pixels.tiktok', 'pixels.gtm'] as const
 export type PixelKey = (typeof PIXEL_KEYS)[number]
 
@@ -315,6 +349,115 @@ export const SETTINGS: readonly SettingDefinition[] = [
     scope: 'site',
   },
   {
+    key: 'labels.custom',
+    group: 'labels',
+    kind: 'label',
+    label: 'Свій текст',
+    hint: 'Своя надпись в левом верхнем углу фото товара. Любой текст до 40 символов, одинаковый у всех товаров выбранных разделов. Пустое поле значит, что надписи нет. Если в углу уже стоит скидка или "У КОШИКУ", надпись встаёт под ними.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.customSections',
+    group: 'labels',
+    kind: 'sections',
+    label: 'Свій текст, разделы',
+    hint: 'В каких разделах видна надпись "Свій текст". Ни одного раздела не выбрано значит, что она видна во всех. Раздел "Наборы" есть только у limans.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.volume',
+    group: 'labels',
+    kind: 'label',
+    label: "Об'єм",
+    hint: 'Надпись в правом верхнем углу фото товара. Метка {число} заменяется объёмом товара в мл, он берётся из артикула, например "{число} мл". Если метки нет, текст одинаковый у всех товаров. Пустое поле значит, что надписи нет. На limans надписи объёма нет.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.volumeSections',
+    group: 'labels',
+    kind: 'sections',
+    label: "Об'єм, разделы",
+    hint: 'В каких разделах видна надпись "Об\'єм". Ни одного раздела не выбрано значит, что она видна во всех.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.longevity',
+    group: 'labels',
+    kind: 'label',
+    label: 'Стійкість',
+    hint: 'Надпись внизу слева на фото товара. Метка {число} заменяется стойкостью в часах из раздела "Описание товаров", например "Стійкість {число} год". Если метки нет, текст одинаковый у всех товаров. Пустое поле значит, что надписи нет. У наборов её нет.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.longevitySections',
+    group: 'labels',
+    kind: 'sections',
+    label: 'Стійкість, разделы',
+    hint: 'В каких разделах видна надпись "Стійкість". Ни одного раздела не выбрано значит, что она видна во всех.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.oils',
+    group: 'labels',
+    kind: 'label',
+    label: 'Масла',
+    hint: 'Надпись внизу справа на фото товара. Метка {число} заменяется процентом масел из раздела "Описание товаров", например "{число}% масел". Если метки нет, текст одинаковый у всех товаров. Пустое поле значит, что надписи нет. У наборов её нет.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.oilsSections',
+    group: 'labels',
+    kind: 'sections',
+    label: 'Масла, разделы',
+    hint: 'В каких разделах видна надпись "Масла". Ни одного раздела не выбрано значит, что она видна во всех.',
+    scope: 'both',
+  },
+  {
+    key: 'labels.menuWomen',
+    group: 'labels',
+    kind: 'label',
+    label: 'Нижнє меню, женские',
+    hint: 'Строка "Від ... грн" на плитке "Жіночі" в нижнем меню сайта. Пустое поле значит, что строки на плитке нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.menuMen',
+    group: 'labels',
+    kind: 'label',
+    label: 'Нижнє меню, мужские',
+    hint: 'Строка "Від ... грн" на плитке "Чоловічі" в нижнем меню сайта. Пустое поле значит, что строки на плитке нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.menuUnisex',
+    group: 'labels',
+    kind: 'label',
+    label: 'Нижнє меню, унисекс',
+    hint: 'Строка "Від ... грн" на плитке "Унісекс" в нижнем меню сайта. Пустое поле значит, что строки на плитке нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.menuMini',
+    group: 'labels',
+    kind: 'label',
+    label: 'Нижнє меню, 5 мл',
+    hint: 'Строка "Від ... грн" на плитке "Парфуми 5 мл" в нижнем меню сайта. Пустое поле значит, что строки на плитке нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.menuMini10',
+    group: 'labels',
+    kind: 'label',
+    label: 'Нижнє меню, 10 мл',
+    hint: 'Строка "Від ... грн" на плитке "Парфуми 10 мл" в нижнем меню сайта. Пустое поле значит, что строки на плитке нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
     key: 'sale.timerMinutes',
     group: 'sale',
     kind: 'minutes',
@@ -396,20 +539,21 @@ function rangeProblem(value: unknown): SettingProblem | null {
 
 const CONTROL = /\p{Cc}/u
 const INVISIBLE = /[\p{Cf}\u2028\u2029]/u
+const LABEL_INVISIBLE = /(?!\u200D)[\p{Cf}\u2028\u2029]/u
 const PHONE_CHARS = /^\+[\d ()-]*$/
 
 function charCount(text: string): number {
   return [...text].length
 }
 
-function textShape(value: string, max: number, strict = false): SettingProblem | null {
+function textShape(value: string, max: number, invisible?: RegExp): SettingProblem | null {
   if (value === '') {
     return 'empty'
   }
   if (charCount(value) > max) {
     return 'too_long'
   }
-  return value !== value.trim() || CONTROL.test(value) || (strict && INVISIBLE.test(value)) ? 'format' : null
+  return value !== value.trim() || CONTROL.test(value) || invisible?.test(value) ? 'format' : null
 }
 
 function phoneProblem(value: unknown, optional: boolean): SettingProblem | null {
@@ -532,14 +676,35 @@ function pixelsProblem(value: unknown, shape: RegExp): SettingProblem | null {
   return new Set(value).size < value.length ? 'duplicate' : null
 }
 
+function labelProblem(value: unknown): SettingProblem | null {
+  if (typeof value !== 'string') {
+    return 'type'
+  }
+  return value === '' ? null : textShape(value, LABEL_MAX, LABEL_INVISIBLE)
+}
+
+function sectionsProblem(value: unknown): SettingProblem | null {
+  if (!Array.isArray(value) || !value.every(item => typeof item === 'string')) {
+    return 'type'
+  }
+  if (!value.every(item => (LABEL_SECTIONS as readonly string[]).includes(item))) {
+    return 'format'
+  }
+  return new Set(value).size < value.length ? 'duplicate' : null
+}
+
 export function settingProblem(key: SettingKey, value: unknown): SettingProblem | null {
   switch (settingDefinition(key).kind) {
+    case 'label':
+      return labelProblem(value)
+    case 'sections':
+      return sectionsProblem(value)
     case 'phone':
       return phoneProblem(value, false)
     case 'optionalPhone':
       return phoneProblem(value, true)
     case 'text':
-      return typeof value === 'string' ? textShape(value, TEXT_MAX, true) : 'type'
+      return typeof value === 'string' ? textShape(value, TEXT_MAX, INVISIBLE) : 'type'
     case 'addresses':
       return addressesProblem(value)
     case 'metaPixels':
@@ -594,7 +759,16 @@ export function missingSettings(resolved: SettingValues): SettingKey[] {
   return SETTINGS.filter(({ key, optional }) => !optional && !Object.hasOwn(resolved, key)).map(({ key }) => key)
 }
 
-export function formatSettingValue(value: SettingValue): string {
+export function sectionsText(sections: string[]): string {
+  return sections.length === 0
+    ? 'все разделы'
+    : sections.map(slug => LABEL_SECTION_TITLES[slug as LabelSection]).join(', ')
+}
+
+export function formatSettingValue(value: SettingValue, key?: SettingKey): string {
+  if (key !== undefined && settingDefinition(key).kind === 'sections') {
+    return sectionsText(value as string[])
+  }
   if (typeof value === 'number') {
     return String(value)
   }
@@ -666,6 +840,14 @@ export function settingChangeJournal(
   return { action: `Поменял "${label}" с ${was} на ${now}`, changes: [] }
 }
 
+export function sectionsChangeJournal(
+  label: string,
+  before: string[],
+  after: string[]
+): { action: string; changes: SettingJournalChange[] } {
+  return { action: `Поменял "${label}" с ${sectionsText(before)} на ${sectionsText(after)}`, changes: [] }
+}
+
 export function pixelChangeJournal(
   label: string,
   before: string[],
@@ -676,4 +858,20 @@ export function pixelChangeJournal(
     return null
   }
   return { action: `Поменял "${label}"`, changes: [{ field: label, lists: { before, after } }] }
+}
+
+// count undefined: the label has no number at all, the template is shown as typed
+export function cardLabelText(
+  template: string,
+  sections: string[],
+  section: string,
+  count?: number | null
+): string | null {
+  if (template === '' || (sections.length > 0 && !sections.includes(section))) {
+    return null
+  }
+  if (count === undefined || !template.includes(LABEL_MARK)) {
+    return template
+  }
+  return count === null ? null : template.replaceAll(LABEL_MARK, String(count))
 }

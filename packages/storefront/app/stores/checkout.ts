@@ -26,6 +26,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
   const warehouses = ref<NpItem[]>([])
   const premiumSet = ref(false)
   const fop = ref(false)
+  const payment = ref<'' | 'cod' | 'fop'>('')
   const paymentScreenshot = ref('')
 
   function reset() {
@@ -53,6 +54,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
     warehouses.value = []
     premiumSet.value = false
     fop.value = false
+    payment.value = ''
     paymentScreenshot.value = ''
   }
 
@@ -82,6 +84,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
     warehouses,
     premiumSet,
     fop,
+    payment,
     paymentScreenshot,
     reset,
   }

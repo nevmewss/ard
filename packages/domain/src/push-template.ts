@@ -32,13 +32,21 @@ export type PushTemplateProblem = 'empty' | 'too_long' | 'required' | 'not_allow
 
 const PROBLEMS: readonly string[] = ['empty', 'too_long', 'required', 'not_allowed'] satisfies PushTemplateProblem[]
 
-// characters, not UTF-16 units: a push text often holds an emoji
+const graphemes = new Intl.Segmenter('uk', { granularity: 'grapheme' })
+
+// what the eye sees as one character: "⚠️" and "1️⃣" are 2 and 3 code points but one emoji
+export function pushTextLength(value: string): number {
+  return [...graphemes.segment(value)].length
+}
+
+// the code point cap: a family emoji is one grapheme of 7 code points, and the push service answers 413 past about 4 KB
 function text(max: number) {
   return z
     .string()
     .trim()
-    .refine(value => [...value].length >= 1, 'empty')
-    .refine(value => [...value].length <= max, 'too_long')
+    .refine(value => pushTextLength(value) >= 1, 'empty')
+    .refine(value => pushTextLength(value) <= max, 'too_long')
+    .refine(value => [...value].length <= max * 4, 'too_long')
 }
 
 const baseSchema = z.strictObject({

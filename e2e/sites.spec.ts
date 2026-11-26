@@ -9,6 +9,8 @@ type GatewayOrderBody = {
   project: string
   transaction_id: string
   ecommerceItems: { item_id: string; price: number; quantity: number }[]
+  fop: string
+  fopDiscount: string
 }
 
 function waitForCatalogSignal(page: Page) {
@@ -54,6 +56,10 @@ test('EW-2 one order of Epsilon Musk reaches the gateway once under the site pro
   await cart.getByRole('button', { name: /^Київськ/ }).click()
   await cart.getByLabel('Місто').fill('Київ')
   await cart.getByLabel(site.warehouseLabel).fill('Відділення №1')
+  if (site.paymentStep) {
+    await cart.getByRole('button', { name: 'Перейти до оплати' }).click()
+    await cart.getByRole('radio', { name: /Післяплата на Новій Пошті/ }).check()
+  }
   await cart.getByRole('button', { name: 'Перейти до підтвердження' }).click()
 
   const orderRequestPromise = page.waitForRequest(
@@ -85,4 +91,9 @@ test('EW-2 one order of Epsilon Musk reaches the gateway once under the site pro
   expect(body?.ecommerceItems.map(item => [item.item_id, item.price, item.quantity])).toEqual([
     ['9201', 173 + site.priceOffset, 1],
   ])
+
+  if (site.paymentStep) {
+    expect(body?.fop).toBe('Оплата на ФОП - Ні')
+    expect(body?.fopDiscount).toBe('')
+  }
 })

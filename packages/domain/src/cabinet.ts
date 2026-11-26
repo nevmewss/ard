@@ -11,6 +11,7 @@ export const CABINET_SOURCES: Record<string, string> = {
   aromateka: 'Aromateka',
   frensis: 'Frensis',
   stella: 'Stella',
+  limans: 'Limans',
 }
 
 /** Sources the gateway sent before the current names, counted as orders of the site they belong to. */

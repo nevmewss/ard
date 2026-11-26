@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import { sectionsText } from '@limans/domain/site-settings'
+
 export type MatrixRange = { min: number; max: number }
 export type MatrixAddress = { name: string; line: string }
-export type MatrixValue = number | string | MatrixRange | MatrixAddress[] | null
+export type MatrixValue = number | string | MatrixRange | MatrixAddress[] | string[] | null
 export type MatrixMark = { level: 'error' | 'warning'; text: string }
 export type MatrixSite = { slug: string; title: string }
 export type MatrixRow = {
   key: string
   label: string
   hint?: string
-  kind: 'number' | 'range' | 'text' | 'addresses'
+  kind: 'number' | 'range' | 'text' | 'addresses' | 'sections'
   suffix?: string
   normalize?: (text: string) => string
   display?: (text: string) => string
@@ -51,8 +53,12 @@ function format(row: MatrixRow, value: MatrixValue | undefined) {
   if (value === null || value === undefined) {
     return '-'
   }
+  if (row.kind === 'sections') {
+    return sectionsText(value as string[])
+  }
   if (Array.isArray(value)) {
-    return value.length ? value.map(address => `${address.name} - ${address.line}`).join('; ') : 'пусто'
+    const addresses = value as MatrixAddress[]
+    return addresses.length ? addresses.map(address => `${address.name} - ${address.line}`).join('; ') : 'пусто'
   }
   if (typeof value === 'object') {
     return `${value.min}-${value.max}${row.suffix ?? ''}`
@@ -64,7 +70,8 @@ function format(row: MatrixRow, value: MatrixValue | undefined) {
 
 function fullLines(value: MatrixValue | undefined): string[] {
   if (Array.isArray(value)) {
-    return value.length ? value.map(address => `${address.name} - ${address.line}`) : ['пусто']
+    const addresses = value as MatrixAddress[]
+    return addresses.length ? addresses.map(address => `${address.name} - ${address.line}`) : ['пусто']
   }
   return [typeof value === 'string' ? (value === '' ? 'пусто' : value) : '']
 }

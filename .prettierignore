@@ -2,4 +2,5 @@ pnpm-lock.yaml
 apps/api/drizzle/
 sites/*/public/info/
 stands/*/look.css
+sites/limans/server/oc-redirects.json
 gateway/

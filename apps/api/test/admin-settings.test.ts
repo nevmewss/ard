@@ -47,6 +47,19 @@ const SEEDED_COMMON: Record<string, SettingValue> = Object.freeze({
   'cart.fopIban': 'UA363220010000026008360023887',
   'cart.fopTaxId': '3460701547',
   'cart.fopCard': '5408810041856260',
+  'labels.custom': '',
+  'labels.customSections': [],
+  'labels.volume': '{число} мл',
+  'labels.volumeSections': [],
+  'labels.longevity': 'Стійкість {число} год',
+  'labels.longevitySections': [],
+  'labels.oils': '{число}% масел',
+  'labels.oilsSections': [],
+})
+
+const LABELS_OF_THE_FOURTH_SITE: Record<string, SettingValue> = Object.freeze({
+  'labels.longevity': 'Стійкість {число} годин',
+  'labels.oils': '{число}% масла',
 })
 
 const SEEDED_SITE: Record<string, SettingValue> = Object.freeze({
@@ -388,7 +401,7 @@ function asRows(values: Record<string, SettingValue>) {
   return sortedByKey(Object.entries(values).map(([key, value]) => ({ key, value })))
 }
 
-test('AT-10 the migrations seed fourteen common rows and no common row of a site key', async () => {
+test('AT-10 the migrations seed twenty-two common rows and no common row of a site key', async () => {
   const common = await db
     .select({ key: siteSettings.key, value: siteSettings.value })
     .from(siteSettings)
@@ -417,12 +430,17 @@ test('AT-10 the third migration site has the eight rows of the 0030 table and no
   expect(await ownRows(ids[2]!)).toEqual(asRows({ ...SEEDED_SITE_0030, ...PIXELS_OF_PARFUMER_FAMILY }))
 })
 
-test('AT-10 the fourth migration site has the eleven rows of the 0031 table and the number 5 of sale.timerMinutes, nothing else', async () => {
+test('AT-10 the fourth migration site has the eleven rows of the 0031 table, the number 5 of sale.timerMinutes and its two own label rows, nothing else', async () => {
   const ids = await firstSiteIds(5)
 
   expect(ids).toHaveLength(5)
   expect(await ownRows(ids[3]!)).toEqual(
-    asRows({ ...SEEDED_SITE_0031, 'sale.timerMinutes': 5, ...PIXELS_OF_PARFUMER_FAMILY })
+    asRows({
+      ...SEEDED_SITE_0031,
+      'sale.timerMinutes': 5,
+      ...LABELS_OF_THE_FOURTH_SITE,
+      ...PIXELS_OF_PARFUMER_FAMILY,
+    })
   )
 })
 
@@ -570,7 +588,7 @@ test('AT-3 an own value of a both key sets only that site and that key', async (
   const after = await saved(mgr.token, [{ key: 'contacts.hours', site: a.slug, value: H1 }])
 
   const hours = entryOf(after, 'contacts.hours')
-  expect(after.filter(e => e.key !== 'contacts.hours')).toHaveLength(26)
+  expect(after.filter(e => e.key !== 'contacts.hours')).toHaveLength(39)
   expect(hours.sites[a.slug]).toBe(H1)
   expect(hours.sites[b.slug]).toBeUndefined()
   expect(hours.common).toEqual(entryOf(before, 'contacts.hours').common)

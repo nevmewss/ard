@@ -1,10 +1,20 @@
 <script setup lang="ts">
+import { MENU_FROM_KEYS } from '@limans/domain/site-settings'
+
 const { bottomMenu, search } = useSiteConfig()
+const { text } = useSettings()
 const { show: showCabinet, state: cabinet } = useCabinet()
 const catalogSections = await useCatalog('bottom-menu-sections', ({ sections }) =>
   sections.map(section => section.slug)
 )
-const sections = computed(() => bottomMenu.sections.filter(item => catalogSections.value?.includes(item.section)))
+const sections = computed(() =>
+  bottomMenu.sections
+    .filter(item => catalogSections.value?.includes(item.section))
+    .map(item => {
+      const key = MENU_FROM_KEYS[item.section]
+      return { ...item, from: key ? text(key) : '' }
+    })
+)
 
 const root = useTemplateRef('root')
 const panelField = useTemplateRef('panelField')

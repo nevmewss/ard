@@ -111,6 +111,9 @@ type DeliveryInput = {
   opened?: boolean
   wheelMl?: number | null
   orderId?: number | null
+  sentAt?: Date | null
+  createdAt?: Date
+  body?: string
 }
 
 // Every call is the next delivery of the device: a later id means a later push
@@ -143,7 +146,9 @@ async function addDelivery(input: DeliveryInput) {
         discountPercent: input.discountPercent ?? null,
         token,
         status: input.status ?? 'sent',
-        sentAt: new Date(),
+        sentAt: input.sentAt === undefined ? new Date() : input.sentAt,
+        ...(input.createdAt ? { createdAt: input.createdAt } : {}),
+        ...(input.body !== undefined ? { body: input.body } : {}),
         openedAt: (input.opened ?? true) ? new Date() : null,
         wheelMl: input.wheelMl ?? null,
         orderId: input.orderId ?? null,
@@ -159,6 +164,10 @@ async function deliveryRow(id: number) {
     throw new Error(`no delivery ${id}`)
   }
   return row
+}
+
+function hoursAgo(hours: number) {
+  return new Date(Date.now() - hours * 3_600_000)
 }
 
 function giftOffer(token: string, giftMl: 5 | 10 | 100) {
@@ -1093,4 +1102,161 @@ test('PO-14 from_app is true only for fromApp true, a missing fromApp and false 
   })
   expect(retry.status).toBe(200)
   expect((await savedOrder(shop, failed.attemptId)).fromApp).toBe(false)
+})
+
+test('PO-15 an opened offer is over 24 hours after sent_at for a sent delivery and after created_at for an unknown one, and the offer of 23 hours is alive', async () => {
+  const shop = await setupShop()
+  const liveSent = randomUUID()
+  const liveUnknown = randomUUID()
+  const oldSent = randomUUID()
+  const oldUnknown = randomUUID()
+  const sentLastAgo = randomUUID()
+  const live = await addDelivery({ shop, browserId: liveSent, offerKind: 'gift', giftMl: 10, sentAt: hoursAgo(23) })
+  const liveU = await addDelivery({
+    shop,
+    browserId: liveUnknown,
+    offerKind: 'discount',
+    discountPercent: 20,
+    status: 'unknown',
+    sentAt: null,
+    createdAt: hoursAgo(23),
+  })
+  await addDelivery({ shop, browserId: oldSent, offerKind: 'gift', giftMl: 10, sentAt: hoursAgo(25) })
+  await addDelivery({
+    shop,
+    browserId: oldUnknown,
+    offerKind: 'discount',
+    discountPercent: 20,
+    status: 'unknown',
+    sentAt: null,
+    createdAt: hoursAgo(25),
+  })
+  // created long ago but sent 1 hour ago: a sent delivery is counted from sent_at
+  const sentRecently = await addDelivery({
+    shop,
+    browserId: sentLastAgo,
+    offerKind: 'gift',
+    giftMl: 5,
+    sentAt: hoursAgo(1),
+    createdAt: hoursAgo(30),
+  })
+
+  expect((await getOffer(shop.slug, liveSent)).body?.offer).toEqual(giftOffer(live.token, 10))
+  expect((await getOffer(shop.slug, liveUnknown)).body?.offer).toEqual(discountOffer(liveU.token, 20))
+  expect((await getOffer(shop.slug, oldSent)).body?.offer).toBeNull()
+  expect((await getOffer(shop.slug, oldUnknown)).body?.offer).toBeNull()
+  expect((await getOffer(shop.slug, sentLastAgo)).body?.offer).toEqual(giftOffer(sentRecently.token, 5))
+})
+
+test('PO-15 the pending offer of an unopened push is gone after 24 hours from sending and present before', async () => {
+  const shop = await setupShop()
+  const liveBrowser = randomUUID()
+  const oldBrowser = randomUUID()
+  const live = await addDelivery({
+    shop,
+    browserId: liveBrowser,
+    offerKind: 'gift',
+    giftMl: 5,
+    opened: false,
+    body: 'Подарунок 5 мл',
+    sentAt: hoursAgo(23),
+  })
+  await addDelivery({
+    shop,
+    browserId: oldBrowser,
+    offerKind: 'gift',
+    giftMl: 5,
+    opened: false,
+    body: 'Подарунок 5 мл',
+    sentAt: hoursAgo(25),
+  })
+
+  const liveAnswer = await getOffer(shop.slug, liveBrowser)
+  const oldAnswer = await getOffer(shop.slug, oldBrowser)
+
+  expect(liveAnswer.body?.pending).toMatchObject({ token: live.token, text: 'Подарунок 5 мл' })
+  expect(oldAnswer.status).toBe(200)
+  expect(oldAnswer.body).toEqual({ offer: null, pending: null })
+})
+
+test('PO-15 the offer ends at the earlier of 24 hours and the next delivered push, and an expired latest delivery does not bring back an older offer', async () => {
+  const shop = await setupShop()
+  const nextPushBrowser = randomUUID()
+  const expiredLatestBrowser = randomUUID()
+  await addDelivery({ shop, browserId: nextPushBrowser, offerKind: 'gift', giftMl: 5, sentAt: hoursAgo(3) })
+  await addDelivery({ shop, browserId: nextPushBrowser, offerKind: 'none', opened: false, sentAt: hoursAgo(2) })
+  await addDelivery({ shop, browserId: expiredLatestBrowser, offerKind: 'gift', giftMl: 5, sentAt: hoursAgo(3) })
+  await addDelivery({ shop, browserId: expiredLatestBrowser, offerKind: 'discount', discountPercent: 20, sentAt: hoursAgo(25) })
+
+  const nextPush = await getOffer(shop.slug, nextPushBrowser)
+  const expiredLatest = await getOffer(shop.slug, expiredLatestBrowser)
+
+  expect(nextPush.body).toEqual({ offer: null, pending: null })
+  expect(expiredLatest.body).toEqual({ offer: null, pending: null })
+})
+
+test('PO-15 pending.secondsLeft is the whole seconds left of the 24 hours by the server clock', async () => {
+  const shop = await setupShop()
+  const browserId = randomUUID()
+  await addDelivery({
+    shop,
+    browserId,
+    offerKind: 'gift',
+    giftMl: 5,
+    opened: false,
+    body: 'Подарунок 5 мл',
+    sentAt: hoursAgo(1),
+  })
+
+  const answer = await getOffer(shop.slug, browserId)
+  const pending = answer.body?.pending as { secondsLeft: number }
+
+  expect(Number.isInteger(pending.secondsLeft)).toBe(true)
+  expect(pending.secondsLeft).toBeGreaterThanOrEqual(82_795)
+  expect(pending.secondsLeft).toBeLessThanOrEqual(82_800)
+})
+
+test('PO-15 an order with the pushToken of an expired offer is 409 total_changed with pushOffer null and is not saved', async () => {
+  const shop = await setupShop()
+  const browserId = randomUUID()
+  const delivery = await addDelivery({ shop, browserId, offerKind: 'gift', giftMl: 5, sentAt: hoursAgo(25) })
+
+  const result = await postOrder(shop, {
+    lines: [{ sku: shop.skus[0]!, quantity: 1 }],
+    expectedTotal: 219,
+    browserId,
+    pushToken: delivery.token,
+  })
+
+  expect(result.status).toBe(409)
+  expect(result.body).toEqual(conflict(218, { pushOffer: null }))
+  expect(await findOrder(shop, result.attemptId)).toBeNull()
+  expect((await deliveryRow(delivery.id)).orderId).toBeNull()
+})
+
+test('PO-15 a retry with the same attemptId after 24 hours is 409 total_changed with pushOffer null, and the first order keeps the offer and is not sent again', async () => {
+  const shop = await setupShop()
+  const browserId = randomUUID()
+  const delivery = await addDelivery({ shop, browserId, offerKind: 'gift', giftMl: 5 })
+  const lines = [{ sku: shop.skus[0]!, quantity: 1 }]
+  await setGateway(shop.project, 'fail')
+  const failed = await postOrder(shop, { lines, expectedTotal: 219, browserId, pushToken: delivery.token })
+  expect(failed.status).toBe(502)
+  const order = await savedOrder(shop, failed.attemptId)
+  await db.update(pushDeliveries).set({ sentAt: hoursAgo(25) }).where(eq(pushDeliveries.id, delivery.id))
+  await setGateway(shop.project, 'ok')
+  const bodiesBefore = await gatewayBodies(shop.project)
+
+  const retry = await postOrder(shop, {
+    lines,
+    expectedTotal: 219,
+    browserId,
+    pushToken: delivery.token,
+    attemptId: failed.attemptId,
+  })
+
+  expect(retry.status).toBe(409)
+  expect(retry.body).toEqual(conflict(218, { pushOffer: null }))
+  expect((await deliveryRow(delivery.id)).orderId).toBe(order.id)
+  expect(await gatewayBodies(shop.project)).toEqual(bodiesBefore)
 })

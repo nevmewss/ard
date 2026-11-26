@@ -33,3 +33,8 @@ export function kyivTimeInput(iso: string): string {
 export function formatShare(percent: number | null): string {
   return percent === null ? '-' : `${percent.toFixed(1).replace('.', ',')}%`
 }
+
+// one decimal without a trailing zero, 45.08 gives "45,1", 45.96 gives "46", a dash for a period without days
+export function formatPerDay(total: number, days: number): string {
+  return days === 0 ? '-' : String(Math.round((total * 10) / days) / 10).replace('.', ',')
+}

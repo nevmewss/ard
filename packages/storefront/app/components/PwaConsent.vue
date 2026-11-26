@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { stage, enableNotifications, skipNotifications } = usePwa()
+const { stage, enableNotifications, declineNotifications } = usePwa()
 const asking = ref(false)
 
 async function enable() {
@@ -38,22 +38,24 @@ async function enable() {
       >
         Увімкніть сповіщення, щоб отримувати подарунки та знижки
       </h2>
-      <button
-        type="button"
-        class="pwa-consent-card__enable"
-        :disabled="asking"
-        @click="enable"
-      >
-        Увімкнути
-      </button>
-      <button
-        type="button"
-        class="pwa-consent-card__skip"
-        :disabled="asking"
-        @click="skipNotifications"
-      >
-        Не зараз
-      </button>
+      <div class="pwa-consent-card__buttons">
+        <button
+          type="button"
+          class="pwa-consent-card__answer yes"
+          :disabled="asking"
+          @click="enable"
+        >
+          Так
+        </button>
+        <button
+          type="button"
+          class="pwa-consent-card__answer"
+          :disabled="asking"
+          @click="declineNotifications"
+        >
+          Ні
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -94,26 +96,26 @@ async function enable() {
   line-height: 1.3;
 }
 
-.pwa-consent-card__enable {
-  display: block;
-  width: 100%;
-  margin: 0 0 8px;
+.pwa-consent-card__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pwa-consent-card__answer {
   padding: 14px 12px;
-  background: var(--color-action);
-  border: 1px solid var(--color-action-line);
+  background: none;
+  border: 1px solid var(--color-text-muted);
   border-radius: 10px;
-  color: var(--color-action-text);
+  color: var(--color-text);
   font: 800 16px/1.2 var(--font-body);
   cursor: pointer;
 }
 
-.pwa-consent-card__skip {
-  padding: 10px;
-  background: none;
-  border: 0;
-  color: var(--color-text-muted);
-  font-size: 15px;
-  text-decoration: underline;
-  cursor: pointer;
+.pwa-consent-card__answer.yes {
+  background: var(--color-action);
+  border-color: var(--color-action-line);
+  color: var(--color-action-text);
 }
 </style>

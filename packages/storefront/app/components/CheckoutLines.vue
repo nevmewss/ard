@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FEE_FREE_SECTION } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
 
 const { rows, setQuantity } = useCart()
@@ -6,6 +7,7 @@ const gift = useCabinetGift()
 const { delivery, giftMl: pushGiftMl, refuseGift } = usePushOffer()
 const certificate = useCertificateStore()
 const productTitle = useProductTitle()
+const linePriceNote = useSiteConfig().checkout?.linePriceNote
 </script>
 
 <template>
@@ -64,6 +66,12 @@ const productTitle = useProductTitle()
           {{ formatPrice(row.fullPrice * row.quantity) }}
         </s>
         {{ formatPrice(row.price * row.quantity) }}
+        <small
+          v-if="linePriceNote && row.product.section !== FEE_FREE_SECTION"
+          class="checkout-lines-row__note"
+        >
+          {{ linePriceNote }}
+        </small>
       </strong>
     </div>
     <PrizeLine
@@ -188,6 +196,15 @@ const productTitle = useProductTitle()
   color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 700;
+}
+
+.checkout-lines-row__note {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
 .checkout-lines__delivery {

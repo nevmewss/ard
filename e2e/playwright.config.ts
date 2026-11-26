@@ -17,9 +17,12 @@ const siteEnv = {
 const projects = SITES.map(site => {
   const use = { ...devices['Desktop Chrome'], baseURL: `http://localhost:${site.port}` }
   if (site.slug === 'beauty') {
-    return { name: 'beauty', testIgnore: ['**/sites.spec.ts', '**/lux-parfum.spec.ts'], use }
+    return { name: 'beauty', testIgnore: ['**/sites.spec.ts', '**/lux-parfum.spec.ts', '**/limans.spec.ts'], use }
   }
-  const testMatch = site.slug === 'lux-parfum' ? ['**/sites.spec.ts', '**/lux-parfum.spec.ts'] : '**/sites.spec.ts'
+  const extraSpec = (
+    { 'lux-parfum': '**/lux-parfum.spec.ts', limans: '**/limans.spec.ts' } as Record<string, string | undefined>
+  )[site.slug]
+  const testMatch = extraSpec ? ['**/sites.spec.ts', extraSpec] : '**/sites.spec.ts'
   const customerUse = { ...use, extraHTTPHeaders: { 'X-Forwarded-For': `10.0.0.${SITES.indexOf(site) + 1}` } }
   return { name: site.slug, testMatch, use: customerUse }
 })

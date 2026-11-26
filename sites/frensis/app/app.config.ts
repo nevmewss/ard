@@ -30,11 +30,11 @@ export default defineAppConfig({
   search: { placeholder: 'ПОШУК ЗА НАЗВОЮ АРОМАТУ', place: 'bottomMenu' },
   bottomMenu: {
     sections: [
-      { section: 'women', title: 'Жіночі', volume: '100 мл', from: 'Від 137 грн', marker: 'women' },
-      { section: 'men', title: 'Чоловічі', volume: '100 мл', from: 'Від 133 грн', marker: 'men' },
-      { section: 'unisex', title: 'Унісекс', volume: '100 мл', from: 'Від 138 грн', marker: 'unisex' },
-      { section: 'mini', title: 'Парфуми', volume: '5 мл', from: 'Від 29 грн' },
-      { section: 'mini10', title: 'Парфуми', volume: '10 мл', from: 'Від 45 грн' },
+      { section: 'women', title: 'Жіночі', volume: '100 мл', marker: 'women' },
+      { section: 'men', title: 'Чоловічі', volume: '100 мл', marker: 'men' },
+      { section: 'unisex', title: 'Унісекс', volume: '100 мл', marker: 'unisex' },
+      { section: 'mini', title: 'Парфуми', volume: '5 мл' },
+      { section: 'mini10', title: 'Парфуми', volume: '10 мл' },
     ],
   },
   catalog: {
@@ -58,7 +58,6 @@ export default defineAppConfig({
     gameGroup: 3,
   },
   card: {
-    badges: { longevity: 'Стійкість {value} год', oils: '{value}% масел' },
     description: { showLabel: 'Опис про аромат', hideLabel: 'Опис про аромат' },
     important: {
       title: 'Інформація для клієнта',

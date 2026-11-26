@@ -57,7 +57,8 @@ html.site-one-parfum .product-card-image__volume {
   font-weight: 600;
 }
 
-html.site-one-parfum .product-card-image-badges__badge {
+html.site-one-parfum .product-card-image-badges__badge,
+html.site-one-parfum .product-card-image__custom {
   padding: 3px 6px;
   font-size: 9.5px;
   background: color-mix(in srgb, var(--color-bg) 94%, transparent);

@@ -55,7 +55,6 @@ export default defineAppConfig({
     gameGroup: 1,
   },
   card: {
-    badges: { longevity: 'Стійкість {value} годин', oils: '{value}% масла' },
     description: { showLabel: 'Опис аромату', hideLabel: 'Приховати опис' },
     important: {
       title: 'Наші переваги',

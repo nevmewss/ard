@@ -5,6 +5,8 @@ const order = useOrderStore()
 const { rows, totals } = useCart()
 const productTitle = useProductTitle()
 let focusedBefore: HTMLElement | null = null
+const keyboard = ref<{ top: number; height: number } | null>(null)
+const TEXT_FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea'
 
 function startCheckout() {
   trackPixels(
@@ -30,6 +32,43 @@ function closeOnEscape(event: KeyboardEvent) {
   }
 }
 
+// the phone keyboard shrinks only the visual viewport, a fixed sheet stays under it, so the sheet is fitted to what is left
+function fitToVisualViewport() {
+  const viewport = window.visualViewport!
+  keyboard.value =
+    viewport.scale === 1 && window.innerHeight - viewport.height > 100
+      ? { top: viewport.offsetTop, height: viewport.height }
+      : null
+}
+
+function revealFocused() {
+  const active = document.activeElement
+  if (keyboard.value && active?.matches(TEXT_FIELD) && active.closest('.cart-modal-dialog')) {
+    active.scrollIntoView({ block: 'center' })
+  }
+}
+
+function onKeyboardResize() {
+  fitToVisualViewport()
+  revealFocused()
+}
+
+function revealAfterKeyboard() {
+  setTimeout(revealFocused, 300)
+}
+
+function watchKeyboard(on: boolean) {
+  const method = on ? 'addEventListener' : 'removeEventListener'
+  window.visualViewport?.[method]('resize', onKeyboardResize)
+  window.visualViewport?.[method]('scroll', fitToVisualViewport)
+  document[method]('focusin', revealAfterKeyboard)
+  if (on) {
+    fitToVisualViewport()
+  } else {
+    keyboard.value = null
+  }
+}
+
 watch(
   () => cart.isOpen,
   isOpen => {
@@ -39,8 +78,10 @@ watch(
       focusedBefore = document.activeElement as HTMLElement | null
       checkout.step = 0
       document.addEventListener('keydown', closeOnEscape)
+      watchKeyboard(true)
     } else {
       document.removeEventListener('keydown', closeOnEscape)
+      watchKeyboard(false)
       focusedBefore?.focus()
     }
   }
@@ -51,6 +92,11 @@ watch(
   <div
     v-if="cart.isOpen"
     class="cart-modal"
+    :style="
+      keyboard
+        ? { '--cart-keyboard-top': `${keyboard.top}px`, '--cart-keyboard-height': `${keyboard.height}px` }
+        : undefined
+    "
     role="dialog"
     aria-modal="true"
     aria-labelledby="cart-modal-title"
@@ -59,7 +105,11 @@ watch(
       class="cart-modal__overlay"
       @click="close"
     />
-    <div class="cart-modal-dialog">
+    <!-- inline, because three sites override the dialog max-height with a stronger selector -->
+    <div
+      class="cart-modal-dialog"
+      :style="keyboard ? { maxHeight: `${keyboard.height}px` } : undefined"
+    >
       <button
         type="button"
         class="cart-modal-dialog__close"
@@ -163,12 +213,14 @@ watch(
 
 @media (max-width: 520px) {
   .cart-modal {
+    inset: var(--cart-keyboard-top, 0) 0 auto;
     align-items: flex-end;
+    height: var(--cart-keyboard-height, 100%);
     padding: 0;
   }
 
   .cart-modal-dialog {
-    max-height: 94dvh;
+    max-height: min(94dvh, 100%);
     padding: 20px 14px calc(16px + env(safe-area-inset-bottom));
     border-radius: 15px 15px 0 0;
   }

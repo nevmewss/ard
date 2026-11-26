@@ -1,11 +1,13 @@
 import type {
   AdminPushTemplate,
   AdminPwaLeadPush,
+  AdminPwaLeadOrder,
   AdminPwaLeadRow,
+  AdminPwaOrderStats,
   AdminPwaSettings,
   AdminPwaStats,
 } from '@limans/contracts/admin-pwa'
-import type { GiftVolume } from '@limans/domain/cabinet'
+import { statusGroup, type GiftVolume } from '@limans/domain/cabinet'
 import {
   pushOfferText,
   pushScheduleText,
@@ -13,18 +15,34 @@ import {
   type PushTemplateInput,
   type PushTemplateProblem,
 } from '@limans/domain/push-template'
-import { PWA_DEVICE_PLATFORM, pwaDeviceOf, pwaShares, type PwaDevice } from '@limans/domain/pwa-stats'
-import { and, asc, eq, inArray, sql, type SQL } from 'drizzle-orm'
+import {
+  PWA_DEVICE_PLATFORM,
+  PWA_ORDER_STATUS_IDS,
+  pwaDeviceOf,
+  pwaShares,
+  type PwaDevice,
+  type PwaOrderStatus,
+} from '@limans/domain/pwa-stats'
+import { and, asc, eq, inArray, or, sql, type SQL } from 'drizzle-orm'
 import type { PgColumn } from 'drizzle-orm/pg-core'
 import { createHash } from 'node:crypto'
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { db } from '../db/client.ts'
-import { orders, pushTemplates, pwaInstalls, pwaSettings, sites } from '../db/schema.ts'
+import {
+  orders,
+  pushDeliveries,
+  pushSubscriptions,
+  pushTemplates,
+  pwaInstalls,
+  pwaSettings,
+  sites,
+} from '../db/schema.ts'
 import { env } from '../env.ts'
 import { dayStart, writeJournal } from './journal.ts'
 import { writeNew } from './photos.ts'
+import { kyivToday } from './stats.ts'
 
 export const PWA_LEADS_PAGE_SIZE = 50
 
@@ -223,6 +241,10 @@ export type PwaLeadFilters = {
   push?: AdminPwaLeadPush
   bought?: boolean
   device?: PwaDevice
+  search?: string
+  orderStatus?: PwaOrderStatus
+  pushOrder?: boolean
+  removed?: boolean
   page: number
 }
 
@@ -230,9 +252,16 @@ export type PwaLeadFilters = {
 // a row without it is not in the table, one that has it is
 const installBase = sql`coalesce(${pwaInstalls.installedAt}, ${pwaInstalls.firstOpenAt}, case when ${pwaInstalls.promptResult} = 'accepted' then ${pwaInstalls.promptAt} end)`
 
-const pushAnswer = (state: 'granted' | 'denied') => sql`${pwaInstalls.pushState} = ${state}`
+// "Ні" in our own window counts as a refusal next to the browser's one
+const pushAnswer = (state: 'granted' | 'denied') =>
+  state === 'granted'
+    ? sql`${pwaInstalls.pushState} = 'granted'`
+    : sql`${pwaInstalls.pushState} in ('denied', 'declined')`
 
-const pushNone = sql`${pwaInstalls.pushState} is distinct from 'granted' and ${pwaInstalls.pushState} is distinct from 'denied'`
+const pushNone = sql`coalesce(${pwaInstalls.pushState}, 'default') not in ('granted', 'denied', 'declined')`
+
+// iPhone and Android never tell a site the app was deleted; the push service answers 404 or 410 on the next push instead
+const removedAt = sql<Date | null>`(select max(${pushSubscriptions.disabledAt}) filter (where ${pushSubscriptions.disabledReason} = 'gone') from ${pushSubscriptions} where ${pushSubscriptions.siteId} = ${pwaInstalls.siteId} and ${pushSubscriptions.browserId} = ${pwaInstalls.browserId} having bool_and(${pushSubscriptions.disabledAt} is not null))`
 
 // a device is a buyer when it has an order made in the app that reached the gateway, a deleted order is gone from the table
 const hasAppOrder = sql`exists (select 1 from ${orders} where ${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp} and ${orders.status} = 'forwarded')`
@@ -241,6 +270,33 @@ const firstAppOrder = (column: SQL) =>
   sql<
     string | null
   >`(select ${column} from ${orders} where ${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp} order by ${orders.createdAt}, ${orders.id} limit 1)`
+
+// the newest order of the device that the "bought" column counts; the order columns and the status filter read this one
+const lastAppOrder = (column: SQL | PgColumn) =>
+  sql`(select ${column} from ${orders} where ${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp} and ${orders.status} = 'forwarded' order by ${orders.createdAt} desc, ${orders.id} desc limit 1)`
+
+// an order took the push offer when the push delivery it claimed points at it
+const tookPush = sql`exists (select 1 from ${pushDeliveries} where ${pushDeliveries.orderId} = ${orders.id})`
+
+// one field: the exact order number, a part of the phone from 4 digits (+38 and punctuation do not count), a part of the name;
+// the phone and the name are looked for in the registration and in the orders of the device made in the app
+function searchCondition(search: string): SQL {
+  const digits = search.replace(/\D/g, '')
+  const phone = digits.startsWith('380') ? digits.slice(2) : digits
+  // the Cyrillic "Т" sits on the same key as the Latin one in order numbers
+  const orderNumber = search.replace(/[Тт]/g, 'T').toUpperCase()
+  const name = search.toLowerCase()
+  const deviceOrder = sql`${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp}`
+  const phoneIn = (column: SQL | PgColumn) => sql`strpos(regexp_replace(${column}, '[^0-9]', '', 'g'), ${phone}) > 0`
+  const nameIn = (column: SQL | PgColumn) => sql`strpos(lower(${column}), ${name}) > 0`
+  return or(
+    sql`exists (select 1 from ${orders} where ${deviceOrder} and ${orders.status} = 'forwarded' and upper(${orders.orderNumber}) = ${orderNumber})`,
+    /^[\d\s+()-]+$/.test(search) && phone.length >= 4
+      ? sql`(${phoneIn(pwaInstalls.phone)} or exists (select 1 from ${orders} where ${deviceOrder} and ${phoneIn(orders.phone)}))`
+      : undefined,
+    sql`(${nameIn(pwaInstalls.name)} or exists (select 1 from ${orders} where ${deviceOrder} and ${nameIn(sql`${orders.name} || ' ' || ${orders.surname}`)}))`
+  )!
+}
 
 // every number and the table go by the date of their own event, Kyiv days with both ends inside; the push and bought filters narrow only the table
 function eventIn(column: SQL | PgColumn, filters: PwaLeadFilters): SQL {
@@ -251,12 +307,41 @@ function eventIn(column: SQL | PgColumn, filters: PwaLeadFilters): SQL {
   )!
 }
 
+// a buyer of the chosen dates is shown by the day of the purchase, the install may be days earlier
+const appOrderIn = (filters: PwaLeadFilters, push: boolean) =>
+  sql`exists (select 1 from ${orders} where ${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp} and ${orders.status} = 'forwarded' and ${orders.opencart} is distinct from 'test' and ${eventIn(orders.createdAt, filters)}${push ? sql` and ${tookPush}` : sql``})`
+
 const siteCondition = (filters: PwaLeadFilters) =>
   filters.sites.length > 0 ? inArray(sites.slug, filters.sites) : undefined
 
 // unlike push and bought, the device narrows the numbers too, so "installed" stays equal to the rows of the table
 const deviceCondition = (filters: PwaLeadFilters) =>
   filters.device ? eq(pwaInstalls.platform, PWA_DEVICE_PLATFORM[filters.device]) : undefined
+
+// test orders never reached OpenCart, so they are no purchase; the device filter takes the device the order came from
+async function appOrderStats(filters: PwaLeadFilters): Promise<AdminPwaOrderStats> {
+  const [row] = await db
+    .select({
+      bought: sql<number>`count(*)::int`,
+      boughtPush: sql<number>`(count(*) filter (where ${tookPush}))::int`,
+      averageCheck: sql<number | null>`round(avg(${orders.total}))::int`,
+    })
+    .from(orders)
+    .innerJoin(sites, eq(sites.id, orders.siteId))
+    .where(
+      and(
+        eq(orders.fromApp, true),
+        eq(orders.status, 'forwarded'),
+        sql`${orders.opencart} is distinct from 'test'`,
+        eventIn(orders.createdAt, filters),
+        siteCondition(filters),
+        filters.device
+          ? sql`exists (select 1 from ${pwaInstalls} where ${pwaInstalls.siteId} = ${orders.siteId} and ${pwaInstalls.browserId} = ${orders.browserId} and ${pwaInstalls.platform} = ${PWA_DEVICE_PLATFORM[filters.device]})`
+          : undefined
+      )
+    )
+  return row!
+}
 
 export async function pwaStats(filters: PwaLeadFilters): Promise<AdminPwaStats> {
   const count = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`
@@ -271,20 +356,45 @@ export async function pwaStats(filters: PwaLeadFilters): Promise<AdminPwaStats> 
       granted: count(sql`${registered} and ${pushAnswer('granted')}`),
       denied: count(sql`${registered} and ${pushAnswer('denied')}`),
       unanswered: count(sql`${registered} and ${pushNone}`),
+      consented: count(eventIn(pwaInstalls.grantedAt, filters)),
+      removed: count(sql`${eventIn(pwaInstalls.grantedAt, filters)} and ${removedAt} is not null`),
+      firstConsentDay: sql<string | null>`to_char(min(${pwaInstalls.grantedAt}) at time zone ${KYIV}, 'YYYY-MM-DD')`,
     })
     .from(pwaInstalls)
     .innerJoin(sites, eq(sites.id, pwaInstalls.siteId))
     .where(and(siteCondition(filters), deviceCondition(filters)))
-  return { counts: counts!, shares: pwaShares(counts!) }
+  const { consented, removed, firstConsentDay, ...rest } = counts!
+  return {
+    counts: rest,
+    shares: pwaShares(rest),
+    consented,
+    removed,
+    days: periodDays(filters.from ?? firstConsentDay, filters.to),
+    orders: await appOrderStats(filters),
+  }
+}
+
+// Kyiv days of the period with both ends inside, days after today do not count, 14.11-25.11 gives 12
+function periodDays(from: string | null, to: string | undefined): number {
+  const today = kyivToday()
+  const last = to && to < today ? to : today
+  return from && from <= last ? (Date.parse(last) - Date.parse(from)) / 86_400_000 + 1 : 0
 }
 
 export async function pwaLeads(filters: PwaLeadFilters) {
+  const byOrder = filters.bought === true || filters.pushOrder === true
   const where = and(
     siteCondition(filters),
     deviceCondition(filters),
-    eventIn(installBase, filters),
+    byOrder ? appOrderIn(filters, filters.pushOrder === true) : eventIn(installBase, filters),
     filters.push === 'none' ? pushNone : filters.push ? pushAnswer(filters.push) : undefined,
-    filters.bought === undefined ? undefined : filters.bought ? hasAppOrder : sql`not ${hasAppOrder}`
+    filters.bought === undefined ? undefined : filters.bought ? hasAppOrder : sql`not ${hasAppOrder}`,
+    filters.search ? searchCondition(filters.search) : undefined,
+    filters.orderStatus
+      ? sql`${lastAppOrder(orders.opencartStatusId)} = ${PWA_ORDER_STATUS_IDS[filters.orderStatus]}`
+      : undefined,
+    filters.pushOrder === false ? sql`not ${appOrderIn(filters, true)}` : undefined,
+    filters.removed === undefined ? undefined : sql`(${removedAt} is not null) = ${filters.removed}`
   )
   const [counted] = await db
     .select({ total: sql<number>`count(*)::int` })
@@ -303,7 +413,9 @@ export async function pwaLeads(filters: PwaLeadFilters) {
       installedAt: sql<Date | null>`${installBase}`.mapWith(pwaInstalls.installedAt),
       registeredAt: pwaInstalls.registeredAt,
       pushState: pwaInstalls.pushState,
+      removedAt: removedAt.mapWith(pushSubscriptions.disabledAt),
       bought: sql<boolean>`${hasAppOrder}`,
+      lastOrderId: sql<number | null>`${lastAppOrder(orders.id)}`,
     })
     .from(pwaInstalls)
     .innerJoin(sites, eq(sites.id, pwaInstalls.siteId))
@@ -311,6 +423,7 @@ export async function pwaLeads(filters: PwaLeadFilters) {
     .orderBy(sql`${installBase} desc`, sql`${pwaInstalls.id} desc`)
     .limit(PWA_LEADS_PAGE_SIZE)
     .offset((filters.page - 1) * PWA_LEADS_PAGE_SIZE)
+  const lastOrders = await leadOrders(rows.flatMap(row => (row.lastOrderId === null ? [] : [row.lastOrderId])))
   return {
     rows: rows.map((row): AdminPwaLeadRow => ({
       id: row.id,
@@ -320,10 +433,44 @@ export async function pwaLeads(filters: PwaLeadFilters) {
       device: pwaDeviceOf(row.platform),
       installedAt: row.installedAt?.toISOString() ?? null,
       registeredAt: row.registeredAt?.toISOString() ?? null,
-      push: row.pushState === 'granted' || row.pushState === 'denied' ? row.pushState : 'none',
+      push:
+        row.pushState === 'granted'
+          ? 'granted'
+          : row.pushState === 'denied' || row.pushState === 'declined'
+            ? 'denied'
+            : 'none',
+      removedAt: row.removedAt?.toISOString() ?? null,
       bought: row.bought,
+      order: row.lastOrderId === null ? null : lastOrders.get(row.lastOrderId)!,
     })),
     total: counted!.total,
     pageSize: PWA_LEADS_PAGE_SIZE,
   }
+}
+
+async function leadOrders(ids: number[]): Promise<Map<number, AdminPwaLeadOrder>> {
+  if (ids.length === 0) {
+    return new Map()
+  }
+  const rows = await db
+    .select({
+      id: orders.id,
+      number: orders.orderNumber,
+      total: orders.total,
+      statusId: orders.opencartStatusId,
+      push: sql<boolean>`${tookPush}`,
+    })
+    .from(orders)
+    .where(inArray(orders.id, ids))
+  return new Map(
+    rows.map(row => [
+      row.id,
+      {
+        number: row.number,
+        total: row.total,
+        status: row.statusId === null ? null : statusGroup(row.statusId),
+        push: row.push,
+      },
+    ])
+  )
 }

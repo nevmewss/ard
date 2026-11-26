@@ -4,6 +4,7 @@ import { sendCabinetGamesReport } from './cabinet/games-report.ts'
 import { env } from './env.ts'
 import { resendFailedLeads } from './lead-resend.ts'
 import { resendFailedOrders } from './order-resend.ts'
+import { refreshAppOrderStatuses } from './order-status-refresh.ts'
 import { pushIsConfigured, sendDuePushes } from './push/send.ts'
 
 const RESEND_EVERY_MS = 60_000
@@ -36,6 +37,12 @@ if (resends) {
   startResendTimers()
 }
 console.log(`Шлюз: ${env.GATEWAY_LIVE ? 'live' : 'test'}, досылка ${resends ? 'вкл' : 'выкл'}`)
+
+const statuses = resends && env.OPENCART_ACCOUNT_KEY !== undefined
+if (statuses) {
+  repeatWithoutOverlap(refreshAppOrderStatuses)
+}
+console.log(`Статусы заказов из приложения: ${statuses ? 'вкл' : 'выкл'}`)
 
 const pushes = env.PUSH_LIVE && pushIsConfigured()
 if (pushes) {

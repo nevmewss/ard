@@ -1,0 +1,16 @@
+limans.shop {
+	encode zstd gzip
+	import upstream 3115
+
+	log {
+		output file /var/log/caddy/limans.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.limans.shop {
+	redir https://limans.shop{uri} permanent
+}
