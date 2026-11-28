@@ -1,4 +1,4 @@
-gel.parfumer.shop {
+emilora.shop {
 	encode zstd gzip
 	import upstream 3116
 
@@ -11,6 +11,6 @@ gel.parfumer.shop {
 	}
 }
 
-www.gel.parfumer.shop {
-	redir https://gel.parfumer.shop{uri} permanent
+www.emilora.shop {
+	redir https://emilora.shop{uri} permanent
 }

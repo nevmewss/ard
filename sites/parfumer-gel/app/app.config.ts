@@ -83,7 +83,7 @@ export default defineAppConfig({
   liveVisitors: { label: 'Зараз на сайті', unit: 'чол.' },
   seo: {
     title: 'PARFUMER GEL',
-    image: 'https://gel.parfumer.shop/icon-512.png',
+    image: 'https://emilora.shop/icon-512.png',
     descriptions: {},
   },
 })

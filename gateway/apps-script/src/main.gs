@@ -223,8 +223,8 @@ var PROJECTS = [
     hosts: ['limans.shop'],
     aliases: ['LIMANS']
   },
-  /* Копия parfumer под гели для душа (28.11). Домен ещё не назван, в hosts
-     заготовка - поменять на настоящий до выката. Пересылка в опенкарт идёт
+  /* Копия parfumer под гели для душа (28.11), домен emilora.shop (клиент 28.11).
+     Пересылка в опенкарт идёт
      за общим OPENCART_ENABLED, как у PARFUMER-1; выключить одну копию -
      свойство OPENCART_ENABLED_PARFUMER_GEL. Артикулов гелей G<номер> и
      G0<номер> в опенкарте на время теста нет (28.11): такие позиции опенкарт
@@ -234,7 +234,7 @@ var PROJECTS = [
     name: 'PARFUMER-GEL',
     counter: 'PARFUMER_GEL_ORDER_NUMBER',
     source: 'Parfumer-Gel',
-    hosts: ['gel.parfumer.shop'],
+    hosts: ['emilora.shop'],
     aliases: ['PARFUMER-GEL', 'PARFUMER GEL']
   }
 ];
