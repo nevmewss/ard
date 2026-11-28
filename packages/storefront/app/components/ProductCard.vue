@@ -5,7 +5,7 @@ import { discountPercent } from '@limans/domain/old-price'
 import { FEE_FREE_SECTION } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
 import { volumePair } from '@limans/domain/search'
-import { cardLabelText } from '@limans/domain/site-settings'
+import { cardLabelText, cardLabelWithAlt } from '@limans/domain/site-settings'
 import { isLeftLow } from '@limans/domain/stock-left'
 
 const TICKER_LEFT = 2
@@ -41,7 +41,7 @@ const oldPrice = computed(() => {
   return promo.value ? shown.value.price : (oldPriceOf?.(shown.value) ?? null)
 })
 const discount = computed(() => (oldPrice.value === null ? null : discountPercent(price.value, oldPrice.value)))
-const { number, text, list } = useSettings()
+const { number, text, list, optionalText, optionalList } = useSettings()
 const { add } = useCart()
 const cart = useCartStore()
 const isInCart = computed(() => cart.items.some(item => item.sku === shown.value.sku))
@@ -60,8 +60,23 @@ const badges = computed(() => {
   }
   const { section } = shown.value
   return [
-    cardLabelText(text('labels.longevity'), list('labels.longevitySections'), section, number('description.longevity')),
-    cardLabelText(text('labels.oils'), list('labels.oilsSections'), section, number('description.oils')),
+    cardLabelWithAlt(
+      cardLabelText(
+        text('labels.longevity'),
+        list('labels.longevitySections'),
+        section,
+        number('description.longevity')
+      ),
+      optionalText('labels.longevityAlt'),
+      optionalList('labels.longevityAltSections'),
+      section
+    ),
+    cardLabelWithAlt(
+      cardLabelText(text('labels.oils'), list('labels.oilsSections'), section, number('description.oils')),
+      optionalText('labels.oilsAlt'),
+      optionalList('labels.oilsAltSections'),
+      section
+    ),
   ].filter(label => label !== null)
 })
 const inCartShown = computed(() => Boolean(card.inCart) && isInCart.value)

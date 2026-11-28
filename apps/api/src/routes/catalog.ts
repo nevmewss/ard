@@ -1,5 +1,5 @@
 import type { CatalogCollection, CatalogProduct, CatalogResponse, CatalogTile, Gender } from '@limans/contracts/catalog'
-import { fillDescriptionPlaceholders } from '@limans/domain/description-html'
+import { fillDescriptionPlaceholders, shortDescriptionHtml } from '@limans/domain/description-html'
 import { orderHits } from '@limans/domain/hits'
 import { missingSettings, resolveSettings, type SettingKey, type SettingValue } from '@limans/domain/site-settings'
 import { bottleSkuOfSample, volumeFromSku } from '@limans/domain/volume'
@@ -22,7 +22,7 @@ import {
   siteSettings,
   superSaleProducts,
 } from '../db/schema.ts'
-import { siteFromHeader, siteSectionsFromHeader, type Site } from '../middleware/site.ts'
+import { siteFromHeader, siteMenu, siteSectionsFromHeader, type Site } from '../middleware/site.ts'
 import { shownOnSite } from '../shown-on-site.ts'
 
 const byUkrainian = new Intl.Collator('uk').compare
@@ -51,6 +51,12 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
     const placeholderValues = {
       oils: settings['description.oils'] as number,
       longevity: settings['description.longevity'] as number,
+    }
+    const shortSections = (settings['description.shortSections'] as string[] | undefined) ?? []
+    const composition = (settings['description.composition'] as string | undefined) ?? ''
+    const describe = (html: string, section: string) => {
+      const filled = fillDescriptionPlaceholders(html, placeholderValues)
+      return shortSections.includes(section) ? shortDescriptionHtml(filled, composition) : filled
     }
 
     const rows = await db
@@ -156,6 +162,8 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
     for (const row of shown) {
       sectionOf.set(row.sectionId, { slug: row.sectionSlug, title: row.sectionTitle })
     }
+    const shownSections = new Set(shown.map(row => row.sectionSlug))
+    const menu = (await siteMenu(site.id)).filter(item => shownSections.has(item.section))
     const shownIds = new Set(shown.map(row => row.id))
     const listedCollections = new Map<string, CatalogCollection>(
       collectionRows.filter(row => shownIds.has(row.productId)).map(({ slug, title }) => [slug, { slug, title }])
@@ -169,6 +177,7 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
       sections: [...sectionOf].sort(([a], [b]) => a - b).map(([, section]) => section),
       ...(listedCollections.size > 0 ? { collections: [...listedCollections.values()] } : {}),
       ...(tileRows.length > 0 ? { tiles: tileRows satisfies CatalogTile[] } : {}),
+      ...(menu.length > 0 ? { menu } : {}),
       products: shown.map((row): CatalogProduct => {
         const salePrice = saleOf.get(row.id)
         const bottleSku = bottleSkuOfSample(row.sku)
@@ -178,7 +187,7 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
           section: row.sectionSlug,
           volumeMl: volumeFromSku(row.sku),
           title: row.title,
-          descriptionHtml: fillDescriptionPlaceholders(row.descriptionHtml, placeholderValues),
+          descriptionHtml: describe(row.descriptionHtml, row.sectionSlug),
           price: row.price,
           ...(salePrice !== undefined && salePrice < row.price ? { salePrice } : {}),
           brand: row.brand,

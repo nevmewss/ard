@@ -149,6 +149,26 @@ export const siteProducts = pgTable(
   t => [primaryKey({ columns: [t.siteId, t.productId] })]
 )
 
+// sections a site shows, switched on and off in the admin. A site without rows here takes its sections from X-Site-Sections
+export const siteSections = pgTable(
+  'site_sections',
+  {
+    siteId: integer('site_id')
+      .notNull()
+      .references(() => sites.id, { onDelete: 'cascade' }),
+    sectionId: integer('section_id')
+      .notNull()
+      .references(() => sections.id),
+    enabled: boolean().notNull().default(true),
+    position: integer().notNull(),
+    menuTitle: text('menu_title').notNull(),
+    menuVolume: text('menu_volume').notNull(),
+    menuNote: text('menu_note').notNull().default(''),
+    pageTitle: text('page_title').notNull(),
+  },
+  t => [primaryKey({ columns: [t.siteId, t.sectionId] })]
+)
+
 export const hitPositions = pgTable('hit_positions', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   productId: integer('product_id')

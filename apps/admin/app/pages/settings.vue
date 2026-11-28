@@ -147,6 +147,7 @@ const matrixKinds: Record<SettingKind, MatrixRow['kind']> = {
   gtmContainers: 'text',
   label: 'text',
   sections: 'sections',
+  composition: 'text',
 }
 
 const suffixes: Partial<Record<SettingKind, string>> = {
@@ -269,7 +270,7 @@ function rowsOf(group: SettingGroup, isMenu = false): MatrixRow[] {
     kind: matrixKinds[setting.kind],
     suffix: suffixes[setting.kind],
     normalize: normalizers[setting.kind],
-    wide: setting.key.startsWith('cart.fop'),
+    wide: setting.key.startsWith('cart.fop') || setting.kind === 'composition',
     isSiteOnly: setting.scope === 'site',
     isCommonOnly: setting.scope === 'common',
     display: setting.kind === 'cardNumber' ? groupByFour : undefined,

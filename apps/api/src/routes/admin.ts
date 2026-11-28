@@ -33,6 +33,7 @@ import { settingsRoute } from './admin-settings.ts'
 import { statsRoute } from './admin-stats.ts'
 import { adminStockRoute } from './admin-stock.ts'
 import { superSaleRoute } from './admin-super-sale.ts'
+import { sectionsRoute } from './admin-sections.ts'
 import { tickerRoute } from './admin-ticker.ts'
 
 const FIELD_MAX_LENGTH = 200
@@ -123,6 +124,7 @@ export const adminRoute = new Hono<AdminEnv>()
   .route('/hits', hitsRoute)
   .route('/super-sale', superSaleRoute)
   .route('/ticker', tickerRoute)
+  .route('/sections', sectionsRoute)
   .route('/novelty', noveltyRoute)
   .route('/catalog-tiles', catalogTilesRoute)
   .route('/feedback', feedbackRoute)

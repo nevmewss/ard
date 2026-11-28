@@ -4,17 +4,30 @@ import { MENU_FROM_KEYS } from '@limans/domain/site-settings'
 const { bottomMenu, search } = useSiteConfig()
 const { text } = useSettings()
 const { show: showCabinet, state: cabinet } = useCabinet()
-const catalogSections = await useCatalog('bottom-menu-sections', ({ sections }) =>
-  sections.map(section => section.slug)
-)
-const sections = computed(() =>
-  bottomMenu.sections
-    .filter(item => catalogSections.value?.includes(item.section))
+const catalogMenu = await useCatalog('bottom-menu-sections', ({ sections, menu }) => ({
+  slugs: sections.map(section => section.slug),
+  menu,
+}))
+const markers = ['women', 'men', 'unisex'] as const
+const sections = computed(() => {
+  // a site whose sections are switched in the admin takes its tiles from the catalog, in the order of the admin
+  const menu = catalogMenu.value?.menu
+  if (menu) {
+    return menu.map(item => ({
+      section: item.section,
+      title: item.title,
+      volume: item.volume,
+      marker: markers.find(marker => marker === item.section),
+      from: item.note,
+    }))
+  }
+  return bottomMenu.sections
+    .filter(item => catalogMenu.value?.slugs.includes(item.section))
     .map(item => {
       const key = MENU_FROM_KEYS[item.section]
       return { ...item, from: key ? text(key) : '' }
     })
-)
+})
 
 const root = useTemplateRef('root')
 const panelField = useTemplateRef('panelField')

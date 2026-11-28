@@ -74,6 +74,12 @@ function commonSettings(): Record<SettingKey, SettingValue> {
     'labels.longevitySections': [],
     'labels.oils': '{число}% масел',
     'labels.oilsSections': [],
+    'labels.longevityAlt': 'Стійкість 3 год',
+    'labels.longevityAltSections': ['gel250', 'gel30'],
+    'labels.oilsAlt': 'Схожість з оригіналом 95%',
+    'labels.oilsAltSections': ['gel250', 'gel30'],
+    'description.shortSections': ['gel250', 'gel30'],
+    'description.composition': 'Вода, гліцерин',
     'labels.menuWomen': 'Від 139 грн',
     'labels.menuMen': 'Від 136 грн',
     'labels.menuUnisex': 'Від 137 грн',
@@ -94,13 +100,13 @@ function distinctAddresses(count: number) {
 }
 
 describe('SS-1 registry', () => {
-  test('SS-1 the registry lists exactly forty-three entries in screen order with group, kind, label, scope and optional', () => {
+  test('SS-1 the registry lists exactly forty-nine entries in screen order with group, kind, label, scope and optional', () => {
     const withoutHints = SETTINGS.map(setting => {
       const { hint: _hint, ...rest } = setting
       return rest
     })
     const site = { scope: 'site', optional: true } as const
-    expect(withoutHints).toHaveLength(43)
+    expect(withoutHints).toHaveLength(49)
     expect(withoutHints.filter(setting => setting.group === 'pixels').sort((a, b) => (a.key < b.key ? -1 : 1))).toEqual(
       [
         { key: 'pixels.gtm', group: 'pixels', kind: 'gtmContainers', label: 'Google Tag Manager', ...site },
@@ -147,6 +153,14 @@ describe('SS-1 registry', () => {
         label: 'Стойкость, часов',
         scope: 'site',
       },
+      {
+        key: 'description.shortSections',
+        group: 'description',
+        kind: 'sections',
+        label: 'Короткое описание, разделы',
+        ...site,
+      },
+      { key: 'description.composition', group: 'description', kind: 'composition', label: 'Склад товару', ...site },
       { key: 'labels.custom', group: 'labels', kind: 'label', label: 'Свій текст', scope: 'both' },
       {
         key: 'labels.customSections',
@@ -179,6 +193,22 @@ describe('SS-1 registry', () => {
         label: 'Масла, разделы',
         scope: 'both',
       },
+      { key: 'labels.longevityAlt', group: 'labels', kind: 'label', label: 'Стійкість, второй вариант', ...site },
+      {
+        key: 'labels.longevityAltSections',
+        group: 'labels',
+        kind: 'sections',
+        label: 'Стійкість, второй вариант, разделы',
+        ...site,
+      },
+      { key: 'labels.oilsAlt', group: 'labels', kind: 'label', label: 'Масла, второй вариант', ...site },
+      {
+        key: 'labels.oilsAltSections',
+        group: 'labels',
+        kind: 'sections',
+        label: 'Масла, второй вариант, разделы',
+        ...site,
+      },
       { key: 'labels.menuWomen', group: 'labels', kind: 'label', label: 'Нижнє меню, женские', ...site },
       { key: 'labels.menuMen', group: 'labels', kind: 'label', label: 'Нижнє меню, мужские', ...site },
       { key: 'labels.menuUnisex', group: 'labels', kind: 'label', label: 'Нижнє меню, унисекс', ...site },
@@ -194,12 +224,12 @@ describe('SS-1 registry', () => {
     ])
   })
 
-  test('SS-1 scope counts are twenty-one site, eight common and fourteen both', () => {
+  test('SS-1 scope counts are twenty-seven site, eight common and fourteen both', () => {
     const count = (scope: string) => SETTINGS.filter(setting => setting.scope === scope).length
-    expect([count('site'), count('common'), count('both')]).toEqual([21, 8, 14])
+    expect([count('site'), count('common'), count('both')]).toEqual([27, 8, 14])
   })
 
-  test('SS-1 optional is on exactly eighteen entries, the eight counters, the addresses, the five bottom menu prices, the sale timer and the three pixel lists', () => {
+  test('SS-1 optional is on exactly twenty-four entries, the eight counters, the addresses, the short description pair, the second labels, the five bottom menu prices, the sale timer and the three pixel lists', () => {
     const optionalKeys = SETTINGS.filter(setting => setting.optional === true).map(setting => setting.key)
     expect(optionalKeys.filter(key => !PIXEL_KEYS.includes(key as (typeof PIXEL_KEYS)[number]))).toEqual([
       'home.visitors',
@@ -211,6 +241,12 @@ describe('SS-1 registry', () => {
       'card.watchingTop',
       'card.watchingRegular',
       'contacts.addresses',
+      'description.shortSections',
+      'description.composition',
+      'labels.longevityAlt',
+      'labels.longevityAltSections',
+      'labels.oilsAlt',
+      'labels.oilsAltSections',
       'labels.menuWomen',
       'labels.menuMen',
       'labels.menuUnisex',
@@ -236,7 +272,7 @@ describe('SS-1 registry', () => {
 
   test('SS-1 no key repeats', () => {
     const keys = SETTINGS.map(setting => setting.key)
-    expect(new Set(keys).size).toBe(43)
+    expect(new Set(keys).size).toBe(49)
   })
 
   test('SS-3 RANGE_MAX is one million', () => {
@@ -282,7 +318,7 @@ describe('SS-2 isSettingKey', () => {
   })
 
   test('SS-2 every registry key is recognised', () => {
-    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(43).fill(true))
+    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(49).fill(true))
   })
 })
 

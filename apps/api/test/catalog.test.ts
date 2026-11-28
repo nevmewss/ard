@@ -838,6 +838,10 @@ test('CAT-12 a site takes its own site values, its own eyes range, and the commo
           k !== 'card.watchingRegular' &&
           k !== 'sale.timerMinutes' &&
           !k.startsWith('labels.menu') &&
+          !k.endsWith('Alt') &&
+          !k.endsWith('AltSections') &&
+          k !== 'description.shortSections' &&
+          k !== 'description.composition' &&
           k !== 'pixels.meta' &&
           k !== 'pixels.tiktok' &&
           k !== 'pixels.gtm'

@@ -588,7 +588,7 @@ test('AT-3 an own value of a both key sets only that site and that key', async (
   const after = await saved(mgr.token, [{ key: 'contacts.hours', site: a.slug, value: H1 }])
 
   const hours = entryOf(after, 'contacts.hours')
-  expect(after.filter(e => e.key !== 'contacts.hours')).toHaveLength(39)
+  expect(after.filter(e => e.key !== 'contacts.hours')).toHaveLength(45)
   expect(hours.sites[a.slug]).toBe(H1)
   expect(hours.sites[b.slug]).toBeUndefined()
   expect(hours.common).toEqual(entryOf(before, 'contacts.hours').common)

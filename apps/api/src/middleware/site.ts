@@ -1,7 +1,7 @@
-import { eq, inArray } from 'drizzle-orm'
+import { and, asc, eq, inArray } from 'drizzle-orm'
 import { createMiddleware } from 'hono/factory'
 import { db } from '../db/client.ts'
-import { sections, sites } from '../db/schema.ts'
+import { sections, siteSections, sites } from '../db/schema.ts'
 
 export type Site = typeof sites.$inferSelect
 
@@ -20,7 +20,10 @@ export const siteFromHeader = createMiddleware<{ Variables: { site: Site } }>(as
   await next()
 })
 
-export const siteSectionsFromHeader = createMiddleware<{ Variables: { sectionIds: number[] } }>(async (c, next) => {
+// the header is checked as before (CAT-22), a site with rows in site_sections then shows its switched on sections instead
+export const siteSectionsFromHeader = createMiddleware<{
+  Variables: { site: Site; sectionIds: number[] }
+}>(async (c, next) => {
   const slugs = (c.req.header('x-site-sections') ?? '')
     .split(',')
     .map(slug => slug.trim())
@@ -39,6 +42,35 @@ export const siteSectionsFromHeader = createMiddleware<{ Variables: { sectionIds
     return c.json({ error: `Unknown section ${unknown}` }, 400)
   }
 
-  c.set('sectionIds', [...idOf.values()])
+  const own = await managedSectionIds(c.get('site').id)
+  c.set('sectionIds', own ?? [...idOf.values()])
   await next()
 })
+
+// null - the site has no rows in site_sections and its sections come from the header
+export async function managedSectionIds(siteId: number): Promise<number[] | null> {
+  const rows = await db
+    .select({ sectionId: siteSections.sectionId, enabled: siteSections.enabled })
+    .from(siteSections)
+    .where(eq(siteSections.siteId, siteId))
+    .orderBy(asc(siteSections.position))
+  if (rows.length === 0) {
+    return null
+  }
+  return rows.filter(row => row.enabled).map(row => row.sectionId)
+}
+
+export async function siteMenu(siteId: number) {
+  return db
+    .select({
+      section: sections.slug,
+      title: siteSections.menuTitle,
+      volume: siteSections.menuVolume,
+      note: siteSections.menuNote,
+      pageTitle: siteSections.pageTitle,
+    })
+    .from(siteSections)
+    .innerJoin(sections, eq(sections.id, siteSections.sectionId))
+    .where(and(eq(siteSections.siteId, siteId), eq(siteSections.enabled, true)))
+    .orderBy(asc(siteSections.position))
+}

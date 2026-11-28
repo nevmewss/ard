@@ -222,6 +222,18 @@ var PROJECTS = [
     source: 'Limans',
     hosts: ['limans.shop'],
     aliases: ['LIMANS']
+  },
+  /* Копия parfumer под гели для душа (28.11). Домен ещё не назван, в hosts
+     заготовка - поменять на настоящий до выката. Пересылка в опенкарт идёт
+     за общим OPENCART_ENABLED, как у PARFUMER-1; выключить одну копию -
+     свойство OPENCART_ENABLED_PARFUMER_GEL. Артикулы гелей G<номер> и
+     G0<номер> должны быть заведены в опенкарте. */
+  {
+    name: 'PARFUMER-GEL',
+    counter: 'PARFUMER_GEL_ORDER_NUMBER',
+    source: 'Parfumer-Gel',
+    hosts: ['gel.parfumer.shop'],
+    aliases: ['PARFUMER-GEL', 'PARFUMER GEL']
   }
 ];
 
@@ -409,12 +421,13 @@ function isTestLead_(data) {
   51 - у той же заявки поле текста (22.11, `#735614`): текст покупателя идёт
        строкой "📝 Повідомлення" в нашу группу, в `enquiry:` группы клиента под
        темой и в OpenCart темой "Заміна аромату: <текст>" - у адреса сообщений
-       своего поля для текста нет. Без текста всё как в 50. */
+       своего поля для текста нет. Без текста всё как в 50.
+  52 - проект PARFUMER-GEL, копия parfumer под гели для душа (28.11). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 51
+    version: 52
   });
 }
 

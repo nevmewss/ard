@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { displayTitle, displayTitleWithoutKind } from '../src/title.ts'
+import { displayTitle, displayTitleWithNumber, displayTitleWithoutKind } from '../src/title.ts'
 
 test.each([
   {
@@ -114,4 +114,26 @@ test.each([
   },
 ])('$name', ({ catalogTitle, expected }) => {
   expect(displayTitleWithoutKind(catalogTitle)).toBe(expected)
+})
+
+test.each([
+  {
+    name: 'DT-10 the number after Гель для душу goes away and the word stays',
+    catalogTitle: "Гель для душу №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл",
+    expected: "Гель для душу Eclat d'Arpège Жіночі 250 мл",
+  },
+  {
+    name: 'DT-10 a 30 ml gel keeps its volume',
+    catalogTitle: "Гель для душу №0144 (аромат схожий на Eclat d'Arpège) Жіночий 30 мл",
+    expected: "Гель для душу Eclat d'Arpège Жіночий 30 мл",
+  },
+])('$name', ({ catalogTitle, expected }) => {
+  expect(displayTitle(catalogTitle)).toBe(expected)
+  expect(displayTitleWithoutKind(catalogTitle)).toBe(expected)
+})
+
+test('DT-10 the number goes back after Гель для душу', () => {
+  expect(displayTitleWithNumber("Гель для душу №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл")).toBe(
+    "Гель для душу №144 Eclat d'Arpège Жіночі 250 мл"
+  )
 })

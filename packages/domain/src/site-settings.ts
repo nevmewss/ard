@@ -21,6 +21,7 @@ export type SettingKind =
   | 'gtmContainers'
   | 'label'
   | 'sections'
+  | 'composition'
 export type Range = { min: number; max: number }
 export type Address = { name: string; line: string }
 export type PlainSettingValue = Range | string | Address[] | number
@@ -72,6 +73,12 @@ export type SettingKey =
   | 'labels.longevitySections'
   | 'labels.oils'
   | 'labels.oilsSections'
+  | 'labels.longevityAlt'
+  | 'labels.longevityAltSections'
+  | 'labels.oilsAlt'
+  | 'labels.oilsAltSections'
+  | 'description.shortSections'
+  | 'description.composition'
   | 'labels.menuWomen'
   | 'labels.menuMen'
   | 'labels.menuUnisex'
@@ -109,8 +116,9 @@ export const DISCOUNT_MAX = 99
 export const SET_TITLE_MAX = 80
 export const SET_TEXT_MAX = 200
 export const LABEL_MAX = 40
+export const COMPOSITION_MAX = 1000
 export const LABEL_MARK = '{число}'
-export const LABEL_SECTIONS = ['women', 'men', 'unisex', 'mini', 'mini10', 'sets'] as const
+export const LABEL_SECTIONS = ['women', 'men', 'unisex', 'mini', 'mini10', 'sets', 'gel250', 'gel30'] as const
 export type LabelSection = (typeof LABEL_SECTIONS)[number]
 export const LABEL_SECTION_TITLES: Record<LabelSection, string> = {
   women: 'Женские',
@@ -119,6 +127,8 @@ export const LABEL_SECTION_TITLES: Record<LabelSection, string> = {
   mini: '5 мл',
   mini10: '10 мл',
   sets: 'Наборы',
+  gel250: 'Гель 250 мл',
+  gel30: 'Гель 30 мл',
 }
 export const MENU_FROM_KEYS: Readonly<Record<string, SettingKey>> = {
   women: 'labels.menuWomen',
@@ -349,6 +359,24 @@ export const SETTINGS: readonly SettingDefinition[] = [
     scope: 'site',
   },
   {
+    key: 'description.shortSections',
+    group: 'description',
+    kind: 'sections',
+    label: 'Короткое описание, разделы',
+    hint: 'В каких разделах из описания товара убираются ноты, страна-производитель и масла, а вместо них стоит блок "Склад товару". Группа аромата и "Кому підходить" остаются. Ни одного раздела не выбрано значит, что описание везде полное.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'description.composition',
+    group: 'description',
+    kind: 'composition',
+    label: 'Склад товару',
+    hint: 'Текст блока "Склад товару" в коротком описании, до 1000 символов. Одинаковый у всех товаров разделов из поля "Короткое описание, разделы". Пустое поле значит, что блока нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
     key: 'labels.custom',
     group: 'labels',
     kind: 'label',
@@ -411,6 +439,42 @@ export const SETTINGS: readonly SettingDefinition[] = [
     label: 'Масла, разделы',
     hint: 'В каких разделах видна надпись "Масла". Ни одного раздела не выбрано значит, что она видна во всех.',
     scope: 'both',
+  },
+  {
+    key: 'labels.longevityAlt',
+    group: 'labels',
+    kind: 'label',
+    label: 'Стійкість, второй вариант',
+    hint: 'Вторая надпись внизу слева на фото товара для других разделов, например у гелей для душа "Стійкість 3 год". Метка {число} не подставляется, текст пишется целиком. Видна только в разделах из поля ниже и стоит вместо надписи "Стійкість".',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.longevityAltSections',
+    group: 'labels',
+    kind: 'sections',
+    label: 'Стійкість, второй вариант, разделы',
+    hint: 'В каких разделах вместо надписи "Стійкість" стоит её второй вариант. Ни одного раздела не выбрано значит, что второго варианта нет нигде.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.oilsAlt',
+    group: 'labels',
+    kind: 'label',
+    label: 'Масла, второй вариант',
+    hint: 'Вторая надпись внизу справа на фото товара для других разделов, например у гелей для душа "Схожість з оригіналом 95%". Метка {число} не подставляется, текст пишется целиком. Видна только в разделах из поля ниже и стоит вместо надписи "Масла".',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'labels.oilsAltSections',
+    group: 'labels',
+    kind: 'sections',
+    label: 'Масла, второй вариант, разделы',
+    hint: 'В каких разделах вместо надписи "Масла" стоит её второй вариант. Ни одного раздела не выбрано значит, что второго варианта нет нигде.',
+    scope: 'site',
+    optional: true,
   },
   {
     key: 'labels.menuWomen',
@@ -699,6 +763,8 @@ export function settingProblem(key: SettingKey, value: unknown): SettingProblem 
       return labelProblem(value)
     case 'sections':
       return sectionsProblem(value)
+    case 'composition':
+      return typeof value === 'string' ? (value === '' ? null : textShape(value, COMPOSITION_MAX)) : 'type'
     case 'phone':
       return phoneProblem(value, false)
     case 'optionalPhone':
@@ -874,4 +940,17 @@ export function cardLabelText(
     return template
   }
   return count === null ? null : template.replaceAll(LABEL_MARK, String(count))
+}
+
+// the alternative label stands in for the main one in its own sections, an empty list means there is no alternative (DS-ALT)
+export function cardLabelWithAlt(
+  main: string | null,
+  alt: string | undefined,
+  altSections: string[] | undefined,
+  section: string
+): string | null {
+  if (alt !== undefined && altSections !== undefined && altSections.includes(section)) {
+    return alt === '' ? null : alt
+  }
+  return main
 }

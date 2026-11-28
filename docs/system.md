@@ -4,7 +4,7 @@
 
 ## Части
 
-- `sites/<сайт>/` - одиннадцать тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, limans, lux-parfum, one-parfum, parfumer, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза, в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
+- `sites/<сайт>/` - двенадцать тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, limans, lux-parfum, one-parfum, parfumer, parfumer-gel, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза (у parfumer-gel разделы ведутся в админке, таблица `site_sections`, `docs/specs/parfumer-gel.md`), в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
 - `packages/storefront` - общий Nuxt-слой витрины, его подключает `extends` каждого сайта. Страницы, компоненты, корзина, оформление заказа, игры, пиксели. Его сервер пересылает `/api/**` и `/images/**` в бэкенд и сам ставит заголовки `X-Site`, `X-Site-Sections`, `X-Gateway-Project`, `X-Gateway-Env`, `X-Client-IP`.
 - `packages/domain` - чистые функции и Zod-схемы (сумма заказа, остатки, цены, импорт товаров, визиты, настройки сайта). Общие для витрины, бэкенда и админки.
 - `packages/contracts` - типы запросов и ответов API, только `type`.

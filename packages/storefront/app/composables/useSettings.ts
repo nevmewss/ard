@@ -28,10 +28,21 @@ export function useSettings() {
     return Array.isArray(value) ? (value as string[]) : []
   }
 
+  // undefined when the site has no such setting at all, optional settings tell "not set" from "empty"
+  function optionalText(key: SettingKey): string | undefined {
+    const value = store.settings?.[key]
+    return typeof value === 'string' ? value : undefined
+  }
+
+  function optionalList(key: SettingKey): string[] | undefined {
+    const value = store.settings?.[key]
+    return Array.isArray(value) ? (value as string[]) : undefined
+  }
+
   function pixelIds(key: PixelKey): string[] {
     const value = store.settings?.[key]
     return Array.isArray(value) ? (value as string[]) : []
   }
 
-  return { range, number, text, list, addresses, pixelIds }
+  return { range, number, text, list, optionalText, optionalList, addresses, pixelIds }
 }

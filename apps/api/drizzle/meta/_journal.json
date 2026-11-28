@@ -505,6 +505,20 @@
       "when": 1795187171641,
       "tag": "0071_card_labels_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1795879438037,
+      "tag": "0072_site_sections",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1795879462317,
+      "tag": "0073_parfumer_gel_site",
+      "breakpoints": true
     }
   ]
 }

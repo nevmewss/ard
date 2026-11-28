@@ -112,6 +112,15 @@ export const SITES: readonly E2eSite[] = Object.freeze(
       paymentStep: true,
       port: 3119,
     },
+    {
+      slug: 'parfumer-gel',
+      gatewayProject: 'PARFUMER-GEL',
+      priceOffset: 77,
+      buyLabel: 'Додати в кошик',
+      warehouseLabel: 'Нова пошта',
+      paymentStep: false,
+      port: 3120,
+    },
   ].map(site => Object.freeze(site))
 )
 

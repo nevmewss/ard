@@ -1,5 +1,18 @@
 <script setup lang="ts">
 const { footer } = useAppConfig()
+const catalogStore = useCatalogStore()
+const configLinks = useSiteConfig().footer.catalog
+// a site whose sections are switched in the admin lists only the switched on ones, a new section by its tile text
+const catalogLinks = computed(() => {
+  const menu = catalogStore.catalog?.menu
+  if (!menu) {
+    return configLinks
+  }
+  return menu.map(item => ({
+    section: item.section,
+    title: configLinks.find(link => link.section === item.section)?.title ?? `${item.title} ${item.volume}`.trim(),
+  }))
+})
 const { text } = useSettings()
 const phones = computed(() => [text('contacts.phone1'), text('contacts.phone2')].filter(Boolean))
 const openInfo = ref<{ title: string; slug: string } | null>(null)
@@ -25,7 +38,7 @@ function closeInfo() {
             <h4 class="site-footer-column__heading">Каталог</h4>
             <ul class="site-footer-list">
               <li
-                v-for="link in footer.catalog"
+                v-for="link in catalogLinks"
                 :key="link.section"
                 class="site-footer-list-item"
               >

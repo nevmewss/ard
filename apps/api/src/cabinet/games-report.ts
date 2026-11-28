@@ -23,6 +23,7 @@ const GATEWAY_PROJECTS: Record<string, string> = {
   frensis: 'FRENSIS',
   stella: 'STELLA',
   limans: 'LIMANS',
+  'parfumer-gel': 'PARFUMER-GEL',
 }
 
 function previousDay(day: string): string {

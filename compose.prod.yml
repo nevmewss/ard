@@ -187,6 +187,19 @@ services:
       api:
         condition: service_healthy
 
+  parfumer-gel:
+    image: limans-storefront-parfumer-gel:${V_PARFUMER_GEL:?}
+    restart: unless-stopped
+    environment:
+      NUXT_API_BASE: http://api:3001
+      NUXT_GATEWAY_ENV: live
+      NUXT_DEBUG_KEY: sixnine
+    ports:
+      - '127.0.0.1:3116:3000'
+    depends_on:
+      api:
+        condition: service_healthy
+
   admin:
     image: limans-admin:${V_ADMIN:?}
     restart: unless-stopped

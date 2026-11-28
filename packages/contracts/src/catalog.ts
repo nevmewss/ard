@@ -16,6 +16,15 @@ export type CatalogTile = {
   priceText: string
 }
 
+// a tile of the bottom menu of a site whose sections are switched in the admin
+export type CatalogMenuItem = {
+  section: string
+  title: string
+  volume: string
+  note: string
+  pageTitle: string
+}
+
 export type Gender = 'women' | 'men' | 'unisex'
 
 export type CatalogProduct = {
@@ -39,6 +48,7 @@ export type CatalogResponse = {
   sections: CatalogSection[]
   collections?: CatalogCollection[]
   tiles?: CatalogTile[]
+  menu?: CatalogMenuItem[] // only at a site with sections in the admin, in its order, only sections with products
   products: CatalogProduct[]
   hits: string[]
   novelties?: string[]

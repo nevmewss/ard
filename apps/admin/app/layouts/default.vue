@@ -9,6 +9,7 @@ const sections: (NavigationMenuItem & { to: string })[] = [
   { label: 'PWA', icon: 'i-lucide-smartphone', to: '/pwa' },
   { label: 'Настройки', icon: 'i-lucide-sliders-horizontal', to: '/settings' },
   { label: 'Особенности', icon: 'i-lucide-sparkles', to: '/features' },
+  { label: 'Разделы', icon: 'i-lucide-layout-grid', to: '/sections' },
   { label: 'Хиты', icon: 'i-lucide-star', to: '/hits' },
   { label: 'Аккаунты', icon: 'i-lucide-users', to: '/accounts' },
   { label: 'Журнал', icon: 'i-lucide-scroll-text', to: '/journal' },
