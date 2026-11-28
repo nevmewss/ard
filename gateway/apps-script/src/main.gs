@@ -235,7 +235,7 @@ var PROJECTS = [
     counter: 'PARFUMER_GEL_ORDER_NUMBER',
     source: 'Parfumer-Gel',
     hosts: ['emilora.shop'],
-    aliases: ['PARFUMER-GEL', 'PARFUMER GEL']
+    aliases: ['PARFUMER-GEL', 'PARFUMER GEL', 'EMILORA']
   }
 ];
 

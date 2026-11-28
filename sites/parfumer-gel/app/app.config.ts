@@ -1,6 +1,6 @@
 export default defineAppConfig({
   brand: {
-    name: 'PARFUMER GEL',
+    name: 'EMILORA',
   },
   home: {
     blocks: [
@@ -29,7 +29,7 @@ export default defineAppConfig({
       { title: 'Умови повернення товару', slug: 'returns' },
       { title: 'Публічна оферта', slug: 'offer' },
     ],
-    copyright: '© 2026 PARFUMER GEL',
+    copyright: '© 2026 EMILORA',
   },
   search: { placeholder: 'ПОШУК ЗА НАЗВОЮ АРОМАТУ', place: 'bottomMenu' },
   bottomMenu: {
@@ -82,7 +82,7 @@ export default defineAppConfig({
   searchPicker: { brandLabel: 'ПОШУК ЗА БРЕНДОМ' },
   liveVisitors: { label: 'Зараз на сайті', unit: 'чол.' },
   seo: {
-    title: 'PARFUMER GEL',
+    title: 'EMILORA',
     image: 'https://emilora.shop/icon-512.png',
     descriptions: {},
   },

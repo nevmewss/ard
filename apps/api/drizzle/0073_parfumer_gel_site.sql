@@ -4,7 +4,7 @@ INSERT INTO "sections" ("slug", "title") VALUES
 	('gel250', 'Гель для душу 250 мл'),
 	('gel30', 'Гель для душу 30 мл')
 ON CONFLICT DO NOTHING;--> statement-breakpoint
-INSERT INTO "sites" ("slug", "title") VALUES ('parfumer-gel', 'PARFUMER GEL') ON CONFLICT DO NOTHING;--> statement-breakpoint
+INSERT INTO "sites" ("slug", "title") VALUES ('parfumer-gel', 'EMILORA') ON CONFLICT DO NOTHING;--> statement-breakpoint
 INSERT INTO "site_products" ("site_id", "product_id", "price")
 SELECT "copy"."id", "site_products"."product_id", "site_products"."price"
 FROM "site_products"

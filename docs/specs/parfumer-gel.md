@@ -79,7 +79,7 @@
 
 ## До выката
 
-- Домен `emilora.shop` стоит в `docker/caddy/parfumer-gel.caddy`, `sites/parfumer-gel/app/app.config.ts` (`seo.image`), `sites/parfumer-gel/public/info/offer.html` и `hosts` проекта в `gateway/apps-script/src/main.gs`. Название бренда - `PARFUMER GEL` в `app.config.ts`, `site.webmanifest` и строке `sites` миграции.
+- Домен `emilora.shop` стоит в `docker/caddy/parfumer-gel.caddy`, `sites/parfumer-gel/app/app.config.ts` (`seo.image`), `sites/parfumer-gel/public/info/offer.html` и `hosts` проекта в `gateway/apps-script/src/main.gs`. Название бренда - `EMILORA` (клиент 28.11) в `app.config.ts`, `site.webmanifest` и строке `sites` миграции.
 - DNS: A-записи `emilora.shop` и `www.emilora.shop` на VPS, старые записи удалить, чеклист `docs/new-site.md`. До запуска сайт можно закрыть паролем строкой `import /opt/sixnine/caddy/private/parfumer-gel-auth`.
 - Артикулы гелей в опенкарте - не нужны на время теста, см. раздел "Гели".
 - Фото гелей - `import:site-images` или пакетная загрузка фото в админке; затем "Удалить товары без фото" для `gel250` и `gel30`.
