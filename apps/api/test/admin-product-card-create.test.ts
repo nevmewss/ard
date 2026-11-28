@@ -365,3 +365,24 @@ test('PC-20 a POST with photo null on the common side and on a site creates the 
   expect(product.photo).toBeNull()
   expect(product.sites.find(s => s.site === w.sOne.slug)!.photo).toBeNull()
 })
+
+// GEL-4, GEL-5
+
+test('GEL-4 a product with a gel SKU lands in the gel section of its volume with a gel title, whatever was typed', async () => {
+  const w = await makeWorld()
+  const manager = await signInAs(false)
+  const number = randomInt(100000, 999999)
+  const big = await post(manager.token, await bodyOf(w, `G${number}`, { title: 'Парфуми Lost Cherry Унісекс 100 мл' }))
+  const small = await post(manager.token, await bodyOf(w, `G0${number}`, { title: 'Lost Cherry Унісекс' }))
+
+  expect(big.status).toBe(201)
+  expect(small.status).toBe(201)
+  expect(((await big.json()) as Response).product).toMatchObject({
+    section: 'gel250',
+    title: 'Гель для душу Lost Cherry Унісекс 250 мл',
+  })
+  expect(((await small.json()) as Response).product).toMatchObject({
+    section: 'gel30',
+    title: 'Гель для душу Lost Cherry Унісекс 30 мл',
+  })
+})

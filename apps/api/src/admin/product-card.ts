@@ -9,6 +9,7 @@ import { cardChanges, type CardValues } from '@limans/domain/admin-card'
 import { cardFieldProblem } from '@limans/domain/admin-import'
 import { cardPriceProblems, siteSectionMedians } from '@limans/domain/admin-price'
 import { cleanDescriptionHtml } from '@limans/domain/description-html'
+import { gelCard } from '@limans/domain/gel'
 import { skuInFeed } from '@limans/domain/stock'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { db, type Tx } from '../db/client.ts'
@@ -204,14 +205,17 @@ async function resolveUpdate(tx: Tx, update: AdminCardUpdate, isOwner: boolean, 
   if (cardFieldProblem('sku', sku)) {
     return { ok: false, field: 'sku' } as const
   }
-  const title = update.title.trim()
+  // a gel SKU sets the section and the shape of the title itself (GEL-4, GEL-5)
+  const gel = gelCard(sku, update.title.trim())
+  const title = gel ? gel.title : update.title.trim()
   if (cardFieldProblem('title', title)) {
     return { ok: false, field: 'title' } as const
   }
+  const sectionSlug = gel ? gel.section : update.section
   const [section] = await tx
     .select({ id: sections.id, title: sections.title })
     .from(sections)
-    .where(eq(sections.slug, update.section))
+    .where(eq(sections.slug, sectionSlug))
   if (!section) {
     return { ok: false, field: 'section' } as const
   }
@@ -276,7 +280,8 @@ async function resolveUpdate(tx: Tx, update: AdminCardUpdate, isOwner: boolean, 
   if (owner && owner.id !== context.productId) {
     return { ok: false, taken: owner.title } as const
   }
-  if (sku !== context.sku && skuInFeed(context.feed, sku) === false) {
+  // gels are on test without OpenCart (28.11), a gel SKU is not looked up there
+  if (!gel && sku !== context.sku && skuInFeed(context.feed, sku) === false) {
     return { ok: false, notInOpencart: true } as const
   }
   return {
@@ -284,6 +289,7 @@ async function resolveUpdate(tx: Tx, update: AdminCardUpdate, isOwner: boolean, 
     sku,
     title,
     section,
+    sectionSlug,
     brand,
     brandTitle,
     groups,
@@ -356,7 +362,7 @@ export async function saveCard(
       ...stored.card,
       sku: resolved.sku,
       title,
-      section: update.section,
+      section: resolved.sectionSlug,
       brand: brand.title,
       aromaGroups: groups.map(group => group.title),
       collections: nextCollections ? nextCollections.map(item => item.slug) : stored.card.collections,

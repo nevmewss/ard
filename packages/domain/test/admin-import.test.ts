@@ -1516,3 +1516,44 @@ test('IM-32 a price cell left of the sku cell gives its error first, then not_in
   ])
   expect(plan.creates).toEqual([])
 })
+
+// GEL-4, GEL-5: a gel SKU sets the section and the title itself, a new gel is not looked up in OpenCart
+
+const GEL_SECTIONS = Object.freeze([
+  { slug: 'sec-a', title: 'Розділ А' },
+  { slug: 'gel250', title: 'Гель для душу 250 мл' },
+  { slug: 'gel30', title: 'Гель для душу 30 мл' },
+])
+
+test('GEL-4 a new G row lands in the gel section of its volume with a gel title, whatever section was typed', () => {
+  const plan = planOf(
+    catalogOf([im1()], { sections: [...GEL_SECTIONS], opencartHasSku: () => false }),
+    NEW_HEADER,
+    ['G144', "Парфуми №144 (аромат схожий на Eclat d'Arpège) Жіночі 100 мл", 'sec-a', 'Lanvin', 'нет', '150', '160'],
+    ['G0144', 'Пробник №0144 Жіночий 5 мл', '', 'Lanvin', 'нет', '50', '60']
+  )
+
+  expect(plan.errors).toEqual([])
+  expect(plan.creates.map(create => [create.sku, create.after.section, create.after.title])).toEqual([
+    ['G144', 'gel250', "Гель для душу №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл"],
+    ['G0144', 'gel30', 'Гель для душу №0144 Жіночий 30 мл'],
+  ])
+})
+
+test('GEL-4 a perfume row still needs OpenCart and its own section', () => {
+  const plan = planOf(
+    catalogOf([im1()], { sections: [...GEL_SECTIONS], opencartHasSku: () => false }),
+    NEW_HEADER,
+    NEW_ROW('144')
+  )
+
+  expect(plan.creates).toEqual([])
+  expect(plan.errors.map(e => e.code)).toEqual(['not_in_opencart'])
+})
+
+test('GEL-4 without the gel sections in the catalog a G row is an unknown section', () => {
+  const plan = planOf(catalogOf([im1()]), NEW_HEADER, NEW_ROW('G144'))
+
+  expect(plan.creates).toEqual([])
+  expect(plan.errors.map(e => [e.column, e.code])).toEqual([['Раздел', 'unknown_section']])
+})

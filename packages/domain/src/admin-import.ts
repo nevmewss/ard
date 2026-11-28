@@ -1,6 +1,7 @@
 import { cardChanges, type CardChange, type CardValues } from './admin-card.ts'
 import { cardPriceProblems, type CardPriceProblem } from './admin-price.ts'
 import { cleanDescriptionHtml } from './description-html.ts'
+import { gelCard } from './gel.ts'
 import { volumeFromSku } from './volume.ts'
 
 export type FileCell = string | number | boolean | null
@@ -598,7 +599,9 @@ function remember(known: Map<string, string>, list: string[], title: string): vo
 
 function planRow(row: ParsedRow, planning: Planning): void {
   const { plan, catalog } = planning
-  const errors = [...row.errors]
+  // the section cell of a gel row is not read at all, the SKU names the section (GEL-4)
+  const gelRow = gelCard(row.sku, '') !== null
+  const errors = row.errors.filter(error => !gelRow || error.column !== commonColumnName('section'))
   const failed = new Set(errors.map(error => error.column))
   const fail: Fail = (column, code) => {
     if (!failed.has(column)) {
@@ -612,8 +615,13 @@ function planRow(row: ParsedRow, planning: Planning): void {
   }
   const stored = planning.products.get(row.sku)
   const before = stored ? storedBefore(stored, catalog.sites) : newBefore(row.sku, catalog.sites)
+  // a gel SKU decides the section and the shape of the title itself (GEL-4, GEL-5)
+  const gel = gelCard(row.sku, row.common.title ?? before.title)
   if (!stored) {
     for (const field of CREATE_REQUIRED) {
+      if (gel && field === 'section') {
+        continue
+      }
       if (!hasColumn(row, field)) {
         fail(commonColumnName(field), 'required')
       }
@@ -626,7 +634,13 @@ function planRow(row: ParsedRow, planning: Planning): void {
   }
   const common = row.common
   let section = before.section
-  if (common.section !== undefined) {
+  if (gel) {
+    if (planning.sectionTitles.has(gel.section)) {
+      section = gel.section
+    } else {
+      fail(commonColumnName('section'), 'unknown_section')
+    }
+  } else if (common.section !== undefined) {
     if (planning.sectionTitles.has(common.section)) {
       section = common.section
     } else {
@@ -672,14 +686,15 @@ function planRow(row: ParsedRow, planning: Planning): void {
     descriptionHtml:
       common.descriptionHtml === undefined ? before.descriptionHtml : normalizeDescription(common.descriptionHtml),
     isTop: common.isTop ?? before.isTop,
-    title: common.title ?? before.title,
+    title: gel ? gel.title : (common.title ?? before.title),
     section,
     brand,
     aromaGroups,
     sites: before.sites.map(site => ({ ...site, ...row.sites[site.site] })),
   }
   const hadErrors = errors.length > 0
-  const notInOpencart = !stored && catalog.opencartHasSku?.(row.sku) === false
+  // gels are on test without OpenCart (28.11), a new gel SKU is not looked up there
+  const notInOpencart = !stored && !gel && catalog.opencartHasSku?.(row.sku) === false
   if (notInOpencart) {
     fail(SKU_COLUMN, 'not_in_opencart')
   }
