@@ -1,0 +1,324 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/montserrat-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html.site-one-parfum body {
+  background: var(--color-bg-soft);
+}
+
+html.site-one-parfum button,
+html.site-one-parfum input,
+html.site-one-parfum select,
+html.site-one-parfum textarea {
+  font-family: inherit;
+}
+
+html.site-one-parfum .product-card {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+html.site-one-parfum .product-card:hover {
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.1);
+}
+
+html.site-one-parfum .product-card-image {
+  background: linear-gradient(180deg, #fbfbfa 0%, #f2f2f0 100%);
+  border-bottom-color: transparent;
+}
+
+html.site-one-parfum .product-card-image__picture {
+  background: transparent;
+}
+
+html.site-one-parfum .product-card-image__volume {
+  top: 8px;
+  right: 8px;
+  padding: 5px 10px;
+  background: var(--color-action);
+  border-radius: 999px;
+  color: var(--color-action-text);
+  font-weight: 600;
+}
+
+html.site-one-parfum .product-card-image-badges__badge,
+html.site-one-parfum .product-card-image__custom {
+  padding: 3px 6px;
+  font-size: 9.5px;
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  border-color: transparent;
+  font-weight: 500;
+}
+
+html.site-one-parfum .product-card-body {
+  gap: 7px;
+  padding: 12px 12px 14px;
+}
+
+html.site-one-parfum .product-card-body__title,
+html.site-one-parfum .product-card-body__sku,
+html.site-one-parfum .product-card-body__notes,
+html.site-one-parfum .product-card-body__price,
+html.site-one-parfum .product-card-body__ordered {
+  padding-right: 0;
+  padding-left: 0;
+  text-align: left;
+}
+
+html.site-one-parfum .product-card-body__sku {
+  margin-top: -2px;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+html.site-one-parfum .product-card-body__notes {
+  font-weight: 500;
+}
+
+html.site-one-parfum .product-card-body__price {
+  color: #ed1a25;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html.site-one-parfum .product-card-body__description-toggle {
+  align-self: flex-start;
+  border-color: transparent;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+html.site-one-parfum .product-card-body-important__title {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+html.site-one-parfum .product-card-body__ordered,
+html.site-one-parfum .product-card-body-left__label {
+  font-weight: 600;
+}
+
+html.site-one-parfum .product-card-body-left__count {
+  border-color: var(--color-line-strong);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html.site-one-parfum .product-card-body__buy,
+html.site-one-parfum .search-picker__toggle {
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.site-one-parfum .product-card-body__buy {
+  min-height: 46px;
+  padding-right: 6px;
+  padding-left: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+html.site-one-parfum .product-card-body__buy::after {
+  margin-left: 6px;
+  content: '→';
+}
+
+@media (max-width: 379px) {
+  html.site-one-parfum .product-card-body__buy::after {
+    content: none;
+  }
+}
+
+html.site-one-parfum .search-field {
+  border: 1px solid var(--color-line-strong);
+  box-shadow: none;
+}
+
+html.site-one-parfum .search-field__icon {
+  color: var(--color-text-muted);
+}
+
+html.site-one-parfum .search-field__input {
+  font-weight: 500;
+}
+
+html.site-one-parfum .search-field__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+html.site-one-parfum .bottom-menu {
+  border-top-color: var(--color-line);
+}
+
+html.site-one-parfum .bottom-menu-sections-link {
+  min-height: 58px;
+  padding-top: 16px;
+  background: var(--color-bg-soft);
+  border-radius: 18px;
+  font-weight: 500;
+}
+
+html.site-one-parfum .bottom-menu-sections-link.active {
+  background: var(--color-action);
+  color: var(--color-action-text);
+  font-weight: 600;
+}
+
+html.site-one-parfum .bottom-menu-sections-link.active::after {
+  content: none;
+}
+
+html.site-one-parfum .search-picker__toggle {
+  min-height: 48px;
+}
+
+html.site-one-parfum .live-chat-box {
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+}
+
+html.site-one-parfum .live-chat-form {
+  border-color: var(--color-line-strong);
+  border-top-width: 1px;
+}
+
+html.site-one-parfum .live-chat-form__name,
+html.site-one-parfum .live-chat-form__phone,
+html.site-one-parfum .live-chat-form__question {
+  border-radius: var(--radius-sm);
+}
+
+html.site-one-parfum .live-chat-form__send {
+  padding-right: 18px;
+  padding-left: 18px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+html.site-one-parfum .section-note-filter__toggle {
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+html.site-one-parfum .section-note-filter__toggle span:first-child {
+  display: inline-block;
+  text-transform: lowercase;
+}
+
+html.site-one-parfum .section-note-filter__toggle span:first-child::first-letter {
+  text-transform: uppercase;
+}
+
+html.site-one-parfum .cart-contents-actions__continue,
+html.site-one-parfum .cart-contents-actions__checkout,
+html.site-one-parfum .cart-line-info-controls__remove,
+html.site-one-parfum .prize-line-info__remove,
+html.site-one-parfum .checkout-lines-row-info-quantity__remove,
+html.site-one-parfum .checkout-wizard-step__next {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.site-one-parfum .checkout-wizard-step-field__input,
+html.site-one-parfum .checkout-delivery-field__input,
+html.site-one-parfum .cart-line-info-controls__quantity {
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+html.site-one-parfum .footer-question-form__message {
+  border-radius: var(--radius-sm);
+}
+
+html.site-one-parfum .live-visitors,
+html.site-one-parfum .live-checkouts {
+  background: var(--color-bg);
+  border-color: var(--color-line-strong);
+  border-radius: 999px;
+}
+
+html.site-one-parfum .live-visitors-text__count,
+html.site-one-parfum .live-checkouts-text__count {
+  color: var(--color-success);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+html.site-one-parfum .header-addresses {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  padding-left: 23px;
+  column-count: 2;
+  column-gap: 80px;
+}
+
+html.site-one-parfum .header-addresses-item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+@media (min-width: 640px) {
+  html.site-one-parfum .header-addresses {
+    max-width: 520px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-left: 32px;
+    column-gap: 100px;
+  }
+}
+
+@media (min-width: 1100px) {
+  html.site-one-parfum .header-addresses {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+    padding-left: 0;
+    column-gap: 32px;
+    font-size: 14px;
+  }
+}
+
+html.site-one-parfum {
+  --cabinet-top-bg: linear-gradient(180deg, #fff 0%, var(--color-bg-soft) 100%);
+  --cabinet-plate-line: var(--color-line);
+  --cabinet-plate-radius: var(--radius);
+  --cabinet-plate-shadow: var(--shadow-raised);
+  --cabinet-mark: #2637ab;
+  --cabinet-frame: #2637ab;
+  --cabinet-cta-bg: #2637ab;
+  --cabinet-cta-text: #fff;
+  --cabinet-cta-line: transparent;
+  --cabinet-cta-radius: 999px;
+  --cabinet-cta-glow: #2637ab;
+  --cabinet-brand-weight: 500;
+  --cabinet-brand-spacing: 0.14em;
+}

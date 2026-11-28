@@ -1,0 +1,46 @@
+{
+  "about": "заказ для OpenCart: с набором и скидкой ФОП, плюс позиция, которой нет в каталоге",
+  "payload": {
+    "type": "order",
+    "env": "test",
+    "subject": "LUX-PARFUM — Замовлення",
+    "name": "Тест",
+    "surname": "Доплати",
+    "phone": "0634445566",
+    "city": "Львів",
+    "warehouse": "Відділення №5",
+    "comment": "Подзвоніть після 18:00",
+    "premiumSet": "Так, 119 грн",
+    "fop": "Оплата на ФОП - Так",
+    "fopDiscount": "58 грн",
+    "items": "213, 00461",
+    "fees": "Флакон: 2 × 11 = 22 грн; Спрей: 2 × 11 = 22 грн; Пакування: 23 грн",
+    "total": "767 грн",
+    "site": "https://lux-parfum.shop/store",
+    "context": "",
+    "transaction_id": "LUX-OC-TEST-2",
+    "value": 767,
+    "currency": "UAH",
+    "ecommerceItems": [
+      {
+        "item_id": "213",
+        "item_name": "Парфуми №213",
+        "price": 193,
+        "quantity": 1
+      },
+      {
+        "item_id": "00461",
+        "item_name": "Пробник №00461 10 мл",
+        "price": 446,
+        "quantity": 1
+      },
+      {
+        "item_id": "PREMIUM-SET",
+        "item_name": "Парфумерний набір",
+        "price": 119,
+        "quantity": 1
+      }
+    ],
+    "attribution": {}
+  }
+}

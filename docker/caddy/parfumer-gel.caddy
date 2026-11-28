@@ -1,0 +1,16 @@
+emilora.shop {
+	encode zstd gzip
+	import upstream 3116
+
+	log {
+		output file /var/log/caddy/parfumer-gel.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.emilora.shop {
+	redir https://emilora.shop{uri} permanent
+}

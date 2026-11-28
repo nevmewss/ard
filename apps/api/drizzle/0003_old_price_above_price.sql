@@ -1,0 +1,2 @@
+ALTER TABLE "products" ADD CONSTRAINT "products_old_price_above_price" CHECK ("products"."old_price" is null or "products"."old_price" > "products"."price");--> statement-breakpoint
+ALTER TABLE "site_products" ADD CONSTRAINT "site_products_old_price_above_price" CHECK ("site_products"."old_price" is null or "site_products"."price" is null or "site_products"."old_price" > "site_products"."price");

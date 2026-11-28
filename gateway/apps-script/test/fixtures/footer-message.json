@@ -1,0 +1,10 @@
+{
+  "about": "форма в подвале сайта, с текстом вопроса",
+  "payload": {
+    "source": "https://lux-parfum.shop/store",
+    "type": "message",
+    "subject": "LUX-PARFUM — Повідомлення з підвалу",
+    "phone": "0954445566",
+    "message": "Проєкт: LUX-PARFUM\nСайт: lux-parfum.shop\nЧи є в наявності Baccarat 540 у 10 мл?"
+  }
+}

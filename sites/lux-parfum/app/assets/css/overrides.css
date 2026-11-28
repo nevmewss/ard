@@ -1,0 +1,1293 @@
+html.site-lux-parfum button {
+  font-family: inherit;
+}
+
+html.site-lux-parfum .cart-modal {
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+html.site-lux-parfum .cart-modal-dialog {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+html.site-lux-parfum .cart-modal-dialog__close {
+  border-color: #8d8d8d;
+  color: #555;
+}
+
+html.site-lux-parfum .cart-modal-dialog__title {
+  margin: 0;
+}
+
+html.site-lux-parfum .cart-line__thumb {
+  border-radius: 7px;
+}
+
+html.site-lux-parfum .cart-line-info__volume {
+  color: #777;
+}
+
+html.site-lux-parfum .cart-line-info__sku {
+  color: #555;
+}
+
+html.site-lux-parfum .cart-line-info-controls {
+  flex-wrap: nowrap;
+}
+
+html.site-lux-parfum .cart-line-info-controls__step {
+  color: #333;
+}
+
+html.site-lux-parfum .cart-line-info-controls__quantity {
+  border-radius: 8px;
+  font-weight: 400;
+}
+
+html.site-lux-parfum .cart-line-info-controls__remove {
+  background: #e41237;
+  border-color: #e41237;
+  font:
+    800 11px/1 Arial,
+    sans-serif;
+}
+
+html.site-lux-parfum .cart-contents__sum {
+  font-weight: 700;
+}
+
+html.site-lux-parfum .checkout-wizard {
+  --color-accent: #e41237;
+  --color-accent-hover: #9f0c23;
+  --color-text-muted: #667085;
+  --gradient-step: linear-gradient(135deg, #e41237, #9f0c23);
+  --gradient-confirm: linear-gradient(135deg, #111827 0%, #18238f 48%, #9f0c23 100%);
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__title {
+  color: #111827;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__total strong {
+  font-weight: 700;
+}
+
+html.site-lux-parfum .checkout-wizard-step-progress__bar {
+  background: #e1e4ea;
+}
+
+html.site-lux-parfum .checkout-wizard-step-progress__bar.active {
+  box-shadow: 0 2px 8px rgba(41, 54, 216, 0.16);
+}
+
+html.site-lux-parfum .checkout-wizard-step__title {
+  margin: 0;
+  color: #111827;
+  font-weight: 800;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__label,
+html.site-lux-parfum .checkout-delivery-field__label {
+  color: #555;
+  font-weight: 850;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input,
+html.site-lux-parfum .checkout-delivery-field__input {
+  border-color: #333;
+  color: #101828;
+  line-height: 1.45;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input:focus-visible,
+html.site-lux-parfum .checkout-delivery-field__input:focus-visible {
+  outline: 2px solid #e5242a;
+  outline-offset: 2px;
+}
+
+html.site-lux-parfum .checkout-wizard-step__total {
+  border-top-color: #d9dde6;
+  font-weight: 950;
+}
+
+html.site-lux-parfum .checkout-fop {
+  color: #111827;
+}
+
+html.site-lux-parfum .cart-modal :is(h2, h3) {
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order {
+  border-radius: 13px;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.05);
+}
+
+@media (max-width: 640px) {
+  html.site-lux-parfum .cart-modal-dialog {
+    max-height: calc(100vh - 20px);
+  }
+}
+
+html.site-lux-parfum .checkout-fop__amount,
+html.site-lux-parfum .checkout-wizard-step__total strong,
+html.site-lux-parfum .checkout-fop__pay {
+  font-weight: 700;
+}
+
+html.site-lux-parfum body {
+  overflow-x: clip;
+}
+
+html.site-lux-parfum .header-bar {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(223, 23, 50, 0.1), transparent 30%),
+    radial-gradient(circle at 8% 20%, rgba(45, 56, 200, 0.09), transparent 34%),
+    linear-gradient(180deg, #fff 0%, #fbfbff 100%);
+  border-bottom: 0;
+}
+
+html.site-lux-parfum .header-bar::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-accent), var(--color-secondary));
+  content: '';
+}
+
+html.site-lux-parfum .header-addresses {
+  flex: 1 0 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  min-width: 0;
+  margin: 0;
+  color: #111;
+  font:
+    10.5px/1.3 Arial,
+    sans-serif;
+}
+
+html.site-lux-parfum .header-addresses-item-text {
+  display: block;
+}
+
+html.site-lux-parfum .header-addresses-item-text__name {
+  display: block;
+}
+
+html.site-lux-parfum .search-picker__toggle {
+  position: relative;
+  min-height: 50px;
+  padding: 8px 7px;
+  overflow: hidden;
+  background: var(--color-secondary);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  outline: none;
+  box-shadow: 0 10px 24px rgba(20, 25, 70, 0.18);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease;
+}
+
+html.site-lux-parfum .search-picker__toggle::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.22) 48%, transparent 72%);
+  content: '';
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+html.site-lux-parfum .search-picker__toggle:hover::before {
+  transform: translateX(120%);
+}
+
+html.site-lux-parfum .search-picker__toggle:hover,
+html.site-lux-parfum .search-picker__toggle:active,
+html.site-lux-parfum .search-picker__toggle[aria-expanded='true'] {
+  background: #222daf;
+  border-color: #222daf;
+  box-shadow: 0 14px 28px rgba(45, 56, 200, 0.28);
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+html.site-lux-parfum .search-picker__toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+html.site-lux-parfum .search-picker-panel {
+  position: static;
+  margin-top: 6px;
+  box-shadow: none;
+}
+
+html.site-lux-parfum .live-visitors {
+  display: grid;
+  grid-template-columns: auto 14px;
+  gap: 0;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(40, 183, 104, 0.38);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(17, 23, 40, 0.08);
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+html.site-lux-parfum .live-visitors__dot {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  background: #28b768;
+  box-shadow: 0 0 0 5px rgba(40, 183, 104, 0.12);
+}
+
+html.site-lux-parfum .live-visitors-text {
+  grid-row: 1;
+  grid-column: 1;
+  color: #28b768;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 12.65px;
+  text-align: center;
+}
+
+html.site-lux-parfum .live-visitors-text::first-line {
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.01em;
+}
+
+html.site-lux-parfum .live-visitors-text__count {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+html.site-lux-parfum .live-visitors-text__count::before {
+  white-space: pre;
+  content: '\A';
+}
+
+html.site-lux-parfum .live-checkouts {
+  gap: 5px;
+  padding: 4px 7px;
+  border-color: rgba(31, 177, 91, 0.55);
+  color: #1f1f1f;
+  font:
+    700 10px/1.2 Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+
+html.site-lux-parfum .live-checkouts-text__count {
+  display: inline;
+  min-width: 0;
+}
+
+html.site-lux-parfum .live-checkouts__dot {
+  background: #20c267;
+}
+
+html.site-lux-parfum .game-shell {
+  margin: 18px max(calc(-1 * var(--container-padding)), calc((100% - 420px) / 2));
+  padding: 0 16px;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html.site-lux-parfum .home-page-block__title {
+  margin-bottom: 10px;
+  padding-top: 20px;
+  color: #111728;
+  font-size: 25px;
+}
+
+html.site-lux-parfum .product-card {
+  overflow: hidden;
+  container-type: inline-size;
+  border-color: #e5e7f0;
+  border-radius: 14px;
+  box-shadow: 0 9px 24px rgba(17, 23, 40, 0.07);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+html.site-lux-parfum .product-card:hover {
+  border-color: rgba(223, 23, 50, 0.35);
+  box-shadow: 0 16px 34px rgba(17, 23, 40, 0.13);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 639px) {
+  html.site-lux-parfum .product-card:hover {
+    transform: none;
+  }
+}
+
+html.site-lux-parfum .product-card-image {
+  display: grid;
+  grid-template-rows: 28px auto auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 3px;
+  padding: 4px 3px 5px;
+  aspect-ratio: auto;
+  container-type: inline-size;
+}
+
+html.site-lux-parfum .product-card-image__picture {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin-top: -20px;
+  aspect-ratio: 1 / 1;
+}
+
+html.site-lux-parfum .product-card:has(.card-badge) .product-card-image__picture {
+  margin-top: -6px;
+}
+
+html.site-lux-parfum .product-card-image__picture {
+  height: auto;
+  padding: 0;
+}
+
+html.site-lux-parfum .product-card-image__discount {
+  position: static;
+  z-index: 3;
+  grid-row: 1;
+  grid-column: 1;
+  width: 28px;
+  height: 28px;
+  font-size: 9.5px;
+}
+
+html.site-lux-parfum .product-card-image__custom.after-discount {
+  top: 38px;
+}
+
+html.site-lux-parfum .product-card-image__volume {
+  position: static;
+  z-index: 3;
+  grid-row: 1;
+  grid-column: 4;
+  justify-self: end;
+  border-radius: 4px;
+  color: #2a2a2a;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+html.site-lux-parfum .product-card-image-badges {
+  position: static;
+  grid-row: 3;
+  grid-column: 1 / -1;
+  margin: 0 -1px;
+}
+
+html.site-lux-parfum .product-card-image-badges__badge,
+html.site-lux-parfum .product-card-image__custom {
+  color: #3a3a3a;
+  font-size: 9.5px;
+}
+
+@container (max-width: 200px) {
+  html.site-lux-parfum .product-card-image__volume {
+    padding: 3px 4px;
+    font-size: 9px;
+  }
+}
+
+html.site-lux-parfum .product-card-body__title {
+  order: -4;
+}
+
+html.site-lux-parfum .product-card-body__sku {
+  order: -3;
+  color: #777;
+}
+
+html.site-lux-parfum .product-card-body__ordered {
+  order: -2;
+  font-family: Arial, sans-serif;
+}
+
+html.site-lux-parfum .product-card-body-left {
+  order: -1;
+  justify-content: center;
+}
+
+html.site-lux-parfum .product-card-body-left__label {
+  font:
+    700 12px/1 Arial,
+    sans-serif;
+}
+
+html.site-lux-parfum .product-card-body-left__count {
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+}
+
+html.site-lux-parfum .product-card-body__notes {
+  display: none;
+}
+
+html.site-lux-parfum .product-card-body__description-toggle {
+  background: #f3f3f3;
+  color: #3a3a3a;
+}
+
+html.site-lux-parfum .product-card-body__description-toggle:hover,
+html.site-lux-parfum .product-card-body__description-toggle:focus-visible {
+  background: #ededed;
+  color: var(--color-accent);
+}
+
+html.site-lux-parfum .product-card-body-description {
+  padding: 8px;
+  background: #fafafa;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+html.site-lux-parfum .product-card-body-description strong {
+  font-weight: inherit;
+}
+
+html.site-lux-parfum .product-card-body-important {
+  margin: 8px 0 7px;
+  padding: 0 5px;
+  border: 0;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+html.site-lux-parfum .product-card-body-important__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: none;
+}
+
+html.site-lux-parfum .product-card-body-important-list {
+  padding-left: 17px;
+}
+
+html.site-lux-parfum .product-card-body-important-list__item,
+html.site-lux-parfum .product-card-body-important-list__item + .product-card-body-important-list__item {
+  margin: 0 0 2px;
+}
+
+html.site-lux-parfum .product-card-body-important-list__item::marker {
+  font-weight: inherit;
+}
+
+html.site-lux-parfum .product-card-body__buy,
+html.site-lux-parfum .product-card-body__buy:hover {
+  background: linear-gradient(135deg, #df1732, #b90f28);
+  outline: none;
+  box-shadow: 0 8px 18px rgba(223, 23, 50, 0.22);
+}
+
+html.site-lux-parfum .product-card-body__buy:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+html.site-lux-parfum .bottom-menu {
+  border-top: 3px solid var(--color-accent);
+}
+
+html.site-lux-parfum .bottom-menu-sections {
+  grid-template-columns: 0.8fr 0.8fr 0.8fr 0.95fr 0.95fr 1fr;
+  grid-auto-flow: row;
+}
+
+html.site-lux-parfum .bottom-menu-sections-link {
+  padding-inline: 3px;
+  box-shadow: none;
+  font-size: 11px;
+}
+
+html.site-lux-parfum .bottom-menu__panel {
+  bottom: calc(100% + 3px);
+}
+
+html.site-lux-parfum .search-field,
+html.site-lux-parfum .search-field:focus-within {
+  min-height: 56px;
+  border: 3px solid #111;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+html.site-lux-parfum .search-field__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+html.site-lux-parfum .search-field__icon {
+  color: #111;
+}
+
+html.site-lux-parfum .search-field__input::placeholder {
+  color: #333;
+}
+
+html.site-lux-parfum .cart-button {
+  bottom: max(calc(112px + env(safe-area-inset-bottom, 0px)), calc(var(--bottom-menu-height) + 12px));
+  box-shadow: var(--shadow-floating);
+}
+
+html.site-lux-parfum .bottom-menu:has(.bottom-menu__panel) ~ .cart-button {
+  bottom: calc(var(--bottom-menu-height) + 69px);
+}
+
+html.site-lux-parfum .cart-button__emoji {
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (min-width: 521px) {
+  html.site-lux-parfum .cart-button {
+    bottom: max(calc(118px + env(safe-area-inset-bottom, 0px)), calc(var(--bottom-menu-height) + 12px));
+  }
+}
+
+@media (min-width: 640px) {
+  html.site-lux-parfum .header-addresses {
+    flex: 0 1 auto;
+    grid-template-columns: repeat(2, auto);
+    gap: 7px 22px;
+    font-size: 13.5px;
+  }
+
+  html.site-lux-parfum .header-addresses-item-text__name {
+    display: inline;
+    margin-right: 0.28em;
+  }
+
+  html.site-lux-parfum .search-picker__toggle {
+    min-height: 56px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  html.site-lux-parfum .live-visitors {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+
+  html.site-lux-parfum .live-visitors-text {
+    font-size: 15.68px;
+    line-height: 16.1px;
+  }
+
+  html.site-lux-parfum .live-visitors-text::first-line {
+    font-size: 12.32px;
+  }
+
+  html.site-lux-parfum .home-page-block__title {
+    margin-bottom: 14px;
+    padding-top: 26px;
+    font-size: clamp(25px, 4vw, 38px);
+  }
+
+  html.site-lux-parfum .product-card-body-important {
+    padding: 0 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  html.site-lux-parfum .product-card-body-important__title {
+    font-size: 16px;
+  }
+
+  html.site-lux-parfum .product-card-body-important-list {
+    padding-left: 19px;
+  }
+
+  html.site-lux-parfum .bottom-menu-sections-link {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 960px) {
+  html.site-lux-parfum .home-page-block__title {
+    margin-bottom: 16px;
+  }
+
+  html.site-lux-parfum .bottom-menu-sections-link {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
+
+html.site-lux-parfum .cart-line-info-controls__quantity {
+  font-size: 14px;
+}
+
+html.site-lux-parfum .cart-line-info-controls__remove,
+html.site-lux-parfum .checkout-lines-row-info-quantity__remove {
+  min-height: 0;
+  margin-left: 4px;
+  padding: 4px 7px;
+  background: #fff;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  color: var(--color-accent);
+  font:
+    400 11px/normal Inter,
+    Arial,
+    sans-serif;
+  text-transform: none;
+}
+
+html.site-lux-parfum .checkout-lines-row-info-quantity__step {
+  border-color: #d5d5d5;
+  color: #333;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+html.site-lux-parfum .checkout-lines .checkout-lines-row {
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  gap: 11px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+html.site-lux-parfum .checkout-lines-row + .checkout-lines-row {
+  margin-top: 12px;
+}
+
+html.site-lux-parfum .checkout-lines-row__thumb {
+  width: 68px;
+  height: 76px;
+  background: #fafafa;
+  border-radius: 7px;
+}
+
+html.site-lux-parfum .checkout-lines-row-info__name {
+  color: #111;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+html.site-lux-parfum .checkout-lines-row-info__meta {
+  margin-top: 3px;
+  color: #777;
+  font-size: 11px;
+  line-height: 20px;
+}
+
+html.site-lux-parfum .checkout-lines-row-info__sku {
+  color: #555;
+  font-weight: 700;
+}
+
+html.site-lux-parfum .checkout-lines-row-info-quantity {
+  gap: 7px;
+  min-height: 32px;
+  margin-top: 5px;
+}
+
+html.site-lux-parfum .checkout-lines-row__price {
+  color: #111;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+html.site-lux-parfum .checkout-lines-row-info-quantity__step,
+html.site-lux-parfum .cart-line-info-controls__step,
+html.site-lux-parfum .cart-modal-dialog__close {
+  padding: 1px 6px;
+}
+
+html.site-lux-parfum [data-step='2'] .checkout-wizard-step-order {
+  margin-bottom: 16px;
+  background: #fafbfc;
+  border-color: #e1e3e9;
+  border-radius: 10px;
+}
+
+html.site-lux-parfum [data-step='3'] .checkout-wizard-step-fees {
+  margin-top: 15px;
+}
+
+html.site-lux-parfum [data-step='2'] .checkout-lines-row {
+  padding: 8px 0;
+}
+
+html.site-lux-parfum [data-step='2'] .checkout-lines-row:first-child {
+  padding-top: 0;
+}
+
+html.site-lux-parfum [data-step='2'] .checkout-lines-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines {
+  max-height: 165px;
+  padding: 0 7px;
+  overflow: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row {
+  padding: 7px 0;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row:last-child {
+  border-bottom: 0;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row__thumb {
+  width: 46px;
+  height: 54px;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row-info__name {
+  font-size: 11px;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row-info__meta {
+  font-size: 9px;
+  line-height: 17px;
+}
+
+html.site-lux-parfum [data-step='1'] .checkout-lines-row__price {
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  html.site-lux-parfum .checkout-lines .checkout-lines-row {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+
+  html.site-lux-parfum .checkout-lines-row__thumb {
+    width: 58px;
+    height: 68px;
+  }
+
+  html.site-lux-parfum .checkout-lines-row-info__name {
+    font-size: 13px;
+  }
+
+  html.site-lux-parfum .checkout-lines-row__price {
+    font-size: 14px;
+  }
+
+  html.site-lux-parfum [data-step='2'] .checkout-wizard-step-order {
+    max-height: 180px;
+    margin-bottom: 13px;
+    overflow: auto;
+  }
+
+  html.site-lux-parfum [data-step='1'] .checkout-lines {
+    max-height: 132px;
+  }
+
+  html.site-lux-parfum [data-step='1'] .checkout-lines .checkout-lines-row {
+    grid-template-columns: 45px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  html.site-lux-parfum [data-step='1'] .checkout-lines-row__thumb {
+    width: 45px;
+  }
+}
+
+html.site-lux-parfum .checkout-wizard {
+  --color-accent: #df1732;
+  --color-accent-hover: #bd1028;
+}
+
+html.site-lux-parfum .checkout-wizard-step__back {
+  display: block;
+  width: 100%;
+  margin: -4px 0 24px;
+  color: #555;
+  font-weight: 700;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order {
+  margin: 0 0 10px;
+  padding: 8px;
+  background: #f8f9fc;
+  border: 1px solid #e0e3ea;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__title {
+  margin: 0 0 7px;
+  color: #171b2b;
+  font-weight: 800;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__total {
+  align-items: stretch;
+  margin: 7px 0 0;
+  padding-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__total strong {
+  font-size: 16px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-order__note {
+  margin-top: 7px;
+  color: #6f7483;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+html.site-lux-parfum .checkout-wizard-step-progress {
+  gap: 6px;
+  margin: 0 0 13px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-progress__bar {
+  background: #e4e6ec;
+  border-radius: 5px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-progress__bar.active {
+  background: linear-gradient(90deg, #303bcc, #df1732);
+  box-shadow: none;
+}
+
+html.site-lux-parfum .checkout-wizard-step__title {
+  margin: 0 0 10px;
+  color: #171b2b;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__label,
+html.site-lux-parfum .checkout-delivery-field__label {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field,
+html.site-lux-parfum .checkout-delivery-field {
+  margin-bottom: 10px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input,
+html.site-lux-parfum .checkout-delivery-field__input {
+  min-height: 50px;
+  padding: 11px 12px;
+  color: #0c0c0c;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input:focus,
+html.site-lux-parfum .checkout-delivery-field__input:focus {
+  box-shadow: 0 0 0 3px rgba(229, 36, 42, 0.12);
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input:focus-visible,
+html.site-lux-parfum .checkout-delivery-field__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+html.site-lux-parfum .checkout-wizard-step__next {
+  background: #df1732;
+  border-radius: 8px;
+  outline: none;
+  font:
+    800 14px/1.2 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+
+html.site-lux-parfum .checkout-wizard-step__next:hover {
+  background: #bd1028;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row__icon {
+  border-color: #cfd8e6;
+  border-radius: 5px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row__name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row__name small {
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row strong {
+  font-size: 16px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees {
+  margin: 0;
+  padding: 13px 0 15px;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row {
+  grid-template-columns: 46px minmax(0, 1fr) 16px auto;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0;
+  font-size: 16px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-fees-row__icon {
+  background: #f4f7fb;
+  color: #18213a;
+}
+
+html.site-lux-parfum .checkout-fop {
+  gap: 14px;
+  margin: 16px 0;
+  padding: 13px 14px;
+  background: #fff;
+  border: 1px solid var(--color-accent);
+  border-radius: 12px;
+  color: #0c0c0c;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+html.site-lux-parfum .checkout-fop__check {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: #fff;
+  border: 2px solid #9b9b9b;
+  border-radius: 9px;
+  appearance: none;
+  cursor: pointer;
+}
+
+html.site-lux-parfum .checkout-fop__check:checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+html.site-lux-parfum .checkout-fop__check:checked::after {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  content: '✓';
+}
+
+html.site-lux-parfum .checkout-wizard-step__total {
+  gap: 8px;
+  margin: 0;
+  padding: 18px 0;
+  border-top: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+html.site-lux-parfum .checkout-wizard-step__total strong {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+html.site-lux-parfum .checkout-wizard-step__next.confirm {
+  min-height: 60px;
+  margin-top: 10px;
+  padding: 19.5px 30px;
+  background: #050505;
+  border-radius: 0;
+  font:
+    800 15px/1.4 Inter,
+    Arial,
+    sans-serif;
+}
+
+html.site-lux-parfum .checkout-wizard-step__next.confirm:hover {
+  background: #202020;
+}
+
+html.site-lux-parfum .checkout-wizard-step__consent {
+  margin-top: 14px;
+  color: #6b6b6b;
+  line-height: 1.4;
+}
+
+html.site-lux-parfum .checkout-premium-set {
+  position: relative;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 10px 34px 10px 8px;
+  background: linear-gradient(135deg, #fffdf5, #fff7dc);
+  border: 2px solid #d5ae43;
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(172, 126, 0, 0.13);
+}
+
+@media (max-width: 639px) {
+  html.site-lux-parfum .checkout-premium-set {
+    min-height: 106px;
+  }
+}
+
+html.site-lux-parfum .checkout-premium-set:has(.checkout-premium-set__check:checked) {
+  background: linear-gradient(135deg, #fff8e8, #fff0f3);
+  border-color: #df1732;
+}
+
+html.site-lux-parfum .checkout-premium-set__check {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #fff;
+  border: 1px solid #b7bdc8;
+  border-radius: 5px;
+  appearance: none;
+}
+
+html.site-lux-parfum .checkout-premium-set__check:checked {
+  background: #df1732
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 13px no-repeat;
+  border-color: #df1732;
+}
+
+html.site-lux-parfum .checkout-premium-set__star {
+  position: absolute;
+  top: -10px;
+  left: -7px;
+  width: 27px;
+  height: 27px;
+  background: #111827;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22);
+  color: #ffd75e;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+html.site-lux-parfum .checkout-premium-set-images {
+  grid-row: 1 / 3;
+  gap: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 9px;
+}
+
+html.site-lux-parfum .checkout-premium-set-copy {
+  display: grid;
+  gap: 4px;
+}
+
+html.site-lux-parfum .checkout-premium-set-copy__title {
+  margin: 0;
+  color: #9b6d00;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+html.site-lux-parfum .checkout-premium-set-copy__text {
+  color: #252525;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+html.site-lux-parfum .checkout-premium-set__price {
+  grid-column: 2;
+  color: #df1732;
+  font-size: 14px;
+}
+
+html.site-lux-parfum .checkout-wizard-step-field__input.comment {
+  display: block;
+  min-height: 95px;
+  padding: 12px 12px 11px;
+}
+
+html.site-lux-parfum .site-footer {
+  padding-bottom: 241px;
+}
+
+html.site-lux-parfum .footer-question-form-row__phone {
+  align-self: flex-start;
+  border-color: #2a2a2a;
+}
+
+html.site-lux-parfum .footer-question-form-row__send {
+  background: #e5242a;
+}
+
+html.site-lux-parfum .footer-question-form-row__send:hover {
+  background: #aa0d24;
+  filter: none;
+}
+
+html.site-lux-parfum .footer-question-form__message {
+  height: 109px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+html.site-lux-parfum .site-footer-box {
+  background: #0c0c0c;
+}
+
+html.site-lux-parfum .site-footer__copyright {
+  color: #808080;
+}
+
+@media (min-width: 640px) {
+  html.site-lux-parfum .site-footer {
+    padding-bottom: 261px;
+  }
+
+  html.site-lux-parfum .cart-modal-dialog {
+    border-radius: 12px;
+  }
+
+  html.site-lux-parfum [data-step='2'] .checkout-wizard-step-order {
+    padding: 8px;
+  }
+
+  html.site-lux-parfum .checkout-fop {
+    padding: 15px 16px;
+    font-size: 15px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step__next.confirm {
+    margin-top: 13px;
+    padding-inline: 60px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step__consent {
+    margin-top: 17px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step__back {
+    margin-bottom: 27px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step-field,
+  html.site-lux-parfum .checkout-delivery-field {
+    margin-bottom: 13px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step-progress {
+    margin-bottom: 16px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step__title {
+    margin-bottom: 13px;
+  }
+
+  html.site-lux-parfum .checkout-premium-set {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 13px;
+    padding: 13px 38px 13px 10px;
+  }
+
+  html.site-lux-parfum .checkout-premium-set-images {
+    grid-row: auto;
+    width: 62px;
+    height: 62px;
+  }
+
+  html.site-lux-parfum .checkout-premium-set__price {
+    grid-column: auto;
+    font-size: 15px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step-order {
+    margin-bottom: 13px;
+    padding: 10px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step-order__total {
+    font-size: 13px;
+  }
+
+  html.site-lux-parfum .checkout-wizard-step__title {
+    font-size: 18px;
+  }
+}
+
+html.site-lux-parfum {
+  --cabinet-top-bg:
+    radial-gradient(circle at 92% 0%, rgba(223, 23, 50, 0.1), transparent 30%),
+    radial-gradient(circle at 8% 20%, rgba(45, 56, 200, 0.09), transparent 34%),
+    linear-gradient(180deg, #fff 0%, #fbfbff 100%);
+  --cabinet-plate-line: #e5e7f0;
+  --cabinet-plate-radius: var(--radius-lg);
+  --cabinet-plate-shadow: var(--shadow-raised);
+  --cabinet-cta-bg: linear-gradient(135deg, #df1732, #b90f28);
+  --cabinet-cta-text: #fff;
+  --cabinet-cta-line: transparent;
+  --cabinet-brand-weight: 950;
+  --cabinet-brand-spacing: -0.045em;
+  --cabinet-brand-line: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+}
+
+html.site-lux-parfum .game-flight-reel__prize {
+  background: #fff;
+  border-color: #e5e7f0;
+  box-shadow: 0 6px 16px rgba(29, 31, 46, 0.06);
+  color: #1d1f2e;
+}
+
+html.site-lux-parfum .game-flight-reel__prize.won {
+  background: #df1732;
+  border-color: #df1732;
+  box-shadow: 0 8px 22px rgba(223, 23, 50, 0.28);
+  color: #fff;
+}
+
+html.site-lux-parfum .bottom-menu-sections {
+  grid-template-columns: repeat(3, minmax(0, 0.8fr)) repeat(2, minmax(0, 0.95fr)) minmax(0, 1fr) minmax(56px, 0.9fr);
+}

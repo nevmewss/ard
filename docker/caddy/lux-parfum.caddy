@@ -1,0 +1,16 @@
+lux-parfum.shop {
+	encode zstd gzip
+	import upstream 3105
+
+	log {
+		output file /var/log/caddy/lux-parfum.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.lux-parfum.shop {
+	redir https://lux-parfum.shop{uri} permanent
+}

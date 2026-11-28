@@ -1,0 +1,70 @@
+:root {
+  --color-bg: #fff;
+  --color-bg-soft: #f7f7f8;
+  --color-text: #222;
+  --color-text-muted: #77777c;
+  --color-line: #e8e8ea;
+  --color-line-strong: #d8d8d8;
+  --color-accent: #5b2bd6;
+  --color-accent-hover: #4620ae;
+  --color-selected: #222;
+  --color-cta: #222;
+  --color-secondary: #5b2bd6;
+  --color-secondary-dark: #4620ae;
+  --color-premium: #b07b00;
+  --color-premium-soft: #fff8df;
+  --color-premium-star: #f8c307;
+  --color-backdrop: rgba(15, 15, 15, 0.55);
+  --color-action: #222;
+  --color-action-hover: #000;
+  --color-action-text: #fff;
+  --color-action-line: transparent;
+  --color-button-text: #fff;
+  --color-button-line: transparent;
+  --color-send: #19a64a;
+  --color-send-text: #fff;
+  --color-send-line: transparent;
+  --color-filter: #222;
+  --color-filter-text: #fff;
+  --color-filter-line: transparent;
+  --color-cart: #222;
+  --color-cart-text: #fff;
+  --color-cart-line: transparent;
+  --color-gift-bg: #222;
+  --color-gift-text: #fff;
+  --color-gift-muted: #b3b3b3;
+  --color-gift-accent: #fff;
+  --color-gift-close: rgba(255, 255, 255, 0.12);
+  --color-gift-line: transparent;
+  --gradient-step: #222;
+  --gradient-confirm: #222;
+  --color-inverse-bg: #222;
+  --color-inverse-text: #fff;
+  --color-inverse-muted: #b3b3b3;
+  --color-inverse-line: rgba(255, 255, 255, 0.12);
+  --color-section-divider: transparent;
+  --color-section-tile-line: transparent;
+  --section-gap: 5px;
+  --color-marker-women: #f48fb1;
+  --color-marker-men: #1e88e5;
+  --color-marker-unisex: #9e9e9e;
+  --shadow-raised: none;
+  --shadow-docked: none;
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-lg: 0;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-body: 15px;
+  --font-size-card-title: 17px;
+  --font-weight-card-title: 500;
+  --line-height-body: 1.45;
+  --container-width: 1440px;
+  --container-padding: 16px;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --container-padding: 48px;
+  }
+}

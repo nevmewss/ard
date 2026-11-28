@@ -1,0 +1,16 @@
+aroma-parfum.shop {
+	encode zstd gzip
+	import upstream 3110
+
+	log {
+		output file /var/log/caddy/aroma-parfum.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.aroma-parfum.shop {
+	redir https://aroma-parfum.shop{uri} permanent
+}

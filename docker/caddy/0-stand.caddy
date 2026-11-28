@@ -1,0 +1,46 @@
+# The file name starts with a digit because Caddy reads the snippets in name order and a snippet has to be defined before the hosts that import it.
+
+# A stand never writes to the production database: Caddy answers the two write requests of a storefront itself
+# and refuses every other write, so only reads reach the API. The buyer cabinet is the one exception: its login and game
+# write only cabinet sessions and wins, and the stand is where it is checked before the sites get it.
+(stand) {
+	@stand_order {
+		method POST
+		path /api/orders
+	}
+	@stand_lead {
+		method POST
+		path /api/leads
+	}
+	@stand_write {
+		not method GET HEAD OPTIONS
+		not path /api/cabinet/*
+	}
+
+	route {
+		# a stand reads the production API under a live site slug, so its visit marks would land among that site's visits
+		request_header -X-Browser-Id
+		request_header -X-Pause-At
+		request_header -X-Pause-Seconds
+		header @stand_order Content-Type application/json
+		respond @stand_order `{"orderNumber":null}` 200
+		header @stand_lead Content-Type application/json
+		respond @stand_lead `{"ok":true}` 200
+		respond @stand_write 403
+	}
+}
+
+(stand_host) {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	import stand
+	import upstream {args[1]}
+
+	log {
+		output file /var/log/caddy/stand-{args[0]}.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}

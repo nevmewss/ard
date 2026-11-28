@@ -1,0 +1,20 @@
+{
+  "name": "@limans/storefront",
+  "private": true,
+  "type": "module",
+  "main": "./nuxt.config.ts",
+  "scripts": {
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@limans/contracts": "workspace:*",
+    "@limans/domain": "workspace:*",
+    "@pinia/nuxt": "catalog:",
+    "maska": "catalog:",
+    "pinia": "catalog:",
+    "ufo": "catalog:"
+  },
+  "devDependencies": {
+    "nuxt": "catalog:"
+  }
+}

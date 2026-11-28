@@ -1,0 +1,16 @@
+aromateka.shop {
+	encode zstd gzip
+	import upstream 3111
+
+	log {
+		output file /var/log/caddy/aromateka.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.aromateka.shop {
+	redir https://aromateka.shop{uri} permanent
+}

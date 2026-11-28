@@ -1,0 +1,1 @@
+ALTER TABLE "admin_journal" ADD COLUMN "changes" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -1,0 +1,19 @@
+{
+  "name": "@limans/site-limans",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3012",
+    "build": "nuxt build",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@limans/contracts": "workspace:*",
+    "@limans/domain": "workspace:*",
+    "@limans/storefront": "workspace:*",
+    "maska": "catalog:",
+    "nuxt": "catalog:",
+    "vue": "catalog:"
+  }
+}

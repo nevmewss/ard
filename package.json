@@ -1,17 +1,39 @@
 {
-  "name": "st",
-  "version": "1.0.0",
-  "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "limans-shops",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": "^24.11.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "express": "^4.21.1",
-    "nodemon": "^3.1.7",
-    "socket.io": "^4.8.1"
+  "scripts": {
+    "dev-be": "docker compose -f compose.dev.yml up -d && pnpm --filter @limans/api dev",
+    "dev-admin": "pnpm --filter @limans/admin dev",
+    "dev-fe:beauty": "pnpm --filter @limans/site-beauty dev",
+    "dev-fe:best-parfum": "pnpm --filter @limans/site-best-parfum dev",
+    "dev-fe:parfumer": "pnpm --filter @limans/site-parfumer dev",
+    "dev-fe:top-parfum": "pnpm --filter @limans/site-top-parfum dev",
+    "dev-fe:lux-parfum": "pnpm --filter @limans/site-lux-parfum dev",
+    "dev-fe:one-parfum": "pnpm --filter @limans/site-one-parfum dev",
+    "dev-fe:aroma-parfum": "pnpm --filter @limans/site-aroma-parfum dev",
+    "dev-fe:aromateka": "pnpm --filter @limans/site-aromateka dev",
+    "dev-fe:frensis": "pnpm --filter @limans/site-frensis dev",
+    "dev-fe:limans": "pnpm --filter @limans/site-limans dev",
+    "dev-fe:stella": "pnpm --filter @limans/site-stella dev",
+    "dev-fe:parfumer-gel": "pnpm --filter @limans/site-parfumer-gel dev",
+    "e2e": "pnpm --filter './sites/*' build && pnpm --filter @limans/e2e e2e",
+    "release": "scripts/deploy.sh",
+    "stand": "scripts/stand.sh",
+    "lint": "eslint .",
+    "check:site-names": "node scripts/check-site-names.mjs",
+    "check:overrides": "node scripts/check-overrides.mjs"
+  },
+  "devDependencies": {
+    "@nuxt/eslint-config": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-import-x": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "vue-tsc": "catalog:"
   }
 }

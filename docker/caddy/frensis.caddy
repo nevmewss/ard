@@ -1,0 +1,16 @@
+frensis.shop {
+	encode zstd gzip
+	import upstream 3112
+
+	log {
+		output file /var/log/caddy/frensis.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.frensis.shop {
+	redir https://frensis.shop{uri} permanent
+}

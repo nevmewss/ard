@@ -1,0 +1,26 @@
+{
+  "name": "@limans/admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3300",
+    "build": "nuxt build",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "catalog:",
+    "@limans/domain": "workspace:*",
+    "@nuxt/ui": "catalog:",
+    "@pinia/nuxt": "catalog:",
+    "@tanstack/charts": "catalog:",
+    "nuxt": "catalog:",
+    "pinia": "catalog:",
+    "tailwindcss": "catalog:",
+    "ufo": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@limans/contracts": "workspace:*"
+  }
+}

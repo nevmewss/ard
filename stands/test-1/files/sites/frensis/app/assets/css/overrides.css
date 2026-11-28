@@ -1,0 +1,178 @@
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/manrope-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/manrope-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* the header carries the cart and the menu, so the floating cart button and the bottom bar are not drawn */
+html.site-makeup .cart-button,
+html.site-makeup .bottom-menu {
+  display: none;
+}
+
+/* footer in the light, small-type manner of the reference: the variables turn its dark scheme into a white one */
+html.site-makeup .site-footer {
+  --color-inverse-bg: #fff;
+  --color-inverse-text: #222;
+  --color-inverse-muted: #77777c;
+  --color-inverse-line: #e8e8ea;
+
+  padding: 40px 0 32px;
+  border-top: 1px solid var(--color-line);
+}
+
+html.site-makeup .site-footer-box {
+  padding: 0;
+  border: none;
+}
+
+html.site-makeup .site-footer-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  padding-bottom: 28px;
+}
+
+html.site-makeup .site-footer-column__heading {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html.site-makeup .site-footer-list {
+  gap: 10px;
+}
+
+html.site-makeup .site-footer-list-item__link {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+html.site-makeup .site-footer-list__hours {
+  font-size: 13px;
+}
+
+html.site-makeup .footer-question {
+  max-width: 560px;
+  padding: 0;
+}
+
+html.site-makeup .footer-question-text {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+html.site-makeup .footer-question-form-row__phone {
+  background: var(--color-bg);
+  border-color: var(--color-line-strong);
+}
+
+html.site-makeup .footer-question-form-row__send {
+  border-radius: 0;
+}
+
+html.site-makeup .site-footer__copyright {
+  margin-top: 28px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+@media (min-width: 640px) {
+  html.site-makeup .site-footer-columns {
+    grid-template-columns: repeat(3, minmax(0, 220px));
+    gap: 24px 48px;
+  }
+}
+
+/* product cards of the search results and of the section pages: the card of the home page, without the extras of the shared card */
+html.site-makeup .section-ticker,
+html.site-makeup .product-card-image__volume,
+html.site-makeup .product-card-image-badges,
+html.site-makeup .product-card-body__sku,
+html.site-makeup .product-card-body__notes,
+html.site-makeup .product-card-body-volumes,
+html.site-makeup .product-card-body__description-toggle,
+html.site-makeup .product-card-body-description,
+html.site-makeup .product-card-body__ordered,
+html.site-makeup .product-card-body-left {
+  display: none;
+}
+
+html.site-makeup .product-card {
+  border: none;
+}
+
+html.site-makeup .product-card:hover {
+  transform: none;
+}
+
+html.site-makeup .product-card-image {
+  border-bottom: none;
+  background: var(--color-bg-soft);
+}
+
+html.site-makeup .product-card-image__picture {
+  padding: 0;
+  mix-blend-mode: multiply;
+}
+
+html.site-makeup .product-card-body {
+  padding: 14px 0 0;
+}
+
+html.site-makeup .product-card-body__title {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+}
+
+html.site-makeup .product-card-body__price {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 800;
+  text-align: left;
+}
+
+html.site-makeup .product-card-body__buy {
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 700;
+  text-transform: none;
+}
+/* Appended to every stand. Caddy answers a stand's order and lead itself, so the confirmations say that nothing was sent. */
+.order-thanks-card__text::after {
+  display: block;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0c27b;
+  background: #fff4e5;
+  color: #7a4100;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  content: 'Це тестовий сайт. Замовлення не створено і нікуди не надіслано.';
+}
+
+.header-toast::after,
+.footer-question-form-success::before {
+  display: block;
+  font-weight: 600;
+  content: 'Тестовий сайт: повідомлення нікуди не надіслано.';
+}

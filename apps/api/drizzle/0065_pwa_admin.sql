@@ -1,0 +1,7 @@
+ALTER TABLE "push_deliveries" ADD COLUMN "body" text;--> statement-breakpoint
+ALTER TABLE "push_deliveries" ADD CONSTRAINT "push_deliveries_gift_ml_known" CHECK ("push_deliveries"."gift_ml" in (5, 10, 100));--> statement-breakpoint
+ALTER TABLE "push_deliveries" ADD CONSTRAINT "push_deliveries_discount_percent_range" CHECK ("push_deliveries"."discount_percent" between 1 and 99);--> statement-breakpoint
+ALTER TABLE "push_deliveries" ADD CONSTRAINT "push_deliveries_gift_ml_matches_kind" CHECK (("push_deliveries"."offer_kind" = 'gift') = ("push_deliveries"."gift_ml" is not null));--> statement-breakpoint
+ALTER TABLE "push_deliveries" ADD CONSTRAINT "push_deliveries_discount_percent_matches_kind" CHECK (("push_deliveries"."offer_kind" = 'discount') = ("push_deliveries"."discount_percent" is not null));--> statement-breakpoint
+ALTER TABLE "push_templates" ADD CONSTRAINT "push_templates_gift_ml_matches_kind" CHECK (("push_templates"."offer_kind" = 'gift') = ("push_templates"."gift_ml" is not null));--> statement-breakpoint
+ALTER TABLE "push_templates" ADD CONSTRAINT "push_templates_discount_percent_matches_kind" CHECK (("push_templates"."offer_kind" = 'discount') = ("push_templates"."discount_percent" is not null));

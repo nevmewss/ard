@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs the unit and integration tests once per commit that stages code.
+set -euo pipefail
+
+if git diff --cached --quiet --diff-filter=ACMR -- 'apps/*.ts' 'apps/*.vue' 'packages/*.ts' 'packages/*.vue'; then
+  exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null; then
+  echo "pre-commit: the test database is down, start it with: docker compose -f compose.dev.yml up -d" >&2
+  exit 1
+fi
+
+run=(pnpm -r --if-present test)
+if [ -x "$HOME/.local/bin/mise" ]; then
+  run=("$HOME/.local/bin/mise" exec -- "${run[@]}")
+fi
+
+log="$(mktemp)"
+if ! "${run[@]}" >"$log" 2>&1; then
+  grep -E '×|FAIL|Tests |Error|No test files' "$log" | tail -40 >&2
+  echo "pre-commit: tests failed, full output in $log" >&2
+  exit 1
+fi
+rm -f "$log"

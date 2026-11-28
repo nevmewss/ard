@@ -1,0 +1,392 @@
+html.site-parfumer button {
+  font-family: inherit;
+}
+
+html.site-parfumer .product-card-image-badges__badge,
+html.site-parfumer .product-card-image__custom {
+  color: #3a3a3a;
+}
+
+html.site-parfumer .product-card-body__sku {
+  color: #777;
+}
+
+html.site-parfumer .product-card-body-important {
+  color: #333;
+}
+
+html.site-parfumer .header-director-person__portrait {
+  border-color: #000;
+}
+
+html.site-parfumer .header-director-copy__message {
+  border-radius: 0;
+}
+
+html.site-parfumer .header-director-copy__message:not(:focus-visible) {
+  outline: 1px solid #fff;
+  outline-offset: -3px;
+}
+
+html.site-parfumer .header-replace__toggle:not(:focus-visible) {
+  outline: 1px solid #fff;
+  outline-offset: -4px;
+}
+
+html.site-parfumer .header-replace__toggle:hover,
+html.site-parfumer .header-replace__toggle[aria-expanded='true'] {
+  background: var(--color-action-hover);
+  border-color: var(--color-accent);
+}
+
+html.site-parfumer .brand-header-actions .search-picker {
+  display: flex;
+  align-self: stretch;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+html.site-parfumer .brand-header-actions .search-picker__toggle {
+  width: 78%;
+  height: 78%;
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+html.site-parfumer .product-card-image__volume {
+  border-radius: 4px;
+  color: #2a2a2a;
+  text-transform: lowercase;
+}
+
+html.site-parfumer .product-card-body__notes {
+  color: #1f1f1f;
+}
+
+html.site-parfumer .product-card-body__description-toggle {
+  background: #f3f3f3;
+  color: #3a3a3a;
+}
+
+html.site-parfumer .product-card-body__description-toggle:hover,
+html.site-parfumer .product-card-body__description-toggle:focus-visible {
+  background: #ededed;
+  color: var(--color-accent);
+}
+
+html.site-parfumer .product-card-body-important-list {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: important;
+}
+
+html.site-parfumer .product-card-body-important-list__item {
+  position: relative;
+  padding-left: 20px;
+  counter-increment: important;
+}
+
+html.site-parfumer .product-card-body-important-list__item::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-weight: 600;
+  content: counter(important) '.';
+}
+
+html.site-parfumer .product-card-body-left__label {
+  font-size: 14px;
+}
+
+html.site-parfumer .product-card-body-left__count {
+  border-radius: 3px;
+}
+
+html.site-parfumer .cart-modal {
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+html.site-parfumer .cart-modal-dialog {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+html.site-parfumer .cart-modal-dialog__close {
+  border-color: #8d8d8d;
+  color: #555;
+}
+
+html.site-parfumer .cart-modal-dialog__title {
+  margin: 0;
+}
+
+html.site-parfumer .cart-line__thumb {
+  border-radius: 7px;
+}
+
+html.site-parfumer .cart-line-info__volume {
+  color: #777;
+}
+
+html.site-parfumer .cart-line-info__sku {
+  color: #555;
+}
+
+html.site-parfumer .cart-line-info-controls {
+  flex-wrap: nowrap;
+}
+
+html.site-parfumer .cart-line-info-controls__step {
+  color: #333;
+}
+
+html.site-parfumer .cart-line-info-controls__quantity {
+  border-radius: 8px;
+  font-weight: 400;
+}
+
+html.site-parfumer .cart-line-info-controls__remove {
+  background: #e41237;
+  border-color: #e41237;
+  font:
+    800 11px/1 Arial,
+    sans-serif;
+}
+
+html.site-parfumer .cart-contents__sum {
+  font-weight: 700;
+}
+
+html.site-parfumer .checkout-wizard {
+  --color-accent: #e41237;
+  --color-accent-hover: #9f0c23;
+  --color-text-muted: #667085;
+  --gradient-step: linear-gradient(135deg, #e41237, #9f0c23);
+  --gradient-confirm: linear-gradient(135deg, #111827 0%, #18238f 48%, #9f0c23 100%);
+}
+
+html.site-parfumer .checkout-wizard-step-order__title {
+  color: #111827;
+}
+
+html.site-parfumer .checkout-wizard-step-order__total strong {
+  font-weight: 700;
+}
+
+html.site-parfumer .checkout-wizard-step-progress__bar {
+  background: #e1e4ea;
+}
+
+html.site-parfumer .checkout-wizard-step-progress__bar.active {
+  box-shadow: 0 2px 8px rgba(41, 54, 216, 0.16);
+}
+
+html.site-parfumer .checkout-wizard-step__title {
+  margin: 0;
+  color: #111827;
+  font-weight: 800;
+}
+
+html.site-parfumer .checkout-wizard-step-field__label,
+html.site-parfumer .checkout-delivery-field__label {
+  color: #555;
+  font-weight: 850;
+}
+
+html.site-parfumer .checkout-wizard-step-field__input,
+html.site-parfumer .checkout-delivery-field__input {
+  border-color: #333;
+  color: #101828;
+  line-height: 1.45;
+}
+
+html.site-parfumer .checkout-wizard-step-field__input:focus-visible,
+html.site-parfumer .checkout-delivery-field__input:focus-visible {
+  outline: 2px solid #e5242a;
+  outline-offset: 2px;
+}
+
+html.site-parfumer .checkout-lines-row__thumb {
+  border-radius: 8px;
+}
+
+html.site-parfumer .checkout-lines-row-info-quantity__remove {
+  font-family: Arial, sans-serif;
+}
+
+html.site-parfumer .checkout-lines-row__price,
+html.site-parfumer .checkout-wizard-step__next,
+html.site-parfumer .checkout-wizard-step-fees-row__name,
+html.site-parfumer .checkout-premium-set__star {
+  font-weight: 950;
+}
+
+html.site-parfumer .checkout-wizard-step__total {
+  border-top-color: #d9dde6;
+  font-weight: 950;
+}
+
+html.site-parfumer .checkout-premium-set__check {
+  margin: 3px 3px 3px 4px;
+}
+
+html.site-parfumer .checkout-premium-set-images {
+  border-radius: 8px;
+}
+
+html.site-parfumer .checkout-premium-set-copy__text {
+  color: #333;
+}
+
+html.site-parfumer .checkout-fop {
+  color: #111827;
+}
+
+html.site-parfumer .cart-modal :is(h2, h3) {
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html.site-parfumer .checkout-wizard-step-order {
+  border-radius: 13px;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.05);
+}
+
+html.site-parfumer .checkout-premium-set {
+  grid-template-columns: auto 52px 1fr auto auto;
+  gap: 10px;
+}
+
+html.site-parfumer .checkout-premium-set::after {
+  visibility: hidden;
+  content: '✓';
+}
+
+html.site-parfumer .checkout-premium-set-images {
+  width: 52px;
+  height: 52px;
+}
+
+@media (max-width: 640px) {
+  html.site-parfumer .cart-modal-dialog {
+    max-height: calc(100vh - 20px);
+  }
+
+  html.site-parfumer .checkout-premium-set {
+    grid-template-columns: auto 44px 1fr auto;
+  }
+
+  html.site-parfumer .checkout-premium-set::after {
+    display: none;
+  }
+}
+
+@media (min-width: 521px) {
+  html.site-parfumer .cart-modal-dialog {
+    border-radius: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  html.site-parfumer .checkout-wizard-step-field__input,
+  html.site-parfumer .checkout-delivery-field__input {
+    font-size: 14px;
+  }
+}
+
+html.site-parfumer .checkout-fop__amount,
+html.site-parfumer .checkout-wizard-step__total strong,
+html.site-parfumer .checkout-fop__pay {
+  font-weight: 700;
+}
+
+html.site-parfumer .header-toast {
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  max-width: calc(100vw - 24px);
+  padding: 26px 30px;
+  background: linear-gradient(180deg, #2ee27a 0%, #12a24a 100%);
+  border: 3px solid #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 4px rgba(32, 194, 103, 0.45),
+    0 14px 40px rgba(18, 162, 74, 0.55);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation:
+    parfumer-toast-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    parfumer-toast-glow 0.5s ease-in-out 0.45s 4 alternate;
+}
+
+@keyframes parfumer-toast-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes parfumer-toast-glow {
+  from {
+    box-shadow:
+      0 0 0 4px rgba(32, 194, 103, 0.45),
+      0 14px 40px rgba(18, 162, 74, 0.55);
+    filter: brightness(1);
+  }
+
+  to {
+    box-shadow:
+      0 0 0 12px rgba(46, 226, 122, 0.25),
+      0 0 46px rgba(46, 226, 122, 0.95);
+    filter: brightness(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-parfumer .header-toast {
+    animation: none;
+  }
+}
+
+html.site-parfumer {
+  --cabinet-top-bg: #fff;
+  --cabinet-plate-line: #ececec;
+  --cabinet-plate-radius: var(--radius-sm);
+  --cabinet-plate-shadow: var(--shadow-raised);
+  --cabinet-mark: #e41237;
+  --cabinet-frame: #e41237;
+  --cabinet-cta-bg: #0c0c0c;
+  --cabinet-cta-text: #fff;
+  --cabinet-cta-line: #0c0c0c;
+  --cabinet-cta-radius: 4px;
+  --cabinet-cta-glow: #0c0c0c;
+  --cabinet-avatar-bg: #0c0c0c;
+  --cabinet-avatar-text: #fff;
+  --cabinet-brand-weight: 900;
+  --cabinet-brand-spacing: 0;
+}
+
+html.site-parfumer .cabinet-view4-nav__gift {
+  outline: 1px solid #fff;
+  outline-offset: -4px;
+}
+
+html.site-parfumer .game-flight-reel__prize {
+  background: #fff;
+  border-color: #0c0c0c;
+  color: #0c0c0c;
+}
+
+html.site-parfumer .game-flight-reel__prize.won {
+  background: #e41237;
+  border-color: #e41237;
+  box-shadow: 0 8px 22px rgba(228, 18, 55, 0.28);
+  color: #fff;
+}

@@ -1,0 +1,16 @@
+stella-parfum.shop {
+	encode zstd gzip
+	import upstream 3113
+
+	log {
+		output file /var/log/caddy/stella.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+www.stella-parfum.shop {
+	redir https://stella-parfum.shop{uri} permanent
+}

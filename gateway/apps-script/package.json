@@ -1,0 +1,12 @@
+{
+  "name": "parfum-lead-gateway",
+  "private": true,
+  "description": "Шлюз заявок с витрин Tilda. Код живёт в src/, выкат через clasp.",
+  "scripts": {
+    "test": "node test/message.test.js",
+    "clasp": "clasp"
+  },
+  "devDependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}

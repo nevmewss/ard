@@ -1,0 +1,46 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* iOS Safari zooms the page into a focused field whose font is smaller than 16px */
+@media (max-width: 767px) {
+  input:not([type='hidden']),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+:root {
+  --app-top-bar: 0px;
+  --push-offer-bar: 0px;
+  --sticky-top: calc(var(--app-top-bar) + var(--push-offer-bar));
+}
+
+@media (display-mode: standalone) {
+  :root {
+    --app-top-bar: 12px;
+  }
+}

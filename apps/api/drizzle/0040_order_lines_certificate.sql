@@ -1,0 +1,2 @@
+ALTER TABLE "order_lines" DROP CONSTRAINT "order_lines_kind_known";--> statement-breakpoint
+ALTER TABLE "order_lines" ADD CONSTRAINT "order_lines_kind_known" CHECK ("order_lines"."kind" in ('product', 'prize', 'certificate', 'premium_set'));

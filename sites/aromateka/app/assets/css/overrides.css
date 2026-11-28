@@ -1,0 +1,4173 @@
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/jost-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/jost-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html.site-aromateka {
+  --onyx: #070605;
+  --gold: #d4ae64;
+  --gold-light: #f3dea6;
+  --gold-line: #d8bd82;
+  --gold-hairline: rgba(186, 146, 72, 0.4);
+  --gold-metal: linear-gradient(100deg, #8a5a1c 0%, #f5dc9c 22%, #b3823a 48%, #f3d894 74%, #8a5a1c 100%);
+  --gold-text: linear-gradient(180deg, #fcecbd 0%, #e4c071 48%, #ad7c34 100%);
+  --bronze: #8b5e22;
+  --cream: #f4efe6;
+  --cream-card: #faf7f1;
+  --cream-deep: #f1e9dc;
+  --ink: #15110d;
+  --red: #c62828;
+  --error: #b3261e;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Noto Serif', Georgia, serif;
+  --silk:
+    radial-gradient(60% 55% at 88% 8%, rgba(201, 160, 90, 0.16), transparent 70%),
+    linear-gradient(
+      125deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.06) 30%,
+      transparent 39%,
+      rgba(255, 255, 255, 0.035) 54%,
+      transparent 62%,
+      rgba(255, 255, 255, 0.05) 78%,
+      transparent 88%
+    ),
+    linear-gradient(170deg, #15120f 0%, var(--onyx) 55%, #0f0c09 100%);
+  --black-gloss: linear-gradient(180deg, #2c2824 0%, #0b0908 55%, #050404 100%);
+  --lotus-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='0' x2='86'%3E%3Cstop offset='0' stop-color='%23d4ae64' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23d4ae64'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='200' x2='114'%3E%3Cstop offset='0' stop-color='%23d4ae64' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23d4ae64'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 13H86' stroke='url(%23l)' stroke-width='.8'/%3E%3Cpath d='M114 13H200' stroke='url(%23r)' stroke-width='.8'/%3E%3Cg fill='none' stroke='%23d4ae64' stroke-width='.9' stroke-linejoin='round'%3E%3Cpath d='M100 3c3.6 3.4 3.6 7.8 0 11.2c-3.6-3.4-3.6-7.8 0-11.2z'/%3E%3Cpath d='M100 14.2c-5-.6-8.4-3.8-9.2-8.2c4.7.6 7.9 4 9.2 8.2z'/%3E%3Cpath d='M100 14.2c5-.6 8.4-3.8 9.2-8.2c-4.7.6-7.9 4-9.2 8.2z'/%3E%3Cpath d='M100 14.2c-6.3 1.1-11.1-.3-13.9-3.9c5-1 9.9.6 13.9 3.9z'/%3E%3Cpath d='M100 14.2c6.3 1.1 11.1-.3 13.9-3.9c-5-1-9.9.6-13.9 3.9z'/%3E%3C/g%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='black' stroke-width='2.4'/%3E%3Cpath d='M15.5 15.5 21 21' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+
+  --color-bg: var(--cream-card);
+  --color-bg-soft: var(--cream-deep);
+  --color-text: var(--ink);
+  --color-text-muted: #7c7064;
+  --color-line: #e7dcc8;
+  --color-line-strong: #d4c09a;
+  --color-accent: var(--bronze);
+  --color-accent-hover: #6b4615;
+  --color-selected: var(--onyx);
+  --color-cta: var(--gold);
+  --color-secondary: var(--bronze);
+  --color-secondary-dark: #3a2a14;
+  --color-premium: var(--bronze);
+  --color-premium-soft: #f5e8c9;
+  --color-premium-star: var(--gold);
+  --color-backdrop: rgba(7, 6, 5, 0.62);
+  --color-action: var(--gold);
+  --color-action-hover: #c49b4d;
+  --color-action-text: var(--ink);
+  --color-action-line: rgba(255, 246, 220, 0.6);
+  --color-button-text: var(--ink);
+  --color-button-line: transparent;
+  --color-send: var(--onyx);
+  --color-send-text: var(--gold-light);
+  --color-send-line: var(--gold-line);
+  --color-filter: var(--onyx);
+  --color-filter-text: var(--gold-light);
+  --color-filter-line: var(--gold-line);
+  --color-cart: var(--onyx);
+  --color-cart-text: var(--gold-light);
+  --color-cart-line: var(--gold);
+  --color-gift-bg: var(--onyx);
+  --color-gift-text: #f5ecd8;
+  --color-gift-muted: #b8a88b;
+  --color-gift-accent: var(--gold);
+  --color-gift-close: rgba(255, 255, 255, 0.1);
+  --color-gift-line: var(--gold-line);
+  --color-inverse-bg: var(--onyx);
+  --color-inverse-text: #f5ecd8;
+  --color-inverse-muted: #a8987a;
+  --color-inverse-line: rgba(212, 174, 100, 0.22);
+  --color-section-divider: transparent;
+  --color-section-tile-line: var(--gold-line);
+  --section-gap: 6px;
+  --shadow-raised: 0 12px 26px -16px rgba(60, 40, 12, 0.45);
+  --shadow-docked: 0 -10px 24px rgba(60, 40, 12, 0.14);
+  --shadow-floating: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-card-title: 15.5px;
+  --font-weight-card-title: 600;
+}
+
+html.site-aromateka body {
+  background: radial-gradient(120% 50% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%), var(--cream);
+  font-variant-numeric: lining-nums;
+}
+
+html.site-aromateka .header-bar {
+  --color-bg: #110e0b;
+  --color-bg-soft: #2a2218;
+  --color-text: #f3ece0;
+  --color-text-muted: #a8987a;
+  --color-line: rgba(212, 174, 100, 0.16);
+  --color-line-strong: rgba(212, 174, 100, 0.34);
+  --color-accent: var(--gold);
+  --color-success: #5bd688;
+  padding-bottom: 18px;
+  border-bottom: 0;
+  color: var(--color-text);
+}
+
+html.site-aromateka .search-picker-panel__item[aria-pressed='true'],
+html.site-aromateka .search-picker-panel__item:hover {
+  color: var(--gold-light);
+}
+
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-field {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+html.site-aromateka .search-picker__toggle {
+  color: #f6eedd;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle[aria-expanded='true'] {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  color: var(--gold-light);
+}
+
+html.site-aromateka .search-picker__toggle:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+html.site-aromateka .footer-question-form-row__send {
+  background: var(--black-gloss);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+html.site-aromateka .footer-question-form__error,
+html.site-aromateka .checkout-fop-panel__error,
+html.site-aromateka .checkout-wizard__error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+html.site-aromateka .live-activity {
+  background: #2d251e;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+
+html.site-aromateka .live-visitors,
+html.site-aromateka .live-checkouts {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01) 60%), rgba(8, 7, 6, 0.92);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.25),
+    0 8px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+html.site-aromateka .live-visitors-text,
+html.site-aromateka .live-checkouts {
+  color: #f3ece0;
+}
+
+html.site-aromateka .live-checkouts {
+  font-weight: 500;
+}
+
+html.site-aromateka .live-visitors-text__count,
+html.site-aromateka .live-checkouts-text__count {
+  color: #f1d58f;
+}
+
+html.site-aromateka .game-shell {
+  background: linear-gradient(180deg, var(--cream-card) 0%, var(--cream-deep) 100%);
+  border: 1px solid var(--gold-line);
+}
+
+html.site-aromateka .home-page-block__title,
+html.site-aromateka .section-page__title {
+  position: relative;
+  margin-right: calc(-1 * var(--container-padding));
+  margin-left: calc(-1 * var(--container-padding));
+  padding: 18px 58px 42px;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #e4c071;
+  font-family: var(--font-display);
+  font-size: clamp(14px, calc((100vw - 116px) / 14), 32px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  -webkit-text-fill-color: transparent;
+}
+
+html.site-aromateka .home-page-block__title::before,
+html.site-aromateka .section-page__title::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--lotus-rule) center bottom 10px / 290px 29px no-repeat,
+    var(--silk);
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline);
+  content: '';
+}
+
+html.site-aromateka .home-page-block__title::after,
+html.site-aromateka .section-page__title::after {
+  position: absolute;
+  top: calc(18px + 0.6em);
+  right: 12px;
+  left: 12px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent, var(--gold)) left / 40px 1px no-repeat,
+    linear-gradient(90deg, var(--gold), transparent) right / 40px 1px no-repeat;
+  content: '';
+}
+
+html.site-aromateka .section-page__title {
+  font-size: clamp(19px, 5vw, 28px);
+}
+
+html.site-aromateka .home-link {
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card {
+  background: linear-gradient(180deg, var(--cream-card) 0%, #f4eee4 100%);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 22px -16px rgba(60, 40, 12, 0.5);
+}
+
+html.site-aromateka .product-card-image {
+  margin: 5px 5px 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 8px 14px -12px rgba(0, 0, 0, 0.4);
+}
+
+html.site-aromateka .product-card-image__volume {
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: var(--black-gloss);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 8px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card-image-badges {
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  flex-wrap: nowrap;
+}
+
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
+  padding: 4px 6px;
+  background: linear-gradient(180deg, #fff 0%, #f5f0e8 100%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.13);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}
+
+html.site-aromateka .product-card-body__title {
+  font-family: var(--font-serif);
+  line-height: 1.25;
+}
+
+html.site-aromateka .product-card-body__sku {
+  font-weight: 400;
+}
+
+html.site-aromateka .product-card-body__notes::before {
+  display: inline-block;
+  width: 11px;
+  height: 13px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  background: currentColor;
+  -webkit-mask: var(--icon-pin) center / contain no-repeat;
+  mask: var(--icon-pin) center / contain no-repeat;
+  content: '';
+}
+
+html.site-aromateka .product-card-body-volumes__option {
+  border-color: var(--gold-line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card-body-volumes__option[aria-pressed='true'] {
+  background: var(--black-gloss);
+  color: #fff;
+}
+
+html.site-aromateka .product-card-body__price {
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card-body-left__count,
+html.site-aromateka .product-card-body-left__count.low {
+  background: var(--color-bg);
+  color: var(--red);
+}
+
+html.site-aromateka .product-card-body__description-toggle {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  margin: 2px 4px 0;
+  padding: 8px 12px;
+  background: var(--black-gloss);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -6px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.site-aromateka .product-card-body__description-toggle::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+html.site-aromateka .product-card-body__description-toggle:hover,
+html.site-aromateka .product-card-body__description-toggle[aria-expanded='true'] {
+  color: var(--gold-light);
+}
+
+html.site-aromateka .product-card-body__description-toggle[aria-expanded='true']::after {
+  transform: rotate(90deg);
+}
+
+html.site-aromateka .product-card-body-description {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--gold-hairline);
+}
+
+html.site-aromateka .product-card-body-important {
+  border-color: var(--gold-hairline);
+}
+
+html.site-aromateka .product-card-body-important__title {
+  color: var(--bronze);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+html.site-aromateka .product-card-body__buy {
+  border-radius: 999px;
+  outline: none;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+html.site-aromateka .product-card-body__buy,
+html.site-aromateka .cart-contents-actions__checkout,
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .order-thanks-card__button,
+html.site-aromateka .game-gift-card__to-cart,
+html.site-aromateka .order-failure-card__retry {
+  background: linear-gradient(180deg, #f3dca2 0%, var(--gold) 48%, #ad803a 100%);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.85),
+    inset 0 -2px 4px rgba(90, 60, 15, 0.25),
+    0 10px 18px -10px rgba(120, 80, 20, 0.7);
+}
+
+html.site-aromateka .product-card-body__buy:hover {
+  background: linear-gradient(180deg, #f6e3b2 0%, #dcb870 48%, #b3863f 100%);
+}
+
+html.site-aromateka .product-card-body__buy:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+html.site-aromateka .cart-modal-dialog__title,
+html.site-aromateka .checkout-wizard-step__title,
+html.site-aromateka .checkout-wizard-step-order__title,
+html.site-aromateka .order-thanks-card__title,
+html.site-aromateka .order-failure-card__title,
+html.site-aromateka .game-gift-card__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+html.site-aromateka .cart-contents-actions__continue,
+html.site-aromateka .cart-contents-actions__checkout {
+  border-radius: 999px;
+}
+
+html.site-aromateka .cart-contents-actions__continue {
+  border-color: var(--gold-line);
+  color: var(--bronze);
+}
+
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .order-thanks-card__button,
+html.site-aromateka .game-gift-card__to-cart,
+html.site-aromateka .order-failure-card__link,
+html.site-aromateka .order-failure-card__retry,
+html.site-aromateka .cart-line-info-controls__remove,
+html.site-aromateka .checkout-fop-panel-requisite__copy,
+html.site-aromateka .checkout-fop-panel-attach__button {
+  border-radius: 999px;
+  outline: none;
+}
+
+html.site-aromateka .checkout-wizard-step__next.confirm,
+html.site-aromateka .order-failure-card__link:not(.viber) {
+  background:
+    var(--black-gloss) padding-box,
+    var(--gold-metal) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 18px -10px rgba(0, 0, 0, 0.7);
+  color: var(--gold-light);
+}
+
+html.site-aromateka .order-failure-card__retry {
+  color: var(--ink);
+}
+
+html.site-aromateka .order-failure {
+  background: rgba(7, 6, 5, 0.9);
+}
+
+html.site-aromateka .order-failure-card {
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+}
+
+html.site-aromateka .checkout-fop-panel {
+  background: #fffdf8;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+}
+
+html.site-aromateka .checkout-fop-panel-requisite {
+  border-color: var(--color-line-strong);
+}
+
+html.site-aromateka .checkout-fop-panel-requisite__copy {
+  border-color: var(--gold-line);
+}
+
+html.site-aromateka .checkout-wizard-step-field__input,
+html.site-aromateka .checkout-delivery-field__input,
+html.site-aromateka .cart-line-info-controls__quantity {
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+html.site-aromateka .bottom-menu {
+  background: linear-gradient(180deg, #f8f4ed 0%, #efe8dc 100%);
+  border-top: 1px solid var(--gold-hairline);
+}
+
+html.site-aromateka .search-field:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(212, 174, 100, 0.3),
+    0 8px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+html.site-aromateka .search-field__icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  background: var(--gold);
+  -webkit-mask: var(--icon-search) center / contain no-repeat;
+  mask: var(--icon-search) center / contain no-repeat;
+  font-size: 0;
+  transform: none;
+}
+
+html.site-aromateka .search-field__input {
+  background: transparent;
+  color: #f6eedd;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+html.site-aromateka .search-field__input::placeholder {
+  color: #f1e8d6;
+  font-size: clamp(11px, 3.1vw, 15px);
+  letter-spacing: 0.07em;
+}
+
+html.site-aromateka .search-field__clear {
+  color: var(--gold-light);
+}
+
+html.site-aromateka .bottom-menu-sections {
+  padding: 0 8px 8px;
+}
+
+html.site-aromateka .bottom-menu-sections-link {
+  overflow: hidden;
+  background: linear-gradient(180deg, #faf7f2 0%, #f2ece2 100%);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1px var(--gold-line),
+    0 4px 10px -6px rgba(60, 40, 12, 0.35);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.site-aromateka .bottom-menu-sections-link:hover,
+html.site-aromateka .bottom-menu-sections-link:focus-visible {
+  background: var(--cream-card);
+}
+
+html.site-aromateka .bottom-menu-sections-link.active {
+  font-weight: 600;
+}
+
+html.site-aromateka .bottom-menu-sections-link.active::after {
+  background: var(--gold);
+}
+
+html.site-aromateka .bottom-menu-sections-link::before {
+  box-shadow:
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(4)::before,
+html.site-aromateka .bottom-menu-sections-link:nth-child(5)::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  content: '';
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(4)::before {
+  background: #d9a94e;
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(5)::before {
+  background: #9b6fd6;
+}
+
+html.site-aromateka .cart-button {
+  background: var(--black-gloss);
+  box-shadow:
+    0 0 0 1.5px var(--gold),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-floating);
+}
+
+html.site-aromateka .cart-button__badge {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+html.site-aromateka .cart-button__badge.empty {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f5ecd8;
+}
+
+html.site-aromateka .site-footer {
+  background: var(--silk);
+}
+
+html.site-aromateka .site-footer-box {
+  border-color: var(--gold-hairline);
+}
+
+html.site-aromateka .site-footer-column__heading {
+  color: #ead08f;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  html.site-aromateka .header-bar {
+    background-position:
+      left top,
+      right top 150px,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  html.site-aromateka .home-page-block__title,
+  html.site-aromateka .section-page__title {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  html.site-aromateka .home-page-block__title::before,
+  html.site-aromateka .section-page__title::before {
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  html.site-aromateka .home-page-block__title::after,
+  html.site-aromateka .section-page__title::after {
+    right: 18%;
+    left: 18%;
+  }
+}
+
+html.site-aromateka body {
+  background: var(--v-page);
+}
+
+html.site-aromateka .header-bar {
+  --color-bg: var(--v-header-solid);
+  --color-bg-soft: var(--v-header-soft);
+  --color-text: var(--v-header-text);
+  --color-text-muted: var(--v-header-muted);
+  --color-line: var(--v-header-line);
+  --color-line-strong: var(--v-header-line-strong);
+  --color-accent: var(--v-header-accent);
+  background: var(--v-header);
+}
+
+html.site-aromateka .search-picker-panel__item[aria-pressed='true'],
+html.site-aromateka .search-picker-panel__item:hover {
+  color: var(--v-header-accent);
+}
+
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle[aria-expanded='true'] {
+  background: var(--v-pill-bg);
+  border: var(--v-pill-border);
+  box-shadow: var(--v-pill-shadow);
+  color: var(--v-pill-text);
+}
+
+html.site-aromateka .search-field {
+  background: var(--v-search-bg);
+  border: var(--v-search-border);
+  box-shadow: var(--v-search-shadow);
+}
+
+html.site-aromateka .search-field:focus-within {
+  box-shadow: 0 0 0 3px var(--v-focus);
+}
+
+html.site-aromateka .search-field__icon {
+  background: var(--v-search-icon);
+}
+
+html.site-aromateka .search-field__input,
+html.site-aromateka .search-field__clear {
+  color: var(--v-search-text);
+}
+
+html.site-aromateka .search-field__input::placeholder {
+  color: var(--v-search-placeholder);
+}
+
+html.site-aromateka .live-activity {
+  background: var(--v-live-bg);
+  border-bottom-color: var(--v-live-line);
+}
+
+html.site-aromateka .live-visitors,
+html.site-aromateka .live-checkouts {
+  background: var(--v-live-chip-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: var(--v-live-chip-line);
+  box-shadow: none;
+}
+
+html.site-aromateka .live-visitors-text,
+html.site-aromateka .live-checkouts {
+  color: var(--v-live-text);
+}
+
+html.site-aromateka .live-visitors-text__count,
+html.site-aromateka .live-checkouts-text__count {
+  color: var(--v-live-count);
+}
+
+html.site-aromateka .game-shell {
+  background: var(--v-card);
+  border-color: var(--v-card-line);
+}
+
+html.site-aromateka .home-page-block__title,
+html.site-aromateka .section-page__title {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--v-title-text);
+  font-family: var(--v-display);
+  font-size: var(--v-title-size);
+  font-weight: var(--v-title-weight);
+  letter-spacing: var(--v-title-spacing);
+  -webkit-text-fill-color: var(--v-title-text);
+}
+
+html.site-aromateka .section-page__title {
+  font-size: var(--v-title-size);
+}
+
+html.site-aromateka .home-page-block__title::before,
+html.site-aromateka .section-page__title::before {
+  background:
+    var(--v-title-rule) center bottom 10px / 290px 29px no-repeat,
+    var(--v-title-band);
+  border-color: var(--v-title-line);
+}
+
+html.site-aromateka .home-page-block__title::after,
+html.site-aromateka .section-page__title::after {
+  background:
+    linear-gradient(90deg, transparent, var(--v-title-accent)) left / 40px 1px no-repeat,
+    linear-gradient(90deg, var(--v-title-accent), transparent) right / 40px 1px no-repeat;
+}
+
+html.site-aromateka .product-card {
+  background: var(--v-card);
+  border-color: var(--v-card-line);
+  box-shadow: var(--v-card-shadow);
+}
+
+html.site-aromateka .product-card-image {
+  box-shadow: 0 0 0 1px var(--v-card-line);
+}
+
+html.site-aromateka .product-card-image__volume {
+  background: var(--v-dark);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--v-dark-text);
+}
+
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
+  background: var(--v-badge-bg);
+  border-color: var(--v-card-line);
+  box-shadow: none;
+  color: var(--v-badge-text);
+}
+
+html.site-aromateka .product-card-body__title {
+  font-family: var(--v-serif);
+}
+
+html.site-aromateka .product-card-body__price {
+  color: var(--v-price);
+  font-family: var(--v-serif);
+  font-size: var(--v-price-size);
+  font-weight: var(--v-price-weight);
+}
+
+html.site-aromateka .product-card-body-left__count,
+html.site-aromateka .product-card-body-left__count.low {
+  background: var(--v-card);
+  color: var(--v-price);
+}
+
+html.site-aromateka .product-card-body-volumes__option {
+  border-color: var(--v-card-line-strong);
+}
+
+html.site-aromateka .product-card-body-volumes__option[aria-pressed='true'] {
+  background: var(--v-dark);
+  color: var(--v-dark-text);
+}
+
+html.site-aromateka .product-card-body__description-toggle {
+  background: var(--v-toggle-bg);
+  border-color: var(--v-toggle-line);
+  box-shadow: none;
+  color: var(--v-toggle-text);
+}
+
+html.site-aromateka .product-card-body__description-toggle:hover,
+html.site-aromateka .product-card-body__description-toggle[aria-expanded='true'] {
+  color: var(--v-toggle-text);
+}
+
+html.site-aromateka .product-card-body-description,
+html.site-aromateka .product-card-body-important {
+  border-color: var(--v-card-line);
+}
+
+html.site-aromateka .product-card-body-important__title {
+  color: var(--v-important);
+  font-family: var(--v-serif);
+  font-size: var(--v-important-size);
+}
+
+html.site-aromateka .product-card-body__buy,
+html.site-aromateka .cart-contents-actions__checkout,
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .order-thanks-card__button,
+html.site-aromateka .game-gift-card__to-cart,
+html.site-aromateka .order-failure-card__retry {
+  background: var(--v-cta-bg);
+  box-shadow: var(--v-cta-shadow);
+  color: var(--v-cta-text);
+}
+
+html.site-aromateka .product-card-body__buy:hover {
+  background: var(--v-cta-hover);
+}
+
+html.site-aromateka .cart-modal-dialog__title,
+html.site-aromateka .checkout-wizard-step__title,
+html.site-aromateka .checkout-wizard-step-order__title,
+html.site-aromateka .order-thanks-card__title,
+html.site-aromateka .order-failure-card__title,
+html.site-aromateka .game-gift-card__title {
+  font-family: var(--v-serif);
+}
+
+html.site-aromateka .cart-contents-actions__continue {
+  border-color: var(--v-card-line-strong);
+  color: var(--v-important);
+}
+
+html.site-aromateka .checkout-wizard-step__next.confirm,
+html.site-aromateka .order-failure-card__link:not(.viber) {
+  background: var(--v-dark);
+  border: 0;
+  box-shadow: none;
+  color: var(--v-dark-text);
+}
+
+html.site-aromateka .checkout-fop-panel {
+  background: var(--v-card);
+  border-color: var(--v-card-line);
+}
+
+html.site-aromateka .bottom-menu {
+  background: var(--v-menu-bg);
+  border-top-color: var(--v-card-line);
+}
+
+html.site-aromateka .bottom-menu-sections-link,
+html.site-aromateka .bottom-menu-sections-link:hover {
+  background: var(--v-chip-bg);
+  box-shadow: inset 0 0 0 1px var(--v-chip-line);
+  color: var(--v-chip-text);
+}
+
+html.site-aromateka .bottom-menu-sections-link.active::after {
+  background: var(--v-chip-active);
+}
+
+html.site-aromateka .cart-button {
+  background: var(--v-cart-bg);
+  box-shadow:
+    0 0 0 1.5px var(--v-cart-ring),
+    var(--shadow-floating);
+}
+
+html.site-aromateka .cart-button__badge {
+  background: var(--v-cart-badge);
+  color: var(--v-cart-badge-text);
+}
+
+html.site-aromateka .footer-question-form-row__send {
+  background: var(--v-dark);
+  box-shadow: none;
+}
+
+html.site-aromateka .site-footer {
+  background: var(--v-footer);
+}
+
+html.site-aromateka .site-footer-box {
+  border-color: var(--v-footer-line);
+}
+
+html.site-aromateka .site-footer-column__heading {
+  color: var(--v-footer-heading);
+  font-family: var(--v-serif);
+}
+
+html.site-aromateka .game-flight__title {
+  font-family: var(--v-display);
+}
+
+html.site-aromateka .game-flight-reel__prize {
+  color: var(--v-reel-text);
+}
+
+html.site-aromateka .game-flight-reel__prize.won {
+  background: var(--v-reel-won);
+  border-color: var(--v-reel-won);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--v-reel-won) 70%, transparent);
+  color: var(--v-reel-won-text);
+}
+
+html.site-aromateka .game-flight-sky__windows {
+  fill: var(--v-reel-text);
+}
+
+html.site-aromateka button,
+html.site-aromateka input,
+html.site-aromateka select,
+html.site-aromateka textarea {
+  font-family: inherit;
+}
+
+html.site-aromateka {
+  --onyx: #000000;
+  --ink: #000000;
+  --gold: #000000;
+  --gold-light: #f3f3f3;
+  --gold-line: #d9d9d9;
+  --gold-hairline: rgba(0, 0, 0, 0.12);
+  --gold-metal: linear-gradient(#000000, #000000);
+  --bronze: #000000;
+  --cream: #ffffff;
+  --cream-card: #ffffff;
+  --cream-deep: #f3f3f3;
+  --red: #000000;
+  --silk: linear-gradient(#000000, #000000);
+  --black-gloss: linear-gradient(#000000, #000000);
+  --font-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-text-muted: #6f6f6f;
+  --color-line: #e0e0e0;
+  --color-line-strong: #000000;
+  --color-accent-hover: #000000;
+  --color-action-hover: #333333;
+  --color-action-text: #ffffff;
+  --color-action-line: transparent;
+  --color-button-text: #ffffff;
+  --color-premium-soft: #f3f3f3;
+  --color-premium-star: #000000;
+  --color-inverse-muted: #b5b5b5;
+  --color-inverse-line: rgba(255, 255, 255, 0.24);
+  --color-gift-muted: #b5b5b5;
+  --color-gift-accent: #ffffff;
+  --color-section-tile-line: #000000;
+  --shadow-raised: none;
+  --shadow-docked: none;
+  --shadow-floating: none;
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-lg: 0;
+  --font-size-card-title: 14.5px;
+  --font-weight-card-title: 500;
+
+  --v-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --v-serif: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --v-page: #ffffff;
+  --v-header: #ffffff;
+  --v-header-solid: #ffffff;
+  --v-header-soft: #f3f3f3;
+  --v-header-text: #000000;
+  --v-header-muted: #6f6f6f;
+  --v-header-line: #e0e0e0;
+  --v-header-line-strong: #000000;
+  --v-header-accent: #000000;
+  --v-header-name: #000000;
+  --v-logo: #000000;
+  --v-logo-size: clamp(17px, 5.6vw, 34px);
+  --v-logo-weight: 500;
+  --v-logo-spacing: 0.16em;
+  --v-pill-bg: #ffffff;
+  --v-pill-border: 1px solid #000000;
+  --v-pill-shadow: none;
+  --v-pill-text: #000000;
+  --v-search-bg: #ffffff;
+  --v-search-border: 1px solid #000000;
+  --v-search-shadow: none;
+  --v-search-icon: #000000;
+  --v-search-text: #000000;
+  --v-search-placeholder: #6f6f6f;
+  --v-focus: rgba(0, 0, 0, 0.18);
+  --v-live-bg: #ffffff;
+  --v-live-line: #e0e0e0;
+  --v-live-chip-bg: transparent;
+  --v-live-chip-line: transparent;
+  --v-live-text: #000000;
+  --v-live-count: #000000;
+  --v-title-text: #000000;
+  --v-title-size: clamp(13px, calc((100vw - 116px) / 17), 24px);
+  --v-title-weight: 500;
+  --v-title-spacing: 0.16em;
+  --v-title-band: linear-gradient(#ffffff, #ffffff);
+  --v-title-line: transparent;
+  --v-title-accent: transparent;
+  --v-title-rule: linear-gradient(transparent, transparent);
+  --v-card: #ffffff;
+  --v-card-line: #e0e0e0;
+  --v-card-line-strong: #000000;
+  --v-card-shadow: none;
+  --v-badge-bg: #ffffff;
+  --v-badge-text: #000000;
+  --v-dark: #000000;
+  --v-dark-text: #ffffff;
+  --v-toggle-bg: #ffffff;
+  --v-toggle-line: #000000;
+  --v-toggle-text: #000000;
+  --v-important: #000000;
+  --v-important-size: 11px;
+  --v-price: #000000;
+  --v-price-size: 19px;
+  --v-price-weight: 500;
+  --v-cta-bg: #000000;
+  --v-cta-hover: #333333;
+  --v-cta-text: #ffffff;
+  --v-cta-shadow: none;
+  --v-menu-bg: #ffffff;
+  --v-chip-bg: #ffffff;
+  --v-chip-line: #d9d9d9;
+  --v-chip-text: #000000;
+  --v-chip-active: #000000;
+  --v-cart-bg: #000000;
+  --v-cart-ring: #000000;
+  --v-cart-badge: #ffffff;
+  --v-cart-badge-text: #000000;
+  --v-footer: #000000;
+  --v-footer-line: rgba(255, 255, 255, 0.24);
+  --v-footer-heading: #ffffff;
+  --v-reel-text: #ffffff;
+  --v-reel-won: #ffffff;
+  --v-reel-won-text: #000000;
+}
+
+html.site-aromateka *,
+html.site-aromateka *::before,
+html.site-aromateka *::after {
+  border-radius: 0 !important;
+}
+
+html.site-aromateka .product-card-body__buy,
+html.site-aromateka .cart-contents-actions__checkout,
+html.site-aromateka .cart-contents-actions__continue,
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .product-card-body__description-toggle {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .product-card-body__buy {
+  font-size: 12px;
+}
+
+html.site-aromateka .live-visitors__dot,
+html.site-aromateka .live-checkouts__dot {
+  background: #000000 !important;
+  box-shadow: none !important;
+}
+
+html.site-aromateka .bottom-menu-sections-link::before {
+  content: none !important;
+}
+
+html.site-aromateka .game-flight__start {
+  background: #000000;
+  border: 0;
+  box-shadow: none;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+}
+
+html.site-aromateka .product-card {
+  border-color: transparent;
+}
+
+html.site-aromateka {
+  --d-accent: #000000;
+  --d-accent-hover: #333333;
+  --d-quiet: #7a7a7a;
+  --v-cta-bg: var(--d-accent);
+  --v-cta-hover: var(--d-accent-hover);
+  --v-price: var(--d-accent);
+  --v-price-size: 22px;
+  --v-price-weight: 600;
+  --v-important: var(--d-quiet);
+  --v-important-size: 10px;
+  --v-toggle-bg: transparent;
+  --v-toggle-line: transparent;
+  --v-toggle-text: var(--d-quiet);
+  --v-header-name: #4a4a4a;
+  --v-live-text: var(--d-quiet);
+}
+
+html.site-aromateka .product-card .product-card-body__sku {
+  color: var(--d-quiet);
+  font-size: 11px;
+}
+
+html.site-aromateka .product-card .product-card-body__notes {
+  color: var(--d-quiet);
+  font-size: 12px;
+}
+
+html.site-aromateka .product-card .product-card-body__ordered,
+html.site-aromateka .product-card .product-card-body-left,
+html.site-aromateka .product-card .product-card-body-left__label {
+  color: var(--d-quiet);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card .product-card-body__description-toggle {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--d-quiet);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-transform: none;
+  text-underline-offset: 3px;
+}
+
+html.site-aromateka .product-card .product-card-body-important__title {
+  color: var(--d-quiet);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item {
+  color: var(--d-quiet);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
+  border-color: transparent;
+  color: #4a4a4a;
+  font-size: 10px;
+}
+
+html.site-aromateka .product-card .product-card-body__buy {
+  min-height: 48px;
+}
+
+html.site-aromateka .live-visitors-text,
+html.site-aromateka .live-checkouts {
+  font-size: 12px;
+}
+
+html.site-aromateka .live-visitors-text__count,
+html.site-aromateka .live-checkouts-text__count {
+  color: #000000;
+  font-weight: 600;
+}
+
+html.site-aromateka {
+  --d-accent: #4563e5;
+  --d-accent-hover: #2637ab;
+  --d-quiet: #6b5868;
+  --d-blue: #4563e5;
+  --d-navy: #2637ab;
+  --d-mauve: #8e6084;
+  --d-line: #b788ac;
+  --d-tint: #e0bddd;
+  --v-price: #2637ab;
+  --v-page: #fbf5fa;
+  --cream: #fbf5fa;
+  --v-header: #f0dcee;
+  --v-header-solid: #f0dcee;
+  --v-header-soft: #e0bddd;
+  --v-header-line: #e0bddd;
+  --v-header-muted: #5a4658;
+  --v-live-bg: #f0dcee;
+  --v-live-line: #e0bddd;
+  --v-live-text: #5a4658;
+  --v-pill-bg: transparent;
+  --v-dark: #2637ab;
+  --onyx: #2637ab;
+  --black-gloss: linear-gradient(#2637ab, #2637ab);
+  --silk: linear-gradient(#2637ab, #2637ab);
+  --v-footer: #2637ab;
+  --v-cart-bg: #2637ab;
+  --v-cart-ring: #2637ab;
+  --v-chip-line: #e0bddd;
+  --v-menu-bg: #fbf5fa;
+  --v-title-band: linear-gradient(transparent, transparent);
+}
+
+html.site-aromateka .header-bar,
+html.site-aromateka .live-activity {
+  --d-quiet: #5a4658;
+}
+
+/* The blink animation of the button paints it from --color-action, so the colour is set through the variable. */
+html.site-aromateka .game-flight__start {
+  --color-action: #4563e5;
+  background: #4563e5;
+}
+
+html.site-aromateka body {
+  padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+}
+
+html.site-aromateka .bottom-menu {
+  padding: 0 8px env(safe-area-inset-bottom, 0px);
+}
+
+html.site-aromateka .bottom-menu-sections {
+  padding: 0 0 6px;
+}
+
+html.site-aromateka .bottom-menu-sections-link {
+  min-height: 60px;
+}
+
+@media (max-width: 899px) {
+  html.site-aromateka .cart-button {
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+html.site-aromateka .product-card .product-card-body__sku,
+html.site-aromateka .product-card .product-card-body__notes,
+html.site-aromateka .product-card .product-card-body-important-list__item,
+html.site-aromateka .product-card .product-card-body__ordered,
+html.site-aromateka .product-card .product-card-body-left,
+html.site-aromateka .product-card .product-card-body-left__label,
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body__description-toggle {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+html.site-aromateka .product-card .product-card-body-important__title,
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
+  font-size: 11px;
+}
+
+/* Tap targets grow by invisible padding cancelled by a negative margin, so the layout stays where it was. */
+html.site-aromateka .product-card .product-card-body__description-toggle,
+html.site-aromateka .checkout-wizard-step__back {
+  padding-block: 14px;
+  margin-block: -14px;
+}
+
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .checkout-lines-row-info-quantity__step,
+html.site-aromateka .cart-line-info-controls__remove,
+html.site-aromateka .checkout-lines-row-info-quantity__remove {
+  position: relative;
+  z-index: 1;
+}
+
+html.site-aromateka .cart-line-info-controls__step::after,
+html.site-aromateka .checkout-lines-row-info-quantity__step::after,
+html.site-aromateka .cart-line-info-controls__remove::after,
+html.site-aromateka .checkout-lines-row-info-quantity__remove::after {
+  position: absolute;
+  inset: -10px -4px;
+  content: '';
+}
+
+html.site-aromateka .checkout-wizard-step-field__input,
+html.site-aromateka .checkout-delivery-field__input,
+html.site-aromateka .cart-line-info-controls__quantity {
+  border-color: var(--d-line);
+  background: #ffffff;
+}
+
+html.site-aromateka .checkout-wizard-step-field__input:focus,
+html.site-aromateka .checkout-delivery-field__input:focus,
+html.site-aromateka .cart-line-info-controls__quantity:focus {
+  border-color: var(--d-blue);
+  outline: 2px solid rgba(69, 99, 229, 0.25);
+  outline-offset: 0;
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar {
+  background: var(--d-tint);
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar.active {
+  background: var(--d-blue);
+}
+
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .checkout-lines-row-info-quantity__step {
+  border-color: var(--d-line);
+  color: var(--d-navy);
+}
+
+html.site-aromateka .cart-line-info-controls__remove,
+html.site-aromateka .checkout-lines-row-info-quantity__remove {
+  border: 0;
+  background: none;
+  color: var(--d-quiet);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-transform: none;
+  text-underline-offset: 3px;
+}
+
+html.site-aromateka .checkout-wizard-step__back {
+  color: var(--d-quiet);
+}
+
+html.site-aromateka .cart-contents-actions__continue {
+  border-color: var(--d-line);
+  color: var(--d-navy);
+}
+
+html.site-aromateka .live-visitors__dot,
+html.site-aromateka .live-checkouts__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50% !important;
+  background: var(--d-blue) !important;
+  animation: q-live 2.4s ease-in-out infinite;
+}
+
+@keyframes q-live {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-aromateka .live-visitors__dot,
+  html.site-aromateka .live-checkouts__dot {
+    animation: none;
+  }
+}
+
+html.site-aromateka .footer-question-form__message,
+html.site-aromateka .footer-question-form-row__phone {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+html.site-aromateka .footer-question-form__message::placeholder,
+html.site-aromateka .footer-question-form-row__phone::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html.site-aromateka .footer-question-form-row__send {
+  align-self: stretch;
+}
+
+html.site-aromateka .site-footer-list-item__link,
+html.site-aromateka .site-footer-column__heading,
+html.site-aromateka .footer-question-text,
+html.site-aromateka .footer-question-text__hint {
+  color: #fbf5fa;
+}
+
+html.site-aromateka .site-footer__copyright {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+html.site-aromateka .game-flight__start,
+html.site-aromateka .cart-button {
+  font-weight: 600;
+}
+
+html.site-aromateka .game-flight__title {
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  color: var(--d-mauve);
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card .product-card-body-important,
+html.site-aromateka .product-card .product-card-body-description {
+  border-color: var(--d-tint);
+}
+
+@media (min-width: 900px) {
+  html.site-aromateka .header-bar .page-container {
+    max-width: 1120px;
+  }
+
+  html.site-aromateka .live-activity .page-container {
+    max-width: 1120px;
+  }
+
+  html.site-aromateka .game-shell {
+    max-width: 560px;
+  }
+}
+
+html.site-aromateka .live-activity {
+  padding: 0;
+}
+
+html.site-aromateka .live-activity-row {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 40px;
+}
+
+html.site-aromateka .live-visitors,
+html.site-aromateka .live-checkouts {
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+html.site-aromateka .live-visitors {
+  flex: none;
+  white-space: nowrap;
+}
+
+html.site-aromateka .live-checkouts {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  width: auto;
+  text-align: right;
+}
+
+html.site-aromateka .live-visitors-text,
+html.site-aromateka .live-checkouts-text {
+  letter-spacing: 0;
+}
+
+html.site-aromateka {
+  --v-header: #ffffff;
+  --v-header-solid: #ffffff;
+  --v-header-soft: #fbf5fa;
+  --v-menu-bg: #ffffff;
+}
+
+html.site-aromateka .header-bar {
+  border-bottom: 0;
+}
+
+html.site-aromateka .header-lead-form__input {
+  border-color: var(--d-line);
+  background: #ffffff;
+}
+
+html.site-aromateka .header-lead-form__input:focus {
+  border-color: var(--d-blue);
+  outline: 2px solid rgba(69, 99, 229, 0.25);
+  outline-offset: 0;
+}
+
+html.site-aromateka .header-lead-form__submit {
+  border-color: var(--d-blue);
+  background: var(--d-blue);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+}
+
+html.site-aromateka {
+  --v-logo: #2637ab;
+}
+
+/* The tint is a border image with an outset: a clip-path here would cut off the message panel that opens below this block. */
+
+html.site-aromateka {
+  --d-accent: #236760;
+  --d-accent-hover: #1b524c;
+  --d-quiet: #566a67;
+  --d-blue: #236760;
+  --d-navy: #236760;
+  --d-mauve: #3d6a70;
+  --d-line: #85a8ae;
+  --d-tint: #98bfba;
+  --v-price: #236760;
+  --v-page: #f6faf9;
+  --cream: #f6faf9;
+  --v-header: #ffffff;
+  --v-header-solid: #ffffff;
+  --v-header-soft: #f6faf9;
+  --v-header-line: #98bfba;
+  --v-header-muted: #3f5653;
+  --v-live-bg: #e4f0ee;
+  --v-live-line: #98bfba;
+  --v-live-text: #3f5653;
+  --v-dark: #236760;
+  --onyx: #236760;
+  --black-gloss: linear-gradient(#236760, #236760);
+  --silk: linear-gradient(#236760, #236760);
+  --v-footer: #236760;
+  --v-cart-bg: #236760;
+  --v-cart-ring: #236760;
+  --v-chip-line: #98bfba;
+  --v-card-line: #98bfba;
+  --v-card-line-strong: #85a8ae;
+  --v-menu-bg: #ffffff;
+  --v-logo: #236760;
+  --v-search-border: 1.5px solid #85a8ae;
+  --v-focus: rgba(35, 103, 96, 0.22);
+  --color-line-strong: #85a8ae;
+  --v-header-line-strong: #85a8ae;
+}
+
+html.site-aromateka .header-bar,
+html.site-aromateka .live-activity {
+  --d-quiet: #3f5653;
+}
+
+html.site-aromateka .game-flight__start {
+  --color-action: #236760;
+  background: #236760;
+}
+
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle[aria-expanded='true'],
+html.site-aromateka .cart-contents-actions__continue {
+  border: 1.5px solid #236760;
+  color: #236760;
+}
+
+html.site-aromateka .product-card-image {
+  box-shadow: 0 0 0 1.5px var(--v-card-line);
+}
+
+html.site-aromateka .bottom-menu-sections-link,
+html.site-aromateka .bottom-menu-sections-link:hover {
+  box-shadow: inset 0 0 0 1.5px var(--v-chip-line);
+}
+
+html.site-aromateka .game-shell {
+  --color-action: #236760;
+  border-width: 1.5px;
+}
+
+html.site-aromateka .game-maze-belt__tile {
+  border-width: 1.5px;
+}
+
+html.site-aromateka .live-activity {
+  border-bottom-width: 1.5px;
+}
+
+html.site-aromateka .bottom-menu {
+  border-top-width: 1.5px;
+}
+
+html.site-aromateka .product-card .product-card-body-important {
+  border-top-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+html.site-aromateka .cart-line {
+  border-bottom-width: 1.5px;
+  border-bottom-color: #98bfba;
+}
+
+html.site-aromateka .product-card-body-volumes__option,
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .cart-line-info-controls__quantity,
+html.site-aromateka .checkout-lines-row-info-quantity__step,
+html.site-aromateka .checkout-wizard-step-field__input,
+html.site-aromateka .checkout-delivery-field__input,
+html.site-aromateka .header-lead-form__input {
+  border-width: 1.5px;
+}
+
+html.site-aromateka .product-card-body-volumes__option[aria-pressed='true'] {
+  border-color: #236760;
+}
+
+html.site-aromateka .cart-modal-dialog__close {
+  border-color: #85a8ae;
+}
+
+html.site-aromateka .checkout-wizard-step-field__input:focus,
+html.site-aromateka .checkout-delivery-field__input:focus,
+html.site-aromateka .cart-line-info-controls__quantity:focus,
+html.site-aromateka .header-lead-form__input:focus {
+  outline-color: rgba(35, 103, 96, 0.25);
+}
+
+html.site-aromateka .game-flight-reel__prize {
+  border-color: #236760;
+}
+
+html.site-aromateka .checkout-delivery-field-suggest,
+html.site-aromateka .checkout-fop,
+html.site-aromateka .checkout-fop-panel-requisite,
+html.site-aromateka .checkout-fop-panel-requisite__copy,
+html.site-aromateka .checkout-fop-panel-shot__clear,
+html.site-aromateka .section-note-filter-panel,
+html.site-aromateka .product-card .product-card-body-description {
+  border-width: 1.5px;
+}
+
+html.site-aromateka .checkout-fop,
+html.site-aromateka .checkout-fop-panel-requisite,
+html.site-aromateka .checkout-fop-panel-requisite__copy,
+html.site-aromateka .checkout-fop-panel-shot__clear {
+  border-color: #85a8ae;
+}
+
+html.site-aromateka .checkout-wizard-step__total {
+  border-top-width: 1.5px;
+}
+
+html.site-aromateka .checkout-premium-set__star {
+  background: #236760;
+  color: #ffffff;
+}
+
+html.site-aromateka .site-footer-list__hours {
+  color: #d6e6e3;
+}
+
+html.site-aromateka {
+  --v-chip-active: #236760;
+}
+
+html.site-aromateka .search-picker-panel {
+  border-width: 1.5px;
+}
+
+html.site-aromateka .search-field:focus-within {
+  border-color: #236760;
+}
+
+html.site-aromateka .prize-line-info__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--d-quiet);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-transform: none;
+  text-underline-offset: 3px;
+}
+
+html.site-aromateka .order-thanks-card {
+  border-color: var(--d-tint);
+}
+
+html.site-aromateka .order-thanks-card__check {
+  background: var(--d-accent);
+  box-shadow: 0 0 0 12px var(--v-live-bg);
+  color: #ffffff;
+}
+
+html.site-aromateka .order-thanks-card__brand {
+  color: var(--d-accent);
+}
+
+html.site-aromateka .order-thanks-card-order {
+  background: var(--v-page);
+  border-color: var(--d-tint);
+}
+
+html.site-aromateka .order-failure {
+  background: var(--color-backdrop);
+}
+
+html.site-aromateka .order-failure-card {
+  border-color: var(--d-tint);
+}
+
+html.site-aromateka .section-note-filter__toggle:hover,
+html.site-aromateka .section-note-filter__toggle.active {
+  background: var(--d-accent-hover);
+  border-color: var(--d-accent-hover);
+}
+
+html.site-aromateka .product-card-body__price,
+html.site-aromateka .cart-line__price,
+html.site-aromateka .prize-line__price,
+html.site-aromateka .cart-contents__sum,
+html.site-aromateka .checkout-lines-row__price,
+html.site-aromateka .checkout-wizard-step-order__total strong,
+html.site-aromateka .checkout-wizard-step__total strong,
+html.site-aromateka .checkout-fop__pay {
+  color: #e5242a;
+}
+
+html.site-aromateka .product-card .product-card-body__description-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin-block: 2px 0;
+  padding: 6px 11px;
+  background: #4ecdc4;
+  font-size: 10.5px;
+  color: #12312e;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle[aria-expanded='true'] {
+  background: #236760;
+  border-color: #236760;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+}
+
+@media (min-width: 1100px) {
+}
+
+@media (max-width: 1099px) {
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+}
+
+html.site-aromateka {
+  --color-in-cart: #e5242a;
+}
+
+html.site-aromateka .product-card-image__in-cart {
+  top: 8px;
+  left: 8px;
+  padding: 5px 9px;
+  font-weight: 600;
+  line-height: 14.5px;
+}
+
+html.site-aromateka .scroll-top-button {
+  justify-content: center;
+  min-width: 126px;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  html.site-aromateka .scroll-top-button {
+    bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 520px) {
+  html.site-aromateka .scroll-top-button {
+    min-width: 77px;
+    padding-inline: 6px;
+  }
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html.site-aromateka {
+  --y: #fac80e;
+  --y-deep: #e0ad00;
+  --y-soft: #fff4bf;
+  --k: #0d0d0d;
+  --quiet: #8a8a8a;
+  --font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --v-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --v-serif: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --onyx: var(--k);
+  --ink: var(--k);
+  --black-gloss: linear-gradient(var(--k), var(--k));
+  --silk: linear-gradient(var(--k), var(--k));
+  --cream: #fff;
+  --color-text: var(--k);
+  --color-accent: var(--k);
+  --color-accent-hover: #333;
+  --color-selected: var(--y);
+  --color-cta: var(--y);
+  --color-secondary: var(--k);
+  --color-secondary-dark: var(--k);
+  --color-premium: var(--k);
+  --color-premium-soft: var(--y-soft);
+  --color-premium-star: var(--y);
+  --color-line: #e6e6e6;
+  --color-line-strong: var(--k);
+  --color-action: var(--y);
+  --color-action-hover: var(--y-deep);
+  --color-action-text: var(--k);
+  --color-action-line: var(--k);
+  --color-button-text: var(--y);
+  --color-send: var(--k);
+  --color-send-text: var(--y);
+  --color-send-line: var(--y);
+  --color-filter: var(--k);
+  --color-filter-text: var(--y);
+  --color-filter-line: var(--y);
+  --color-cart: var(--k);
+  --color-cart-text: var(--y);
+  --color-cart-line: var(--y);
+  --color-in-cart: var(--k);
+  --color-gift-bg: var(--k);
+  --color-gift-accent: var(--y);
+  --color-gift-line: var(--y);
+  --color-inverse-bg: var(--k);
+  --color-inverse-line: rgba(250, 200, 14, 0.4);
+  --color-section-tile-line: var(--y);
+  --color-marker-women: var(--y);
+  --color-marker-men: var(--k);
+  --color-marker-unisex: #9e9e9e;
+  --color-backdrop: rgba(13, 13, 13, 0.6);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --font-size-card-title: 17px;
+  --font-weight-card-title: 800;
+
+  --d-accent: var(--k);
+  --d-accent-hover: #333;
+  --d-quiet: #555;
+  --d-blue: var(--y);
+  --d-navy: var(--k);
+  --d-mauve: var(--k);
+  --d-line: var(--k);
+  --d-tint: var(--y);
+
+  --v-page: #fff;
+  --v-header: #fff;
+  --v-header-solid: #fff;
+  --v-header-soft: var(--y-soft);
+  --v-header-text: var(--k);
+  --v-header-muted: #555;
+  --v-header-line: var(--y);
+  --v-header-line-strong: var(--k);
+  --v-header-accent: var(--k);
+  --v-header-name: var(--k);
+  --v-logo: var(--k);
+  --v-pill-bg: var(--y);
+  --v-pill-border: 3px solid var(--k);
+  --v-pill-text: var(--k);
+  --v-search-bg: #fff;
+  --v-search-border: 3px solid var(--y);
+  --v-search-icon: var(--k);
+  --v-search-text: var(--k);
+  --v-search-placeholder: var(--k);
+  --v-focus: rgba(250, 200, 14, 0.45);
+  --v-live-bg: #fff;
+  --v-live-line: transparent;
+  --v-live-text: var(--k);
+  --v-live-count: var(--k);
+  --v-title-text: var(--k);
+  --v-title-weight: 800;
+  --v-title-spacing: 0.02em;
+  --v-title-band: linear-gradient(var(--y), var(--y));
+  --v-title-line: var(--k);
+  --v-title-accent: transparent;
+  --v-card: #fff;
+  --v-card-line: var(--k);
+  --v-card-line-strong: var(--k);
+  --v-badge-bg: var(--y);
+  --v-badge-text: var(--k);
+  --v-dark: var(--k);
+  --v-dark-text: var(--y);
+  --v-toggle-bg: #fff;
+  --v-toggle-line: var(--y);
+  --v-toggle-text: var(--k);
+  --v-important: var(--k);
+  --v-price: var(--k);
+  --v-price-weight: 800;
+  --v-cta-bg: var(--k);
+  --v-cta-hover: #262626;
+  --v-cta-text: var(--y);
+  --v-menu-bg: #fff;
+  --v-chip-bg: transparent;
+  --v-chip-line: transparent;
+  --v-chip-text: var(--k);
+  --v-chip-active: var(--y);
+  --v-cart-bg: var(--k);
+  --v-cart-ring: var(--y);
+  --v-cart-badge: var(--y);
+  --v-cart-badge-text: var(--k);
+  --v-footer: var(--k);
+  --v-footer-line: rgba(250, 200, 14, 0.5);
+  --v-footer-heading: var(--y);
+  --v-reel-text: var(--y);
+  --v-reel-won: var(--y);
+  --v-reel-won-text: var(--k);
+}
+
+html.site-aromateka body {
+  background: #fff;
+  color: var(--k);
+  font-family: var(--font-body);
+  letter-spacing: -0.025em;
+  word-spacing: 0.02em;
+}
+
+html.site-aromateka h1,
+html.site-aromateka h2,
+html.site-aromateka h3,
+html.site-aromateka strong,
+html.site-aromateka button {
+  font-family: var(--font-body);
+}
+
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle[aria-expanded='true'] {
+  border: 3px solid var(--k);
+  border-radius: 14px !important;
+  background: var(--y);
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .search-picker__toggle[aria-expanded='true'] {
+  background: var(--k);
+  border-color: var(--y);
+  color: var(--y);
+}
+
+html.site-aromateka .header-lead-form__submit {
+  background: var(--k);
+  border-color: var(--y);
+  border-radius: 14px !important;
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .header-bar {
+  --v-header-line: var(--y);
+}
+
+html.site-aromateka .cart-contents-actions__checkout,
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .order-thanks-card__button,
+html.site-aromateka .game-gift-card__to-cart,
+html.site-aromateka .order-failure-card__retry {
+  background: var(--k);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 2px var(--k);
+  color: var(--y);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .product-card .product-card-body__buy:hover,
+html.site-aromateka .cart-contents-actions__checkout:hover,
+html.site-aromateka .checkout-wizard-step__next:hover {
+  background: #262626;
+}
+
+html.site-aromateka .scroll-top-button {
+  background: var(--y);
+  border: 3px solid var(--k);
+  border-radius: 999px !important;
+  box-shadow: none;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .home-page-block__title::before,
+html.site-aromateka .section-page__title::before {
+  border-width: 3px 0;
+  border-style: solid;
+  border-color: var(--k);
+}
+
+html.site-aromateka .home-page-block__title,
+html.site-aromateka .section-page__title {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .game-maze__title,
+html.site-aromateka .game-flight__title {
+  color: var(--k);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+html.site-aromateka .game-maze__hint {
+  color: #333;
+  font-weight: 700;
+}
+
+html.site-aromateka .game-maze__start,
+html.site-aromateka .game-flight__start {
+  background: var(--k);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 2px var(--k);
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .game-wheel-animal__start {
+  border-radius: 6px !important;
+}
+
+html.site-aromateka .game-maze-belt__tile {
+  background: #fff;
+  border: 2.5px solid var(--k);
+  border-radius: 12px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .game-maze-belt__tile.won {
+  background: var(--y);
+}
+
+html.site-aromateka .game-gift-card {
+  border: 3px solid var(--y);
+  border-radius: 18px !important;
+}
+
+html.site-aromateka .game-gift-card__title {
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .game-gift-card__close {
+  background: var(--y);
+  color: var(--k);
+}
+
+html.site-aromateka .cart-modal-dialog {
+  background: #fff;
+  border: 3px solid var(--k);
+  border-radius: 18px 18px 0 0 !important;
+}
+
+html.site-aromateka .cart-modal-dialog__title,
+html.site-aromateka .checkout-wizard-step__title,
+html.site-aromateka .checkout-wizard-step-order__title,
+html.site-aromateka .order-thanks-card__title,
+html.site-aromateka .order-failure-card__title {
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-modal-dialog__close {
+  background: var(--y);
+  border: 2.5px solid var(--k);
+  border-radius: 50% !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-line {
+  border-bottom: 2px solid var(--y);
+}
+
+html.site-aromateka .cart-line__thumb {
+  border-radius: 12px !important;
+}
+
+html.site-aromateka .cart-line-info__name {
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-line-info__sku,
+html.site-aromateka .cart-line-info__volume {
+  color: #555;
+  font-weight: 700;
+}
+
+html.site-aromateka .cart-line__price,
+html.site-aromateka .prize-line__price,
+html.site-aromateka .certificate-line__price,
+html.site-aromateka .checkout-lines-row__price,
+html.site-aromateka .checkout-wizard-step-order__total strong,
+html.site-aromateka .checkout-wizard-step__total strong,
+html.site-aromateka .cart-contents__sum,
+html.site-aromateka .checkout-fop__pay {
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-contents__sum {
+  padding: 2px 12px;
+  background: var(--y);
+  border-radius: 999px !important;
+}
+
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .checkout-lines-row-info-quantity__step,
+html.site-aromateka .cart-line-info-controls__quantity {
+  background: #fff;
+  border: 2px solid var(--k);
+  border-radius: 10px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-line-info-controls__remove,
+html.site-aromateka .checkout-lines-row-info-quantity__remove,
+html.site-aromateka .prize-line-info__remove,
+html.site-aromateka .certificate-line-info__remove {
+  color: var(--k);
+  font-weight: 700;
+}
+
+html.site-aromateka .cart-contents-actions__continue {
+  background: #fff;
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .site-footer {
+  background: var(--k);
+}
+
+html.site-aromateka .site-footer-box {
+  border-color: var(--y);
+}
+
+html.site-aromateka .site-footer-column__heading {
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .site-footer-list-item__link,
+html.site-aromateka .footer-question-text,
+html.site-aromateka .footer-question-text__hint {
+  color: #fff;
+}
+
+html.site-aromateka .site-footer-list__hours,
+html.site-aromateka .site-footer__copyright {
+  color: #d9d9d9;
+}
+
+html.site-aromateka .footer-question-form__message,
+html.site-aromateka .footer-question-form-row__phone {
+  background: #fff;
+  border: 2.5px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--k);
+}
+
+html.site-aromateka .footer-question-form__message::placeholder,
+html.site-aromateka .footer-question-form-row__phone::placeholder {
+  color: #555;
+}
+
+html.site-aromateka .footer-question-form-row__send {
+  background: var(--y);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .home-page-block__title,
+html.site-aromateka .section-page__title {
+  padding: 14px 20px;
+  text-align: center;
+}
+
+html.site-aromateka .game-maze-field__walls {
+  stroke: var(--k);
+}
+
+html.site-aromateka .game-maze-field__ball {
+  fill: var(--y);
+  stroke: var(--k);
+  stroke-width: 2.5;
+  filter: none;
+}
+
+html.site-aromateka .section-note-filter__toggle,
+html.site-aromateka .section-note-filter__toggle:hover,
+html.site-aromateka .section-note-filter__toggle.active {
+  background: var(--k);
+  border: 3px solid var(--y);
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 2px var(--k);
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .section-note-filter-panel {
+  border-color: var(--k);
+  border-radius: 14px !important;
+}
+
+html.site-aromateka .order-thanks-card {
+  background: #fff;
+  border: 3px solid var(--k);
+  border-radius: 18px !important;
+}
+
+html.site-aromateka .order-thanks-card__check {
+  background: var(--y);
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 8px var(--y-soft);
+  color: var(--k);
+}
+
+html.site-aromateka .order-thanks-card__brand {
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .order-thanks-card-order {
+  background: #fff;
+  border: 2px solid var(--y);
+  border-radius: 14px !important;
+}
+
+html.site-aromateka .order-failure-card {
+  border: 3px solid var(--k);
+  border-radius: 18px !important;
+}
+
+html.site-aromateka .order-failure-card__link:not(.viber) {
+  background: var(--k);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .checkout-premium-set__star {
+  background: var(--k);
+  color: var(--y);
+}
+
+html.site-aromateka .checkout-fop,
+html.site-aromateka .checkout-fop-panel,
+html.site-aromateka .checkout-fop-panel-requisite,
+html.site-aromateka .checkout-fop-panel-requisite__copy,
+html.site-aromateka .checkout-fop-panel-shot__clear {
+  background: #fff;
+  border-color: var(--k);
+  border-radius: 12px !important;
+}
+
+html.site-aromateka .checkout-wizard-step-field__input,
+html.site-aromateka .checkout-delivery-field__input,
+html.site-aromateka .header-lead-form__input,
+html.site-aromateka .checkout-delivery-field-suggest {
+  background: #fff;
+  border: 2px solid var(--k);
+  border-radius: 12px !important;
+}
+
+html.site-aromateka .checkout-wizard-step-field__input:focus,
+html.site-aromateka .checkout-delivery-field__input:focus,
+html.site-aromateka .cart-line-info-controls__quantity:focus,
+html.site-aromateka .header-lead-form__input:focus {
+  border-color: var(--k);
+  outline: 3px solid rgba(250, 200, 14, 0.7);
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar {
+  background: #e6e6e6;
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar.active {
+  background: var(--y);
+}
+
+html.site-aromateka .search-picker-panel {
+  border: 3px solid var(--k);
+  border-radius: 14px !important;
+}
+
+html.site-aromateka .live-activity {
+  padding-block: 8px 6px;
+  border-bottom: 0;
+}
+
+html.site-aromateka .live-activity-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  height: auto;
+}
+
+html.site-aromateka .live-visitors,
+html.site-aromateka .live-checkouts {
+  flex: none;
+  width: auto;
+  border: 2px solid var(--k);
+  border-radius: 10px !important;
+  letter-spacing: -0.025em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html.site-aromateka .live-visitors {
+  gap: 9px;
+  min-height: 0;
+  padding: 7px 11px;
+  background: var(--y);
+  color: var(--k);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16.9px;
+}
+
+html.site-aromateka .live-checkouts {
+  gap: 6px;
+  min-height: 0;
+  padding: 5px 9px;
+  background: var(--k);
+  border-color: var(--y);
+  box-shadow: 0 0 0 1.5px var(--k);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13.75px;
+}
+
+html.site-aromateka .live-visitors-text,
+html.site-aromateka .live-checkouts-text {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+html.site-aromateka .live-visitors-text__count {
+  color: var(--k);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+html.site-aromateka .live-checkouts-text__count {
+  color: var(--y);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+html.site-aromateka .live-visitors__dot,
+html.site-aromateka .live-checkouts__dot {
+  width: 9px;
+  height: 9px;
+  animation: none;
+}
+
+html.site-aromateka .live-visitors__dot {
+  background: var(--k) !important;
+}
+
+html.site-aromateka .live-checkouts__dot {
+  background: var(--y) !important;
+}
+
+html.site-aromateka .game-shell,
+html.site-aromateka .product-card {
+  background: #fff;
+  border: 2.5px solid var(--k);
+  border-radius: 14px !important;
+  box-shadow: none;
+}
+
+html.site-aromateka .product-card {
+  overflow: hidden;
+}
+
+html.site-aromateka .product-card-body {
+  padding: 8px 8px 10px;
+}
+
+html.site-aromateka .product-card-image {
+  margin: 0;
+  border-radius: 0 !important;
+  box-shadow: 0 1.5px 0 #e6e6e6;
+}
+
+html.site-aromateka .product-card-image__volume {
+  background: var(--k);
+  border: 0;
+  border-radius: 999px !important;
+  color: var(--y);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card-image__in-cart {
+  background: var(--k);
+  border-radius: 999px !important;
+  color: var(--y);
+}
+
+html.site-aromateka .product-card-image-badges__badge,
+html.site-aromateka .product-card-image__custom {
+  padding: 3px 6px;
+  background: var(--y);
+  border: 0;
+  border-radius: 999px !important;
+  color: var(--k);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+html.site-aromateka .product-card .product-card-body__title {
+  color: var(--k);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card .product-card-body__sku {
+  color: var(--quiet);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card .product-card-body__notes {
+  color: var(--k);
+  font-weight: 400;
+}
+
+html.site-aromateka .product-card .product-card-body__notes::before {
+  content: none;
+}
+
+html.site-aromateka .product-card .product-card-body__price {
+  align-self: center;
+  width: fit-content;
+  padding: 3px 20px;
+  background: var(--y);
+  border-radius: 999px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .product-card .product-card-body__description-toggle {
+  align-self: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 6px 10px;
+  background: #fff;
+  border: 2px solid var(--y);
+  border-radius: 999px !important;
+  box-shadow: none;
+  color: var(--k);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+html.site-aromateka .product-card .product-card-body__description-toggle::after {
+  content: none;
+}
+
+html.site-aromateka .product-card-body-description {
+  background: #fff;
+  border: 1.5px solid var(--y);
+  border-radius: 10px !important;
+}
+
+html.site-aromateka .product-card .product-card-body-important {
+  border-width: 1.5px 0;
+  border-color: var(--y);
+}
+
+html.site-aromateka .product-card .product-card-body-important__title {
+  color: var(--k);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: important;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item {
+  position: relative;
+  padding-left: 21px;
+  color: var(--k);
+  font-size: 10px;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  line-height: 15px;
+  counter-increment: important;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item::before {
+  position: absolute;
+  top: 0.5px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  background: var(--y);
+  border-radius: 50% !important;
+  color: var(--k);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1;
+  content: counter(important) '.';
+}
+
+html.site-aromateka .product-card .product-card-body__ordered {
+  color: var(--k);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card .product-card-body-left {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+html.site-aromateka .product-card .product-card-body-left__label {
+  color: var(--k);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  min-width: 54px;
+  padding: 0 7px;
+  background: var(--y);
+  border: 0;
+  border-radius: 6px !important;
+  color: var(--k);
+  font-weight: 700;
+  text-align: center;
+}
+
+html.site-aromateka .product-card .product-card-body__buy {
+  background: var(--k);
+  border: 2px solid var(--y);
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 1.5px var(--k);
+  color: var(--y);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .product-card .product-card-body__buy:hover {
+  background: #262626;
+}
+
+html.site-aromateka .product-card .product-card-body__buy:focus-visible {
+  outline: 2px solid var(--y);
+  outline-offset: 3px;
+}
+
+html.site-aromateka .bottom-menu {
+  background: #fff;
+  border-top: 1.5px solid var(--y);
+}
+
+html.site-aromateka .search-field {
+  background: #fff;
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1.2px var(--k);
+}
+
+html.site-aromateka .search-field:focus-within {
+  border-color: var(--y);
+  box-shadow:
+    0 0 0 1.2px var(--k),
+    0 0 0 4px rgba(250, 200, 14, 0.45);
+}
+
+html.site-aromateka .search-field__icon {
+  background: var(--k);
+}
+
+html.site-aromateka .search-field__input {
+  color: var(--k);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html.site-aromateka .search-field__input::placeholder {
+  color: var(--k);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  opacity: 1;
+}
+
+html.site-aromateka .search-field__clear {
+  color: var(--k);
+}
+
+html.site-aromateka .bottom-menu-sections-link,
+html.site-aromateka .bottom-menu-sections-link:hover,
+html.site-aromateka .bottom-menu-sections-link:focus-visible {
+  padding-top: 18px;
+  background: transparent;
+  border-radius: 0 !important;
+  box-shadow: none;
+  color: var(--k);
+  font-weight: 700;
+}
+
+html.site-aromateka .bottom-menu-sections-link + .bottom-menu-sections-link {
+  border-left: 1px solid #c4c4c4;
+}
+
+html.site-aromateka .bottom-menu-sections-link::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--k);
+  border-radius: 50% !important;
+  box-shadow: none;
+  content: '' !important;
+}
+
+html.site-aromateka .bottom-menu-sections-link.women::before,
+html.site-aromateka .bottom-menu-sections-link:nth-child(4)::before {
+  background: var(--y);
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(5)::before {
+  background: var(--k);
+}
+
+html.site-aromateka .bottom-menu-sections-link.unisex::before {
+  background: #9e9e9e;
+}
+
+html.site-aromateka .bottom-menu-sections-link.active::after {
+  background: var(--y);
+}
+
+html.site-aromateka .cart-button {
+  background: var(--k);
+  border-radius: 999px !important;
+  box-shadow:
+    0 0 0 2px var(--y),
+    0 0 0 3.2px var(--k);
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .cart-button__badge,
+html.site-aromateka .cart-button__badge.empty {
+  background: var(--y);
+  border-radius: 50% !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .product-card .product-card-body__title {
+  padding: 3px 2px;
+  font-size: 13px;
+  line-height: 16.25px;
+}
+
+html.site-aromateka .product-card .product-card-body__sku {
+  margin: -4px 0 0;
+  font-size: 10.5px;
+  line-height: 12.6px;
+}
+
+html.site-aromateka .product-card .product-card-body__notes {
+  padding: 2px;
+  font-size: 12px;
+  line-height: 15.6px;
+}
+
+html.site-aromateka .product-card .product-card-body__price {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 23.2px;
+}
+
+html.site-aromateka .product-card .product-card-body-important {
+  margin: 12px 0 14px;
+  padding: 12px 0;
+}
+
+html.site-aromateka .product-card .product-card-body-important__title {
+  margin: 0 0 8px;
+  line-height: 19.5px;
+}
+
+html.site-aromateka .product-card .product-card-body__ordered {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 15.6px;
+}
+
+html.site-aromateka .product-card .product-card-body-left {
+  gap: 8px;
+  margin-top: 8px;
+}
+
+html.site-aromateka .product-card .product-card-body-left__label {
+  font-size: 14px;
+  line-height: 20.3px;
+}
+
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  height: 25px;
+  font-size: 12px;
+  line-height: 25px;
+}
+
+html.site-aromateka .product-card .product-card-body__buy {
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+html.site-aromateka .search-field {
+  height: 48px;
+  min-height: 0;
+}
+
+html.site-aromateka .search-field__input,
+html.site-aromateka .search-field__input::placeholder {
+  font-size: 16px;
+}
+
+html.site-aromateka .bottom-menu-sections-link,
+html.site-aromateka .bottom-menu-sections-link:hover {
+  min-height: 72px;
+  font-size: 12.5px;
+  line-height: 14px;
+}
+
+html.site-aromateka .bottom-menu-sections-link__line {
+  font-size: 12.5px;
+  line-height: 14px;
+}
+
+@media (min-width: 1100px) {
+}
+
+@media (max-width: 1099px) {
+}
+
+@media (max-width: 639px) {
+}
+
+html.site-aromateka .live-visitors {
+  order: 2;
+  align-self: flex-end;
+}
+
+@media (min-width: 640px) {
+  html.site-aromateka .live-activity-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item:last-child {
+  margin-top: 8px;
+  padding-left: 0;
+  font-weight: 800;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item:last-child::before {
+  display: none;
+}
+
+html.site-aromateka .product-card-image__volume {
+  right: auto;
+  left: 6px;
+}
+
+html.site-aromateka .product-card-image__discount {
+  right: 6px;
+  left: auto;
+}
+
+html.site-aromateka .product-card-image__in-cart {
+  right: 8px;
+  left: auto;
+}
+
+html.site-aromateka .product-card-image__custom {
+  top: 37px;
+}
+
+html.site-aromateka .product-card-image-badges {
+  flex-direction: row-reverse;
+}
+
+html.site-aromateka .product-card-body-important__title {
+  text-transform: none;
+}
+
+html.site-aromateka .price-filter {
+  --color-accent: var(--k);
+}
+
+html.site-aromateka .price-filter__toggle,
+html.site-aromateka .price-filter__toggle:hover {
+  background: var(--y);
+  border: 3px solid var(--k);
+  border-radius: 14px !important;
+  outline: none;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .price-filter__toggle[aria-expanded='true'] {
+  background: var(--k);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  outline: none;
+  color: var(--y);
+  font-weight: 800;
+}
+
+html.site-aromateka .price-filter-panel {
+  border: 3px solid var(--k);
+  border-radius: 14px !important;
+}
+
+html.site-aromateka .price-filter-panel-fields__input {
+  border-color: var(--k);
+  border-radius: 10px !important;
+}
+
+html.site-aromateka .price-filter-panel__apply {
+  background: var(--y);
+  border: 3px solid var(--k);
+  border-radius: 14px !important;
+  color: var(--k);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1100px) {
+}
+
+html.site-aromateka .certificate-popup-card {
+  border: 3px solid var(--y);
+  border-radius: 18px !important;
+}
+
+html.site-aromateka .certificate-popup-card__text {
+  color: #fff;
+  font-weight: 700;
+}
+
+html.site-aromateka .certificate-popup-card__price {
+  display: inline-block;
+  padding: 0 20px;
+  background: var(--y);
+  border-radius: 999px !important;
+  color: var(--k);
+  font-weight: 800;
+}
+
+html.site-aromateka .certificate-popup-card-actions__yes {
+  background: var(--y);
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 2px var(--k);
+  color: var(--k);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .certificate-popup-card-actions__no {
+  background: transparent;
+  border: 3px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--y);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html.site-aromateka .order-thanks-card__certificate {
+  background: var(--y-soft);
+  border: 2px solid var(--y);
+  border-radius: 14px !important;
+  color: var(--k);
+  animation: aromateka-certificate-blink 1s ease-in-out infinite;
+}
+
+@keyframes aromateka-certificate-blink {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+html.site-aromateka .certificate-line-info__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-transform: none;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1100px) {
+}
+
+/*
+ * Black and white look (client #733871): white page, black buttons with white text, black text, thin black or grey lines, no florals.
+ * This layer comes last, so it wins over every earlier layer of this file at equal specificity.
+ */
+html.site-aromateka {
+  --bw-ink: #0a0a0a;
+  --bw-red: #df1732;
+  --bw-green: #20c267;
+  --bw-muted: #6b6b6b;
+  --bw-line: #d4d4d4;
+  --bw-soft: #f4f4f4;
+  --bw-radius: 4px;
+  --bw-float: 0 10px 24px -14px rgba(0, 0, 0, 0.4);
+
+  --color-bg: #fff;
+  --color-bg-soft: var(--bw-soft);
+  --color-text: var(--bw-ink);
+  --color-text-muted: var(--bw-muted);
+  --color-line: var(--bw-line);
+  --color-line-strong: var(--bw-ink);
+  --color-accent: var(--bw-ink);
+  --color-accent-hover: #000;
+  --color-selected: var(--bw-ink);
+  --color-cta: var(--bw-ink);
+  --color-secondary: var(--bw-ink);
+  --color-secondary-dark: #000;
+  --color-premium: var(--bw-ink);
+  --color-premium-soft: var(--bw-soft);
+  --color-premium-star: var(--bw-ink);
+  --color-backdrop: rgba(0, 0, 0, 0.5);
+  --color-action: var(--bw-ink);
+  --color-action-hover: #2b2b2b;
+  --color-action-text: #fff;
+  --color-action-line: transparent;
+  --color-button-text: #fff;
+  --color-button-line: transparent;
+  --color-send: var(--bw-ink);
+  --color-send-text: #fff;
+  --color-send-line: transparent;
+  --color-filter: var(--bw-ink);
+  --color-filter-text: #fff;
+  --color-filter-line: transparent;
+  --color-cart: var(--bw-ink);
+  --color-cart-text: #fff;
+  --color-cart-line: var(--bw-ink);
+  --color-in-cart: var(--bw-ink);
+  --color-success: var(--bw-ink);
+  --color-viber: var(--bw-ink);
+  --cx-good: var(--bw-ink);
+  --color-gift-bg: #fff;
+  --color-gift-text: var(--bw-ink);
+  --color-gift-muted: var(--bw-muted);
+  --color-gift-accent: var(--bw-ink);
+  --color-gift-line: var(--bw-ink);
+  --color-gift-close: rgba(0, 0, 0, 0.08);
+  --color-inverse-bg: var(--bw-ink);
+  --color-inverse-text: #fff;
+  --color-inverse-muted: #b5b5b5;
+  --color-inverse-line: rgba(255, 255, 255, 0.24);
+  --color-section-tile-line: var(--bw-ink);
+  --color-marker-women: var(--bw-ink);
+  --color-marker-men: #8a8a8a;
+  --color-marker-unisex: #c4c4c4;
+  --gradient-step: var(--bw-ink);
+  --gradient-confirm: var(--bw-ink);
+  --shadow-raised: none;
+  --shadow-docked: none;
+  --shadow-floating: var(--bw-float);
+  --radius: var(--bw-radius);
+  --radius-sm: var(--bw-radius);
+  --radius-lg: 6px;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-serif: var(--font-body);
+  --y: var(--bw-ink);
+  --y-deep: var(--bw-ink);
+  --y-soft: var(--bw-soft);
+  --k: var(--bw-ink);
+  --quiet: var(--bw-muted);
+  --d-line: var(--bw-ink);
+  --v-page: #fff;
+  --v-header: transparent;
+  --v-header-solid: transparent;
+  --v-header-soft: transparent;
+  --v-menu-bg: #fff;
+  --v-card: #fff;
+  --v-card-line: var(--bw-ink);
+  --v-card-line-strong: var(--bw-ink);
+  --v-pill-border: 1px solid var(--bw-ink);
+  --v-search-border: 1px solid var(--bw-ink);
+  --v-chip-line: transparent;
+  --v-footer: transparent;
+  --v-footer-line: var(--bw-line);
+  --v-footer-heading: var(--bw-ink);
+  --silk: linear-gradient(var(--bw-ink), var(--bw-ink));
+}
+
+html.site-aromateka body {
+  background: #fff;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka body::before {
+  content: none;
+}
+
+/* header */
+html.site-aromateka .header-bar,
+html.site-aromateka .live-activity {
+  --color-bg: #fff;
+  --color-bg-soft: var(--bw-soft);
+  --color-text: var(--bw-ink);
+  --color-text-muted: var(--bw-muted);
+  --color-line: var(--bw-line);
+  --color-line-strong: var(--bw-ink);
+  --color-accent: var(--bw-ink);
+  --d-quiet: var(--bw-muted);
+}
+
+html.site-aromateka .header-bar {
+  padding: 18px 0 1px;
+  background: #fff;
+  border-bottom: 1px solid var(--bw-line);
+}
+
+html.site-aromateka .brand-header-bar--actions {
+  padding: 6px 0 30px;
+}
+
+html.site-aromateka .brand-header {
+  display: grid;
+  grid-template-areas: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-image: none;
+}
+
+html.site-aromateka .brand-header__brand {
+  grid-area: auto;
+}
+
+html.site-aromateka .header-brand {
+  max-width: 175px;
+}
+
+html.site-aromateka .header-brand::before,
+html.site-aromateka .header-brand::after {
+  content: none;
+}
+
+html.site-aromateka .header-brand__logo {
+  width: 100%;
+  max-width: 100%;
+  filter: none;
+}
+
+html.site-aromateka .header-brand__since {
+  margin: 1px 0 0;
+  color: var(--bw-ink);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+html.site-aromateka .header-director {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+html.site-aromateka .header-director-copy-anchor {
+  display: contents;
+}
+
+html.site-aromateka .header-director-copy {
+  display: block;
+  width: auto;
+  min-width: 0;
+}
+
+html.site-aromateka .header-director-copy__message,
+html.site-aromateka .header-director-copy__message:hover,
+html.site-aromateka .header-director-copy__message:focus,
+html.site-aromateka .header-director-copy__message[aria-expanded='true'],
+html.site-aromateka .gender-picker__toggle,
+html.site-aromateka .gender-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .price-filter__toggle,
+html.site-aromateka .price-filter__toggle:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 18px;
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  outline: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  animation: none;
+}
+
+html.site-aromateka .header-director-copy__message:hover,
+html.site-aromateka .gender-picker__toggle:hover,
+html.site-aromateka .search-picker__toggle:hover,
+html.site-aromateka .price-filter__toggle:hover {
+  background: #2b2b2b;
+}
+
+html.site-aromateka .header-director-copy__message[aria-expanded='true'],
+html.site-aromateka .gender-picker__toggle[aria-expanded='true'],
+html.site-aromateka .search-picker__toggle[aria-expanded='true'],
+html.site-aromateka .price-filter__toggle[aria-expanded='true'] {
+  background: #fff;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .header-director-copy__message:focus-visible,
+html.site-aromateka .gender-picker__toggle:focus-visible,
+html.site-aromateka .search-picker__toggle:focus-visible,
+html.site-aromateka .price-filter__toggle:focus-visible {
+  outline: 2px solid var(--bw-ink);
+  outline-offset: 2px;
+}
+
+html.site-aromateka .brand-header .header-director-copy__message {
+  min-height: 29px;
+  margin: 6px 10px 0 0;
+  padding: 5px 11px;
+  font-size: 9.2px;
+  letter-spacing: 0.05em;
+}
+
+html.site-aromateka .brand-header__hours {
+  margin: 0;
+  color: var(--bw-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+html.site-aromateka .brand-header-actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+  max-width: 760px;
+  margin: 22px auto 0;
+  scroll-margin-top: 10px;
+}
+
+html.site-aromateka .brand-header-actions .gender-picker__toggle,
+html.site-aromateka .brand-header-actions .search-picker__toggle,
+html.site-aromateka .brand-header-actions .price-filter__toggle {
+  width: 100%;
+  min-height: 47px;
+  padding: 6px 4px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* dropdowns open under the whole row of four buttons */
+html.site-aromateka .brand-header-actions .gender-picker,
+html.site-aromateka .brand-header-actions .search-picker,
+html.site-aromateka .brand-header-actions .price-filter {
+  position: static;
+  display: block;
+}
+
+html.site-aromateka .gender-picker-panel,
+html.site-aromateka .search-picker-panel,
+html.site-aromateka .price-filter-panel,
+html.site-aromateka .header-director-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 51;
+  max-width: none;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: var(--bw-float);
+}
+
+html.site-aromateka .gender-picker-panel {
+  display: grid;
+  gap: 0;
+  padding: 4px;
+}
+
+html.site-aromateka .header-director-panel {
+  right: 0;
+  left: auto;
+  width: min(360px, calc(100vw - 28px));
+  padding: 10px;
+}
+
+html.site-aromateka .gender-picker-panel__item,
+html.site-aromateka .search-picker-panel__item {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid var(--bw-line);
+  border-radius: 0 !important;
+  color: var(--bw-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+}
+
+html.site-aromateka .gender-picker-panel__item:last-child {
+  border-bottom: 0;
+}
+
+html.site-aromateka .gender-picker-panel__item:hover,
+html.site-aromateka .gender-picker-panel__item:focus-visible,
+html.site-aromateka .search-picker-panel__item:hover,
+html.site-aromateka .search-picker-panel__item:focus-visible,
+html.site-aromateka .search-picker-panel__item[aria-pressed='true'] {
+  background: var(--bw-ink);
+  outline: none;
+  color: #fff;
+}
+
+html.site-aromateka .section-note-filter__toggle,
+html.site-aromateka .section-note-filter__toggle:hover {
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  outline: 0;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+html.site-aromateka .section-note-filter__toggle:hover {
+  background: #2b2b2b;
+}
+
+html.site-aromateka .section-note-filter__toggle.active,
+html.site-aromateka .section-note-filter__toggle[aria-expanded='true'] {
+  background: #fff;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .section-note-filter__toggle:focus-visible {
+  outline: 2px solid var(--bw-ink);
+  outline-offset: 2px;
+}
+
+html.site-aromateka .section-note-filter-panel {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: var(--bw-float);
+}
+
+html.site-aromateka .section-note-filter-panel__item {
+  background: #fff;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .section-note-filter-panel__item:hover,
+html.site-aromateka .section-note-filter-panel__item:focus-visible,
+html.site-aromateka .section-note-filter-panel__item[aria-pressed='true'] {
+  background: var(--bw-ink);
+  color: #fff;
+}
+
+html.site-aromateka .price-filter-panel-fields__input,
+html.site-aromateka .header-lead-form__input,
+html.site-aromateka .footer-question-form__message,
+html.site-aromateka .footer-question-form-row__phone {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .price-filter-panel__apply,
+html.site-aromateka .header-lead-form__submit,
+html.site-aromateka .footer-question-form-row__send {
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+html.site-aromateka .price-filter {
+  --color-accent: var(--bw-ink);
+}
+
+html.site-aromateka .price-filter-panel-slider__track {
+  background: var(--bw-line);
+}
+
+html.site-aromateka .price-filter-panel-slider__fill {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .price-filter-panel-slider__thumb::-webkit-slider-thumb,
+html.site-aromateka .price-filter-panel-slider__thumb::-moz-range-thumb {
+  background: #fff;
+  border: 2px solid var(--bw-ink);
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  html.site-aromateka .header-brand {
+    max-width: 320px;
+  }
+
+  html.site-aromateka .header-brand__since {
+    font-size: 12px;
+  }
+
+  html.site-aromateka .brand-header-bar:not(.brand-header-bar--actions) {
+    padding-bottom: 8px;
+  }
+
+  html.site-aromateka .brand-header .header-director-copy__message {
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 20px;
+    font-size: 12px;
+  }
+
+  html.site-aromateka .brand-header-actions .gender-picker__toggle,
+  html.site-aromateka .brand-header-actions .search-picker__toggle,
+  html.site-aromateka .brand-header-actions .price-filter__toggle {
+    min-height: 56px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  html.site-aromateka .brand-header__hours {
+    font-size: 16px;
+  }
+}
+
+/* live counters */
+html.site-aromateka .live-activity {
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid var(--bw-line);
+}
+
+html.site-aromateka .live-visitors,
+html.site-aromateka .live-checkouts {
+  border: 1px solid var(--bw-ink) !important;
+  border-radius: 999px !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.site-aromateka .live-checkouts {
+  background: var(--bw-ink);
+  color: #fff;
+  font-weight: 500;
+}
+
+html.site-aromateka .live-checkouts-text__count {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html.site-aromateka .live-visitors {
+  background: #fff;
+  color: var(--bw-ink);
+  font-weight: 500;
+}
+
+html.site-aromateka .live-visitors-text__count {
+  color: var(--bw-ink);
+  font-weight: 700;
+}
+
+/* an earlier layer of this file stops the dots, and the blink of the shared components cannot be named from here */
+html.site-aromateka .live-visitors__dot,
+html.site-aromateka .live-checkouts__dot {
+  background: var(--bw-green) !important;
+  animation: aromateka-bw-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes aromateka-bw-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-aromateka .live-visitors__dot,
+  html.site-aromateka .live-checkouts__dot {
+    animation: none;
+  }
+}
+
+/* headings */
+html.site-aromateka .home-page-block__title {
+  padding-top: 6px;
+  padding-bottom: 9px;
+}
+
+html.site-aromateka .home-page-block__title,
+html.site-aromateka .section-page__title {
+  padding-inline: 0;
+  color: var(--bw-ink);
+  font-size: clamp(22px, 6.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  -webkit-text-fill-color: var(--bw-ink);
+}
+
+html.site-aromateka .home-page-block__title::before,
+html.site-aromateka .home-page-block__title::after,
+html.site-aromateka .section-page__title::before,
+html.site-aromateka .section-page__title::after {
+  content: none;
+}
+
+/* cards */
+html.site-aromateka .game-shell,
+html.site-aromateka .product-card {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+}
+
+html.site-aromateka .product-card::after {
+  content: none;
+}
+
+html.site-aromateka .product-card .product-card-image__volume,
+html.site-aromateka .product-card .product-card-image-badges__badge,
+html.site-aromateka .product-card .product-card-image__custom,
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+  font-weight: 500;
+}
+
+html.site-aromateka .product-card .product-card-body-left__count,
+html.site-aromateka .product-card .product-card-body-left__count.low {
+  --color-counter: var(--bw-red);
+  border-color: var(--bw-red);
+  color: var(--bw-red);
+}
+
+html.site-aromateka .product-card .product-card-image__in-cart {
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  color: #fff;
+}
+
+html.site-aromateka .product-card .product-card-body__title {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card .product-card-body__sku {
+  color: var(--bw-muted);
+}
+
+html.site-aromateka .product-card .product-card-body__notes,
+html.site-aromateka .product-card .product-card-body-important-list__item,
+html.site-aromateka .product-card .product-card-body__ordered,
+html.site-aromateka .product-card .product-card-body-left__label {
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .product-card .product-card-body__price {
+  background: #fff;
+  border: 1px solid var(--bw-red);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  color: var(--bw-red);
+  font-weight: 700;
+}
+
+html.site-aromateka .product-card .product-card-body__description-toggle,
+html.site-aromateka .product-card-body-description {
+  background: #fff;
+  border: 1px solid var(--bw-line);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+  font-weight: 500;
+}
+
+html.site-aromateka .product-card .product-card-body-important {
+  border-color: var(--bw-line);
+}
+
+html.site-aromateka .product-card .product-card-body-important__title {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card .product-card-body-important-list__item::before {
+  background: var(--bw-ink);
+  color: #fff;
+}
+
+html.site-aromateka .product-card .product-card-body__buy {
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+html.site-aromateka .product-card .product-card-body__buy:hover {
+  background: #2b2b2b;
+}
+
+html.site-aromateka .product-card .product-card-body__buy:focus-visible {
+  outline: 2px solid var(--bw-ink);
+  outline-offset: 2px;
+}
+
+/* bottom menu, search, cart */
+html.site-aromateka .bottom-menu {
+  background: #fff;
+  border-top: 1px solid var(--bw-ink);
+}
+
+html.site-aromateka .search-field {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+}
+
+html.site-aromateka .search-field:focus-within {
+  border-color: var(--bw-ink);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+
+html.site-aromateka .search-field__icon {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .search-field__input,
+html.site-aromateka .search-field__input::placeholder {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .bottom-menu-sections-link + .bottom-menu-sections-link {
+  border-left: 1px solid var(--bw-line);
+}
+
+html.site-aromateka .bottom-menu-sections-link,
+html.site-aromateka .bottom-menu-sections-link:hover,
+html.site-aromateka .bottom-menu-sections-link:focus-visible {
+  color: var(--bw-ink);
+  font-weight: 500;
+}
+
+html.site-aromateka .bottom-menu-sections-link__from {
+  color: var(--bw-muted);
+  font-weight: 500;
+}
+
+html.site-aromateka .bottom-menu-sections-link.women {
+  --dot: var(--bw-ink);
+}
+
+html.site-aromateka .bottom-menu-sections-link.women::before {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .bottom-menu-sections-link.men::before {
+  background: #8a8a8a;
+}
+
+html.site-aromateka .bottom-menu-sections-link.unisex::before {
+  background: #c4c4c4;
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(4)::before {
+  background: #8a8a8a;
+}
+
+html.site-aromateka .bottom-menu-sections-link:nth-child(5)::before {
+  background: #c4c4c4;
+}
+
+html.site-aromateka .bottom-menu-sections-link.active::after {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .cart-button {
+  background: var(--bw-ink);
+  box-shadow: 0 0 0 2px #fff;
+  color: #fff;
+}
+
+html.site-aromateka .cart-button__badge,
+html.site-aromateka .cart-button__badge.empty {
+  background: #fff;
+  color: var(--bw-ink);
+  font-weight: 700;
+}
+
+html.site-aromateka .scroll-top-button {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  color: var(--bw-ink);
+}
+
+/* footer */
+html.site-aromateka .site-footer {
+  background: #fff;
+}
+
+html.site-aromateka .site-footer-box {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+}
+
+html.site-aromateka .site-footer-column__heading {
+  color: var(--bw-ink);
+  font-weight: 700;
+}
+
+html.site-aromateka .site-footer-list-item__link,
+html.site-aromateka .footer-question-text,
+html.site-aromateka .footer-question-text__hint {
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .site-footer-list__hours,
+html.site-aromateka .footer-question-form-row__label,
+html.site-aromateka .footer-question-form__label {
+  color: var(--bw-muted);
+}
+
+html.site-aromateka .site-footer__copyright {
+  width: auto;
+  margin-inline: 0;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-radius: 0 !important;
+  color: var(--bw-muted);
+}
+
+/* cart, checkout, popups */
+html.site-aromateka .cart-modal-dialog {
+  background: #fff;
+  border: 0;
+  border-top: 1px solid var(--bw-ink);
+  border-radius: 6px 6px 0 0 !important;
+  box-shadow: var(--bw-float);
+}
+
+html.site-aromateka .cart-modal-dialog__title,
+html.site-aromateka .checkout-wizard-step__title,
+html.site-aromateka .checkout-wizard-step-order__title,
+html.site-aromateka .order-thanks-card__title,
+html.site-aromateka .order-failure-card__title,
+html.site-aromateka .order-thanks-card__brand,
+html.site-aromateka .cart-line-info__name {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .cart-modal-dialog__close,
+html.site-aromateka .game-modal-card__close,
+html.site-aromateka .game-gift-card__close {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: 50% !important;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .cart-line {
+  border-bottom: 1px solid var(--bw-line);
+}
+
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .checkout-lines-row-info-quantity__step,
+html.site-aromateka .cart-line-info-controls__quantity,
+html.site-aromateka .checkout-wizard-step-field__input,
+html.site-aromateka .checkout-delivery-field__input,
+html.site-aromateka .checkout-delivery-field-suggest,
+html.site-aromateka .header-lead-form__input {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+  font-weight: 500;
+}
+
+html.site-aromateka .cart-line-info-controls__step,
+html.site-aromateka .checkout-lines-row-info-quantity__step {
+  border-radius: 50% !important;
+}
+
+html.site-aromateka .checkout-wizard-step-field__input:focus,
+html.site-aromateka .checkout-delivery-field__input:focus,
+html.site-aromateka .cart-line-info-controls__quantity:focus,
+html.site-aromateka .header-lead-form__input:focus {
+  border-color: var(--bw-ink);
+  outline: 2px solid rgba(0, 0, 0, 0.25);
+}
+
+html.site-aromateka .product-card-body__price,
+html.site-aromateka .cart-line__price,
+html.site-aromateka .prize-line__price,
+html.site-aromateka .cart-contents__sum,
+html.site-aromateka .certificate-line__price,
+html.site-aromateka .checkout-lines-row__price,
+html.site-aromateka .checkout-wizard-step-order__total strong,
+html.site-aromateka .checkout-wizard-step__total strong,
+html.site-aromateka .checkout-fop__pay {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .cart-contents__sum,
+html.site-aromateka .certificate-popup-card__price {
+  background: var(--bw-soft);
+  border: 1px solid var(--bw-ink);
+  color: var(--bw-ink);
+  font-weight: 700;
+}
+
+html.site-aromateka .cart-contents-actions__continue,
+html.site-aromateka .certificate-popup-card-actions__no {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+html.site-aromateka .cart-contents-actions__checkout,
+html.site-aromateka .checkout-wizard-step__next,
+html.site-aromateka .checkout-wizard-step__next.confirm,
+html.site-aromateka .order-thanks-card__button,
+html.site-aromateka .game-gift-card__to-cart,
+html.site-aromateka .order-failure-card__retry,
+html.site-aromateka .order-failure-card__link:not(.viber),
+html.site-aromateka .certificate-popup-card-actions__yes,
+html.site-aromateka .game-maze__start,
+html.site-aromateka .game-flight__start,
+html.site-aromateka .game-wheel-animal__start {
+  --color-action: var(--bw-ink);
+  background: var(--bw-ink);
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+html.site-aromateka .cart-contents-actions__checkout:hover,
+html.site-aromateka .checkout-wizard-step__next:hover {
+  background: #2b2b2b;
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar {
+  background: var(--bw-line);
+}
+
+html.site-aromateka .checkout-wizard-step-progress__bar.active {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .checkout-fop,
+html.site-aromateka .checkout-fop-panel,
+html.site-aromateka .checkout-fop-panel-requisite,
+html.site-aromateka .checkout-fop-panel-requisite__copy,
+html.site-aromateka .checkout-fop-panel-shot__clear,
+html.site-aromateka .checkout-wizard-step-order,
+html.site-aromateka .checkout-premium-set {
+  background: #fff;
+  border-color: var(--bw-line);
+  border-radius: var(--bw-radius) !important;
+}
+
+html.site-aromateka .checkout-premium-set__star {
+  background: var(--bw-ink);
+  color: #fff;
+}
+
+html.site-aromateka .order-thanks-card,
+html.site-aromateka .order-failure-card,
+html.site-aromateka .certificate-popup-card,
+html.site-aromateka .game-gift-card,
+html.site-aromateka .game-modal-card {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: 6px !important;
+  box-shadow: var(--bw-float);
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .order-thanks-card__check {
+  background: var(--bw-ink);
+  box-shadow: 0 0 0 8px var(--bw-soft);
+  color: #fff;
+}
+
+html.site-aromateka .order-thanks-card-order,
+html.site-aromateka .order-thanks-card__certificate {
+  background: #fff;
+  border: 1px solid var(--bw-line);
+  border-radius: var(--bw-radius) !important;
+}
+
+html.site-aromateka .order-thanks-card__certificate {
+  background: var(--bw-soft);
+}
+
+html.site-aromateka .certificate-popup-card__text,
+html.site-aromateka .game-gift-card__title,
+html.site-aromateka .game-modal-card__offer {
+  color: var(--bw-ink);
+  font-weight: 600;
+}
+
+/* game window */
+html.site-aromateka .game-wheel-animal [fill='#0d0d0d'] {
+  fill: var(--bw-ink);
+}
+
+html.site-aromateka .game-wheel-animal [fill='#fac80e'] {
+  fill: #bdbdbd;
+}
+
+html.site-aromateka .game-wheel-animal [fill='#fff4bf'] {
+  fill: var(--bw-soft);
+}
+
+html.site-aromateka .game-wheel-animal [stroke='#0d0d0d'],
+html.site-aromateka .game-wheel-animal [stroke='#fac80e'] {
+  stroke: var(--bw-ink);
+}
+
+html.site-aromateka .game-wheel-animal__title,
+html.site-aromateka .game-wheel-animal__hint,
+html.site-aromateka .game-maze__title,
+html.site-aromateka .game-flight__title,
+html.site-aromateka .game-maze__hint {
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .game-wheel-animal__title,
+html.site-aromateka .game-maze__title,
+html.site-aromateka .game-flight__title {
+  font-weight: 600;
+}
+
+html.site-aromateka {
+  --v-reel-text: #fff;
+  --v-reel-won: #fff;
+  --v-reel-won-text: var(--bw-ink);
+}
+
+html.site-aromateka .game-shell {
+  --color-action: var(--bw-ink);
+  --color-accent: var(--bw-ink);
+}
+
+html.site-aromateka .game-bombs-prizes__item {
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
+}
+
+html.site-aromateka .game-flight-reel__prize {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+html.site-aromateka .game-flight-reel__prize.won {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: none;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .game-flight-sky__windows {
+  fill: #fff;
+}
+
+/* cabinet */
+html.site-aromateka {
+  --cabinet-bg: #fff;
+  --cabinet-top-bg: #fff;
+  --cabinet-top-text: var(--bw-ink);
+  --cabinet-top-muted: var(--bw-muted);
+  --cabinet-plate-bg: #fff;
+  --cabinet-plate-line: var(--bw-line);
+  --cabinet-plate-radius: var(--bw-radius);
+  --cabinet-mark: var(--bw-ink);
+  --cabinet-frame: var(--bw-ink);
+  --cabinet-frame-text: #fff;
+  --cabinet-cta-bg: var(--bw-ink);
+  --cabinet-cta-text: #fff;
+  --cabinet-cta-line: var(--bw-ink);
+  --cabinet-cta-radius: var(--bw-radius);
+  --cabinet-cta-glow: var(--bw-ink);
+  --cabinet-avatar-bg: var(--bw-ink);
+  --cabinet-avatar-text: #fff;
+  --cabinet-brand-font: var(--font-body);
+  --cabinet-brand-color: var(--bw-ink);
+  --cabinet-brand-weight: 700;
+  --cabinet-brand-spacing: 0.14em;
+}
+
+html.site-aromateka .cabinet-view1 {
+  --cb-shadow: none;
+}
+
+html.site-aromateka .cabinet-view1-bar,
+html.site-aromateka .cabinet-view4-top {
+  border-bottom: 1px solid var(--bw-ink);
+  box-shadow: none;
+}
+
+html.site-aromateka .cabinet-view1-bar__close,
+html.site-aromateka .cabinet-view4-bar__close {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .cabinet-view1-card {
+  border: 1px solid var(--bw-ink);
+  border-radius: 6px !important;
+  box-shadow: none;
+}
+
+html.site-aromateka .cabinet-view1-card__input,
+html.site-aromateka .cabinet-code__digit {
+  border: 1px solid var(--bw-ink);
+  border-radius: var(--bw-radius) !important;
+}
+
+html.site-aromateka .cabinet-view1-card__button,
+html.site-aromateka .cabinet-view4-nav__gift {
+  box-shadow: none;
+}
+
+html.site-aromateka .cabinet-view1-card__error {
+  color: var(--error);
+}
+
+html.site-aromateka .cabinet-view4-profile__avatar {
+  box-shadow: none;
+}
+
+html.site-aromateka .cabinet-view4-order-main__status.confirmed::before,
+html.site-aromateka .cabinet-view4-current-head__status.confirmed::before {
+  background: #8a8a8a;
+}
+
+html.site-aromateka .cabinet-view4-order-main__status.shipped::before,
+html.site-aromateka .cabinet-view4-current-head__status.shipped::before {
+  background: #4a4a4a;
+}
+
+html.site-aromateka .cabinet-view4-order-main__status.received::before,
+html.site-aromateka .cabinet-view4-current-head__status.received::before {
+  background: var(--bw-ink);
+}
+
+html.site-aromateka .cabinet-view4-order-main__status.cancelled::before,
+html.site-aromateka .cabinet-view4-current-head__status.cancelled::before {
+  background: #c4c4c4;
+}
+
+html.site-aromateka .cabinet-view4-current__label,
+html.site-aromateka .cabinet-view4-order-main__new,
+html.site-aromateka .cabinet-view4-order-main__more {
+  border-radius: var(--bw-radius) !important;
+}
+
+html.site-aromateka .cart-contents__gate {
+  background: #fff;
+  border: 1px solid var(--bw-ink);
+  color: var(--bw-ink);
+}
+
+html.site-aromateka .order-thanks-card__cabinet {
+  animation: aromateka-bw-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes aromateka-bw-blink {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-aromateka .order-thanks-card__cabinet {
+    animation: none;
+  }
+}
+
+/* emoji icons of the fee rows */
+html.site-aromateka .checkout-wizard-step-fees-row__icon,
+html.site-aromateka .cabinet-extras-row__icon {
+  filter: grayscale(1);
+}

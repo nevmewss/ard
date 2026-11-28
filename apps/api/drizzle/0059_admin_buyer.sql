@@ -1,0 +1,2 @@
+ALTER TABLE "admin_accounts" ADD COLUMN "is_buyer" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "admin_accounts" ADD CONSTRAINT "admin_accounts_buyer_not_owner" CHECK (not ("admin_accounts"."is_buyer" and "admin_accounts"."is_owner"));

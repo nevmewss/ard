@@ -1,0 +1,22 @@
+{
+  "name": "@limans/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "sanitize-html": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/sanitize-html": "catalog:",
+    "maska": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
