@@ -81,6 +81,7 @@ flowchart LR
 | `frensis.shop`              | frensis      | 3112          |
 | `stella-parfum.shop`        | stella       | 3113          |
 | `limans.shop`               | limans       | 3115          |
+| `emilora.shop`              | parfumer-gel | 3116          |
 | `api.limans.shop/gateway`   | шлюз         | 8080          |
 
 У каждого домена сайта `www.` уводит на голый домен.
