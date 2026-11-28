@@ -187,3 +187,22 @@ test('SS-4 a new section is created once, prune removes only products without a 
     .where(and(eq(products.sectionId, world.gel.id), eq(products.isActive, true)))
   expect(left.map(row => row.sku)).toEqual([`${world.prefix}-2`])
 })
+
+test('ST-15 a section with static stock is never hidden and is capped by its own number, not by OpenCart', async () => {
+  const { staticStock } = await import('@limans/domain/stock')
+  const world = await makeWorld()
+  await db
+    .update(siteSettings)
+    .set({ value: [`${world.prefix}-g`] })
+    .where(and(eq(siteSettings.siteId, world.site.id), eq(siteSettings.key, 'description.shortSections')))
+  await db
+    .insert(siteSettings)
+    .values({ key: 'stock.staticSections', siteId: world.site.id, value: [`${world.prefix}-g`] })
+  const res = await app.request('/stock', {
+    headers: { 'X-Site': `${world.prefix}-site`, 'X-Site-Sections': `${world.prefix}-p,${world.prefix}-g` },
+  })
+  const body = (await res.json()) as { hidden: string[]; caps: Record<string, number> }
+  expect(body.hidden).not.toContain(`${world.prefix}-2`)
+  expect(body.caps[`${world.prefix}-2`]).toBe(staticStock(`${world.prefix}-2`))
+  expect(body.caps[`${world.prefix}-1`]).toBeUndefined()
+})

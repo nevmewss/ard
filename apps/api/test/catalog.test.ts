@@ -842,6 +842,7 @@ test('CAT-12 a site takes its own site values, its own eyes range, and the commo
           !k.endsWith('AltSections') &&
           k !== 'description.shortSections' &&
           k !== 'description.composition' &&
+          k !== 'stock.staticSections' &&
           k !== 'pixels.meta' &&
           k !== 'pixels.tiktok' &&
           k !== 'pixels.gtm'

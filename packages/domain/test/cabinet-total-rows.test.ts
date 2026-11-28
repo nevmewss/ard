@@ -107,12 +107,8 @@ test('rule 4: a negative row with an unknown code is fop by the order fop_discou
     row('custom', 'Націнка ФОП 7%', 25),
   ]
 
-  expect(cabinetTotalRows(totals.slice(0, 1), 123.45)).toEqual([
-    { kind: 'fop', title: 'Знижка', amount: -123.45 },
-  ])
-  expect(cabinetTotalRows(totals.slice(1, 2), 0.3)).toEqual([
-    { kind: 'fop', title: 'Знижка', amount: -(0.1 + 0.2) },
-  ])
+  expect(cabinetTotalRows(totals.slice(0, 1), 123.45)).toEqual([{ kind: 'fop', title: 'Знижка', amount: -123.45 }])
+  expect(cabinetTotalRows(totals.slice(1, 2), 0.3)).toEqual([{ kind: 'fop', title: 'Знижка', amount: -(0.1 + 0.2) }])
   expect(cabinetTotalRows(totals.slice(2), 0)).toEqual([
     { kind: 'fop', title: 'Знижка ФОП', amount: -40 },
     { kind: 'fop', title: 'Знижка 7%', amount: -70 },
@@ -124,10 +120,7 @@ test('rule 4: a negative row with an unknown code is fop by the order fop_discou
 })
 
 test('rule 5: anything else is other and keeps its OpenCart title', () => {
-  const totals = [
-    row('custom', 'Комісія за оплату', 50),
-    row('tax', 'Податок', 0),
-  ]
+  const totals = [row('custom', 'Комісія за оплату', 50), row('tax', 'Податок', 0)]
 
   expect(cabinetTotalRows(totals, 0)).toEqual([
     { kind: 'other', title: 'Комісія за оплату', amount: 50 },

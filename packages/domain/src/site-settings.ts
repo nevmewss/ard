@@ -79,6 +79,7 @@ export type SettingKey =
   | 'labels.oilsAltSections'
   | 'description.shortSections'
   | 'description.composition'
+  | 'stock.staticSections'
   | 'labels.menuWomen'
   | 'labels.menuMen'
   | 'labels.menuUnisex'
@@ -373,6 +374,15 @@ export const SETTINGS: readonly SettingDefinition[] = [
     kind: 'composition',
     label: 'Склад товару',
     hint: 'Текст блока "Склад товару" в коротком описании, до 1000 символов. Одинаковый у всех товаров разделов из поля "Короткое описание, разделы". Пустое поле значит, что блока нет.',
+    scope: 'site',
+    optional: true,
+  },
+  {
+    key: 'stock.staticSections',
+    group: 'description',
+    kind: 'sections',
+    label: 'Наличие без опенкарта, разделы',
+    hint: 'В каких разделах наличие не берётся из опенкарта. Каждый товар такого раздела всегда в наличии, а в корзину его можно положить не больше постоянного числа от 20 до 100, своего у каждого товара. Ни одного раздела не выбрано значит, что всё наличие из опенкарта.',
     scope: 'site',
     optional: true,
   },

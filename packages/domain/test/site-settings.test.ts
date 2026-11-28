@@ -80,6 +80,7 @@ function commonSettings(): Record<SettingKey, SettingValue> {
     'labels.oilsAltSections': ['gel250', 'gel30'],
     'description.shortSections': ['gel250', 'gel30'],
     'description.composition': 'Вода, гліцерин',
+    'stock.staticSections': ['gel250', 'gel30'],
     'labels.menuWomen': 'Від 139 грн',
     'labels.menuMen': 'Від 136 грн',
     'labels.menuUnisex': 'Від 137 грн',
@@ -100,13 +101,13 @@ function distinctAddresses(count: number) {
 }
 
 describe('SS-1 registry', () => {
-  test('SS-1 the registry lists exactly forty-nine entries in screen order with group, kind, label, scope and optional', () => {
+  test('SS-1 the registry lists exactly fifty entries in screen order with group, kind, label, scope and optional', () => {
     const withoutHints = SETTINGS.map(setting => {
       const { hint: _hint, ...rest } = setting
       return rest
     })
     const site = { scope: 'site', optional: true } as const
-    expect(withoutHints).toHaveLength(49)
+    expect(withoutHints).toHaveLength(50)
     expect(withoutHints.filter(setting => setting.group === 'pixels').sort((a, b) => (a.key < b.key ? -1 : 1))).toEqual(
       [
         { key: 'pixels.gtm', group: 'pixels', kind: 'gtmContainers', label: 'Google Tag Manager', ...site },
@@ -161,6 +162,13 @@ describe('SS-1 registry', () => {
         ...site,
       },
       { key: 'description.composition', group: 'description', kind: 'composition', label: 'Склад товару', ...site },
+      {
+        key: 'stock.staticSections',
+        group: 'description',
+        kind: 'sections',
+        label: 'Наличие без опенкарта, разделы',
+        ...site,
+      },
       { key: 'labels.custom', group: 'labels', kind: 'label', label: 'Свій текст', scope: 'both' },
       {
         key: 'labels.customSections',
@@ -224,12 +232,12 @@ describe('SS-1 registry', () => {
     ])
   })
 
-  test('SS-1 scope counts are twenty-seven site, eight common and fourteen both', () => {
+  test('SS-1 scope counts are twenty-eight site, eight common and fourteen both', () => {
     const count = (scope: string) => SETTINGS.filter(setting => setting.scope === scope).length
-    expect([count('site'), count('common'), count('both')]).toEqual([27, 8, 14])
+    expect([count('site'), count('common'), count('both')]).toEqual([28, 8, 14])
   })
 
-  test('SS-1 optional is on exactly twenty-four entries, the eight counters, the addresses, the short description pair, the second labels, the five bottom menu prices, the sale timer and the three pixel lists', () => {
+  test('SS-1 optional is on exactly twenty-five entries, the eight counters, the addresses, the short description pair, the second labels, the five bottom menu prices, the sale timer and the three pixel lists', () => {
     const optionalKeys = SETTINGS.filter(setting => setting.optional === true).map(setting => setting.key)
     expect(optionalKeys.filter(key => !PIXEL_KEYS.includes(key as (typeof PIXEL_KEYS)[number]))).toEqual([
       'home.visitors',
@@ -243,6 +251,7 @@ describe('SS-1 registry', () => {
       'contacts.addresses',
       'description.shortSections',
       'description.composition',
+      'stock.staticSections',
       'labels.longevityAlt',
       'labels.longevityAltSections',
       'labels.oilsAlt',
@@ -272,7 +281,7 @@ describe('SS-1 registry', () => {
 
   test('SS-1 no key repeats', () => {
     const keys = SETTINGS.map(setting => setting.key)
-    expect(new Set(keys).size).toBe(49)
+    expect(new Set(keys).size).toBe(50)
   })
 
   test('SS-3 RANGE_MAX is one million', () => {
@@ -318,7 +327,7 @@ describe('SS-2 isSettingKey', () => {
   })
 
   test('SS-2 every registry key is recognised', () => {
-    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(49).fill(true))
+    expect(SETTINGS.map(setting => isSettingKey(setting.key))).toEqual(Array(50).fill(true))
   })
 })
 

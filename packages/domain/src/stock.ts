@@ -133,3 +133,15 @@ export function cartAgainstStock(
 
   return { items: kept, short, gone }
 }
+
+export const STATIC_STOCK_MIN = 20
+export const STATIC_STOCK_MAX = 100
+
+// a stock of its own for a product not tied to OpenCart: the same number for the same SKU every time (ST-15)
+export function staticStock(sku: string): number {
+  let hash = 2166136261
+  for (const char of sku) {
+    hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619) >>> 0
+  }
+  return STATIC_STOCK_MIN + (hash % (STATIC_STOCK_MAX - STATIC_STOCK_MIN + 1))
+}

@@ -28,7 +28,8 @@ JOIN (VALUES
 	('labels.oilsAlt', '"Схожість з оригіналом 95%"'),
 	('labels.oilsAltSections', '["gel250", "gel30"]'),
 	('description.shortSections', '["gel250", "gel30"]'),
-	('description.composition', '""')
+	('description.composition', '""'),
+	('stock.staticSections', '["gel250", "gel30"]')
 ) AS "own" ("key", "value") ON TRUE
 WHERE "sites"."slug" = 'parfumer-gel'
 ON CONFLICT DO NOTHING;--> statement-breakpoint
