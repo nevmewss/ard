@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import directorPortrait from '~/assets/images/director.webp'
-
 const { brand } = useAppConfig()
 </script>
 
@@ -12,15 +10,10 @@ const { brand } = useAppConfig()
         <p class="brand-header-brand__since">Працюємо з 2009 року</p>
       </div>
       <HeaderAddresses class="brand-header__addresses" />
-      <HeaderDirector
-        class="brand-header__director"
-        name="Юлія Сменова"
-        :portrait="directorPortrait"
-      />
+      <HeaderReplace class="brand-header__replace" />
     </div>
-    <p class="brand-header__hours">Час роботи магазину 09:00–21:00</p>
+    <p class="brand-header__shipping">Відправка замовлень кожен день до 18:00</p>
     <div class="brand-header-actions">
-      <HeaderReplace />
       <SearchPicker kind="brand" />
     </div>
   </HeaderBar>
@@ -33,7 +26,7 @@ const { brand } = useAppConfig()
   grid-template-columns: minmax(0, 1fr) minmax(0, 136px);
   grid-template-areas:
     'brand addresses'
-    'director addresses';
+    'replace addresses';
   align-items: start;
   gap: 4px;
 }
@@ -65,24 +58,25 @@ const { brand } = useAppConfig()
   grid-area: addresses;
 }
 
-.brand-header__director {
-  grid-area: director;
-  justify-self: start;
+.brand-header__replace {
+  grid-area: replace;
+  align-self: start;
+  margin-top: 8px;
+  max-width: 240px;
 }
 
-.brand-header__hours {
+.brand-header__shipping {
   margin: 12px 0 0;
-  color: var(--color-text-muted);
-  font-size: 12px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 800;
   text-align: center;
 }
 
 .brand-header-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 10px 12px;
-  max-width: 760px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 240px;
   margin: 14px auto 0;
 }
 
@@ -98,6 +92,18 @@ const { brand } = useAppConfig()
 
   .brand-header-brand__since {
     font-size: 14px;
+  }
+
+  .brand-header__replace {
+    max-width: 320px;
+  }
+
+  .brand-header__shipping {
+    font-size: 16px;
+  }
+
+  .brand-header-actions {
+    max-width: 320px;
   }
 }
 </style>

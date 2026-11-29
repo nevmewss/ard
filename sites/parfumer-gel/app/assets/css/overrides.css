@@ -15,19 +15,6 @@ html.site-parfumer-gel .product-card-body-important {
   color: #333;
 }
 
-html.site-parfumer-gel .header-director-person__portrait {
-  border-color: #000;
-}
-
-html.site-parfumer-gel .header-director-copy__message {
-  border-radius: 0;
-}
-
-html.site-parfumer-gel .header-director-copy__message:not(:focus-visible) {
-  outline: 1px solid #fff;
-  outline-offset: -3px;
-}
-
 html.site-parfumer-gel .header-replace__toggle:not(:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: -4px;
@@ -389,4 +376,14 @@ html.site-parfumer-gel .game-flight-reel__prize.won {
   border-color: #e41237;
   box-shadow: 0 8px 22px rgba(228, 18, 55, 0.28);
   color: #fff;
+}
+
+/* the replace form opens under the whole header: the button sits in the narrow left column, not in a two-column row */
+html.site-parfumer-gel .brand-header .header-replace {
+  position: static;
+}
+
+html.site-parfumer-gel .brand-header .header-replace-panel {
+  top: calc(100% + 6px);
+  width: 100%;
 }
