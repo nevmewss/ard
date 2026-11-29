@@ -50,21 +50,21 @@ html.site-parfumer-gel .product-card-body__description-toggle:focus-visible {
 html.site-parfumer-gel .product-card-body-important-list {
   padding-left: 0;
   list-style: none;
-  counter-reset: important;
 }
 
 html.site-parfumer-gel .product-card-body-important-list__item {
   position: relative;
-  padding-left: 20px;
-  counter-increment: important;
+  padding-left: 16px;
 }
 
+/* a black dot instead of the number: the list has one item */
 html.site-parfumer-gel .product-card-body-important-list__item::before {
   position: absolute;
   top: 0;
-  left: 0;
-  font-weight: 600;
-  content: counter(important) '.';
+  left: 2px;
+  color: #000;
+  font-weight: 900;
+  content: '•';
 }
 
 html.site-parfumer-gel .product-card-body-left__label {
