@@ -401,11 +401,15 @@ html.site-parfumer-gel .product-card-image-badges__badge {
   max-width: calc(100% - 12px);
 }
 
+/* pressed into the very corner and kept small, so it does not cover the bottles of the photo */
 html.site-parfumer-gel .product-card-image-badges__badge:first-child:not(:last-child) {
-  top: 6px;
+  top: 2px;
   bottom: auto;
-  max-width: calc(100% - 70px);
-  padding: 3px 6px;
-  border-radius: 10px;
+  left: 2px;
+  max-width: calc(100% - 66px);
+  padding: 2px 5px;
+  border-radius: 8px;
+  font-size: 9.5px;
+  line-height: 1.05;
   white-space: normal;
 }
