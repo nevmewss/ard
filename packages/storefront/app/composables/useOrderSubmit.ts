@@ -145,6 +145,7 @@ export function useOrderSubmit() {
       })),
       cabinetExtras(totals.value, {
         setTitle: text('cart.setTitle'),
+        sprayLabel: useSiteConfig().cart.sprayLabel,
         prize: prize?.title ?? null,
         certificate: withCertificate,
         fopPercent: rates.value.fopDiscountPercent,

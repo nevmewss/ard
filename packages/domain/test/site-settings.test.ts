@@ -140,8 +140,8 @@ describe('SS-1 registry', () => {
         label: 'Скидка при оплате на ФОП, %',
         scope: 'common',
       },
-      { key: 'cart.setTitle', group: 'cart', kind: 'setTitle', label: 'Название набора', scope: 'common' },
-      { key: 'cart.setText', group: 'cart', kind: 'setText', label: 'Текст набора у галочки', scope: 'common' },
+      { key: 'cart.setTitle', group: 'cart', kind: 'setTitle', label: 'Название набора', scope: 'both' },
+      { key: 'cart.setText', group: 'cart', kind: 'setText', label: 'Текст набора у галочки', scope: 'both' },
       { key: 'cart.fopName', group: 'cart', kind: 'text', label: 'ФОП, получатель', scope: 'both' },
       { key: 'cart.fopIban', group: 'cart', kind: 'iban', label: 'ФОП, IBAN', scope: 'both' },
       { key: 'cart.fopTaxId', group: 'cart', kind: 'taxId', label: 'ФОП, ІПН / ЄДРПОУ', scope: 'both' },
@@ -232,9 +232,9 @@ describe('SS-1 registry', () => {
     ])
   })
 
-  test('SS-1 scope counts are twenty-eight site, eight common and fourteen both', () => {
+  test('SS-1 scope counts are twenty-eight site, six common and sixteen both', () => {
     const count = (scope: string) => SETTINGS.filter(setting => setting.scope === scope).length
-    expect([count('site'), count('common'), count('both')]).toEqual([28, 8, 14])
+    expect([count('site'), count('common'), count('both')]).toEqual([28, 6, 16])
   })
 
   test('SS-1 optional is on exactly twenty-five entries, the eight counters, the addresses, the short description pair, the second labels, the five bottom menu prices, the sale timer and the three pixel lists', () => {
@@ -486,10 +486,23 @@ describe('SS-20 resolveSettings', () => {
   test('SS-20 an own value of a common key does not act, whatever it is', () => {
     const result = resolveSettings(commonSettings(), {
       'cart.bottleFee': 12,
-      'cart.setTitle': 'Свой набор',
+      'contacts.viber': '+38 063 000 00 00',
     })
     expect(result['cart.bottleFee']).toBe(11)
-    expect(result['cart.setTitle']).toBe('Преміальний набір 3-4 пробники 5-10 мл')
+    expect(result['contacts.viber']).toBe(commonSettings()['contacts.viber'])
+  })
+
+  test('SS-20 an own set title and text win, a site without them keeps the common ones', () => {
+    const own = resolveSettings(commonSettings(), {
+      'cart.setTitle': 'Преміальний набір гелів для душу 3-4 флакони по 30 мл',
+      'cart.setText': 'Бажаєте додати парфумерний набір Гелей для душу? 3-4 флакони по 30 мл',
+    })
+    expect(own['cart.setTitle']).toBe('Преміальний набір гелів для душу 3-4 флакони по 30 мл')
+    expect(own['cart.setText']).toBe('Бажаєте додати парфумерний набір Гелей для душу? 3-4 флакони по 30 мл')
+
+    const common = resolveSettings(commonSettings(), {})
+    expect(common['cart.setTitle']).toBe('Преміальний набір 3-4 пробники 5-10 мл')
+    expect(common['cart.setText']).toBe('Бажаєте додати парфумерний набір: 3-4 пробники 5-10 мл?')
   })
 
   test('SS-20 an own value of a both key wins and the other requisites stay common', () => {

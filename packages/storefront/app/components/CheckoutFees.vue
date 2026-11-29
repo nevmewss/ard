@@ -4,6 +4,7 @@ import { formatPrice } from '@limans/domain/price'
 const checkout = useCheckoutStore()
 const { totals, rates } = useCart()
 const { text } = useSettings()
+const { cart } = useSiteConfig()
 </script>
 
 <template>
@@ -43,7 +44,7 @@ const { text } = useSettings()
         💧
       </span>
       <span class="checkout-wizard-step-fees-row__name">
-        Спрей
+        {{ cart.sprayLabel ?? SPRAY_LABEL_FALLBACK }}
         <small v-if="totals.feeUnits">× {{ totals.feeUnits }}</small>
       </span>
       <span aria-hidden="true">—</span>

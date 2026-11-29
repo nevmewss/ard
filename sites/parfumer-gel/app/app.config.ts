@@ -61,6 +61,7 @@ export default defineAppConfig({
   },
   cart: {
     prizeLabel: 'приз з барабана',
+    sprayLabel: 'Дозатор',
   },
   cabinet: {
     gameGroup: 1,

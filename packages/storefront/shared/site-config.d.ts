@@ -35,6 +35,8 @@ declare module '@nuxt/schema' {
     scrollTop?: { label: string; target: string }
     cart: {
       prizeLabel: string
+      // the name of the per-item fee row, "Спрей" when not set
+      sprayLabel?: string
     }
     cabinet: {
       gameGroup: 1 | 2 | 3

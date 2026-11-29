@@ -1639,26 +1639,26 @@ test.each([
   async ({ value }) => {
     const mgr = await makeActor()
     const a = await makeSite()
-    const before = await commonOf('cart.setTitle')
+    const before = await commonOf('contacts.viber')
 
-    const res = await put(mgr.token, [{ key: 'cart.setTitle', site: a.slug, value }])
+    const res = await put(mgr.token, [{ key: 'contacts.viber', site: a.slug, value }])
 
     expect(res.status).toBe(400)
     expect(await res.json()).toEqual({ error: 'invalid_request' })
     expect(await ownRows(a.id)).toEqual(seededRows())
-    expect(await commonOf('cart.setTitle')).toEqual(before)
+    expect(await commonOf('contacts.viber')).toEqual(before)
     expect(await journalOf(mgr.login)).toEqual([])
   }
 )
 
-test('AT-19 a valid common change next to a per-site change of cart.setText writes nothing', async () => {
+test('AT-19 a valid common change next to a per-site change of a common key writes nothing', async () => {
   const mgr = await makeActor()
   const a = await makeSite()
   const before = await commonOf('cart.setTitle')
 
   const res = await put(mgr.token, [
     { key: 'cart.setTitle', site: null, value: 'Інший набір' },
-    { key: 'cart.setText', site: a.slug, value: 'Текст для сайту' },
+    { key: 'contacts.viber', site: a.slug, value: '+38 063 000 00 00' },
   ])
 
   expect(res.status).toBe(400)
@@ -1720,6 +1720,23 @@ test('AT-19 a non-string common value is type', async () => {
     error: 'invalid_settings',
     problems: [{ key: 'cart.setText', site: null, problem: 'type' }],
   })
+})
+
+test('AT-19 a site may have its own set title and text, the common ones stay', async () => {
+  const mgr = await makeActor()
+  const a = await makeSite()
+  const titleBefore = await commonOf('cart.setTitle')
+  const textBefore = await commonOf('cart.setText')
+
+  const after = await saved(mgr.token, [
+    { key: 'cart.setTitle', site: a.slug, value: 'Набір гелів для душу' },
+    { key: 'cart.setText', site: a.slug, value: 'Додати набір гелів?' },
+  ])
+
+  expect(entryOf(after, 'cart.setTitle').sites).toEqual({ [a.slug]: 'Набір гелів для душу' })
+  expect(entryOf(after, 'cart.setText').sites).toEqual({ [a.slug]: 'Додати набір гелів?' })
+  expect(await commonOf('cart.setTitle')).toEqual(titleBefore)
+  expect(await commonOf('cart.setText')).toEqual(textBefore)
 })
 
 // AT-20, AT-21

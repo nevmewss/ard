@@ -52,6 +52,7 @@ export type CabinetConfirmScreen = 'loading' | 'order' | 'confirmed' | 'already'
 
 type ExtrasOptions = {
   setTitle: string
+  sprayLabel?: string
   prize: string | null
   certificate: boolean
   fopPercent: number
@@ -80,6 +81,9 @@ const STATUS_CLASSES: Record<StatusGroup, CabinetStatus> = {
 }
 
 const SET_TITLE_FALLBACK = 'Преміальний набір'
+
+// the fee row a site may name otherwise: EMILORA sells gels with a pump, not a spray
+export const SPRAY_LABEL_FALLBACK = 'Спрей'
 
 const TOTAL_LABELS: Record<Exclude<CabinetTotalKind, 'set' | 'other'>, string> = {
   bottle: 'Флакон',
@@ -294,7 +298,7 @@ export function formatDate(date: Date, timeZone?: string): string {
 export function cabinetExtras(total: OrderTotal, options: ExtrasOptions): CabinetExtra[] {
   const extras: CabinetExtra[] = [
     { kind: 'bottle', label: 'Флакон', count: total.feeUnits, amount: total.bottle },
-    { kind: 'spray', label: 'Спрей', count: total.feeUnits, amount: total.spray },
+    { kind: 'spray', label: options.sprayLabel ?? SPRAY_LABEL_FALLBACK, count: total.feeUnits, amount: total.spray },
     { kind: 'packing', label: 'Пакування', count: null, amount: total.packing },
   ]
   if (total.premiumSet > 0) {
@@ -406,7 +410,7 @@ async function refreshFreshStatus() {
   }
 }
 
-type SiteFees = { setTitle: string; bottleFee: number; sprayFee: number }
+type SiteFees = { setTitle: string; sprayLabel: string; bottleFee: number; sprayFee: number }
 
 // the fee row is the gateway's units x fee, while the lines may have been changed by the manager since
 function feeCount(amount: number, fee: number): number | null {
@@ -418,7 +422,14 @@ function mapExtras(order: ServerOrder, site: SiteFees): CabinetExtra[] {
   const goods = order.lines.reduce((sum, line) => sum + line.price * line.quantity, 0)
   if (order.totals.length > 0) {
     const extras = order.totals.map((row): CabinetExtra => {
-      const label = row.kind === 'set' ? site.setTitle : row.kind === 'other' ? row.title : TOTAL_LABELS[row.kind]
+      const label =
+        row.kind === 'set'
+          ? site.setTitle
+          : row.kind === 'other'
+            ? row.title
+            : row.kind === 'spray'
+              ? site.sprayLabel
+              : TOTAL_LABELS[row.kind]
       const count =
         row.kind === 'bottle'
           ? feeCount(row.amount, site.bottleFee)
@@ -685,6 +696,7 @@ export function useCabinetData() {
   const { text, number } = useSettings()
   const siteFees: SiteFees = {
     setTitle: text('cart.setTitle') || SET_TITLE_FALLBACK,
+    sprayLabel: useSiteConfig().cart.sprayLabel ?? SPRAY_LABEL_FALLBACK,
     bottleFee: number('cart.bottleFee') ?? 0,
     sprayFee: number('cart.sprayFee') ?? 0,
   }
@@ -748,6 +760,7 @@ export function useCabinetConfirmation(token: string) {
   const { text, number } = useSettings()
   const siteFees: SiteFees = {
     setTitle: text('cart.setTitle') || SET_TITLE_FALLBACK,
+    sprayLabel: useSiteConfig().cart.sprayLabel ?? SPRAY_LABEL_FALLBACK,
     bottleFee: number('cart.bottleFee') ?? 0,
     sprayFee: number('cart.sprayFee') ?? 0,
   }

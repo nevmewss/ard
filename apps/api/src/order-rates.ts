@@ -31,7 +31,8 @@ export async function orderRates(siteId: number): Promise<{ rates: OrderRates; p
     return found
   }
 
-  const title = value('cart.setTitle', 'common')
+  // the site's own title wins: EMILORA sells a set of gels, the other sites a set of perfume samples
+  const title = value('cart.setTitle', 'site') ?? value('cart.setTitle', 'common')
   if (typeof title !== 'string') {
     throw new Error('Setting cart.setTitle is missing')
   }
