@@ -2212,11 +2212,11 @@ check('нет токена партнёра при включённом руби
   assert(script.logs.error.length > 0, 'молчать тут нельзя, рубильник включён а отправить нечем');
 });
 
-check('GF-8 doGet отдаёт версию 52 - заказ без следа рекламы с PRYAMO', () => {
+check('GF-8 doGet отдаёт версию 53 - заказ без следа рекламы с PRYAMO', () => {
   const script = loadScript({ properties: PARTNER });
   const ответ = JSON.parse(script.sandbox.doGet().getContent());
 
-  assertEqual(ответ.version, 52, 'версия поднимается тем же коммитом, что и правка');
+  assertEqual(ответ.version, 53, 'версия поднимается тем же коммитом, что и правка');
 });
 
 /* ------------------------------------------------------------------ */

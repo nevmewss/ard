@@ -371,3 +371,41 @@ html.site-parfumer-gel .brand-header .header-replace-panel {
   top: calc(100% + 6px);
   width: 100%;
 }
+
+/* the app strip is black, its button white so it stands out on it */
+html.site-parfumer-gel .pwa-install-bar {
+  background: #0c0c0c;
+  color: #fff;
+}
+
+html.site-parfumer-gel .pwa-install-bar__logo {
+  padding: 0;
+  border: 1px solid #fff;
+}
+
+html.site-parfumer-gel .pwa-install-bar__press {
+  background: #fff;
+  border-color: #fff;
+  color: #0c0c0c;
+}
+
+/* gels: "Стійкість після душу" in the top left corner of the photo, the similarity line stays at the bottom */
+html.site-parfumer-gel .product-card-image-badges {
+  position: static;
+}
+
+html.site-parfumer-gel .product-card-image-badges__badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+}
+
+html.site-parfumer-gel .product-card-image-badges__badge:first-child:not(:last-child) {
+  top: 6px;
+  bottom: auto;
+  max-width: calc(100% - 70px);
+  padding: 3px 6px;
+  border-radius: 10px;
+  white-space: normal;
+}

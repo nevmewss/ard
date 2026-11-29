@@ -233,7 +233,7 @@ var PROJECTS = [
   {
     name: 'PARFUMER-GEL',
     counter: 'PARFUMER_GEL_ORDER_NUMBER',
-    source: 'Parfumer-Gel',
+    source: 'EMILORA',
     hosts: ['emilora.shop'],
     aliases: ['PARFUMER-GEL', 'PARFUMER GEL', 'EMILORA']
   }
@@ -424,12 +424,13 @@ function isTestLead_(data) {
        строкой "📝 Повідомлення" в нашу группу, в `enquiry:` группы клиента под
        темой и в OpenCart темой "Заміна аромату: <текст>" - у адреса сообщений
        своего поля для текста нет. Без текста всё как в 50.
-  52 - проект PARFUMER-GEL, копия parfumer под гели для душа (28.11). */
+  52 - проект PARFUMER-GEL, копия parfumer под гели для душа (28.11).
+  53 - источник заказов PARFUMER-GEL в OpenCart - "EMILORA" (клиент 29.11). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 52
+    version: 53
   });
 }
 

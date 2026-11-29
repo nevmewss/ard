@@ -413,7 +413,7 @@ async function httpChecks() {
   await check('С1 GET отдаёт версию шлюза', async function () {
     const res = await request(port, 'GET', '/');
     assert.strictEqual(res.code, 200);
-    assert.strictEqual(JSON.parse(res.body).version, 52);
+    assert.strictEqual(JSON.parse(res.body).version, 53);
   });
 
   await check('С2 заголовок CORS есть: без него витрина не прочитает ответ', async function () {
@@ -456,7 +456,7 @@ async function httpChecks() {
 
     assert.strictEqual(res.code, 200);
     assert.strictEqual(answer.ok, true);
-    assert.strictEqual(answer.version, 52);
+    assert.strictEqual(answer.version, 53);
     assert.strictEqual(answer.database, true);
   });
 

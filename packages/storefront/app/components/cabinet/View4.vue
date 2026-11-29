@@ -61,7 +61,9 @@ function toggle(number: string) {
           >
             {{ state.me.name }}
           </p>
-          <p class="cabinet-view4-profile-who__phone">{{ state.authed ? formatPhone(state.phone) : 'Гість' }}</p>
+          <p class="cabinet-view4-profile-who__phone">
+            {{ state.authed ? formatPhone(state.phone) : state.buyer?.name || 'Гість' }}
+          </p>
           <p
             v-if="!state.authed"
             class="cabinet-view4-profile-who__name"
