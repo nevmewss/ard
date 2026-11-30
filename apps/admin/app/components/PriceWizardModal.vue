@@ -6,7 +6,9 @@ import { wizardPlan, type ShiftAction, type WizardNote, type WizardRow } from '@
 
 export type WizardApply = { edits: ListEdit[]; note: WizardNote; count: number; siteCount: number }
 
-type ProductGroup = 'selected' | 'all100' | 'all10' | 'all5' | 'women' | 'men' | 'unisex'
+type FixedGroup = 'all100' | 'all10' | 'all5' | 'women' | 'men' | 'unisex'
+// every other category (gels, 35 ml, sets, a new one from the Sections page) is a group of its own
+type ProductGroup = 'selected' | FixedGroup | `section:${string}`
 
 const props = defineProps<{
   products: AdminProductRow[]
@@ -23,7 +25,7 @@ const emit = defineEmits<{ apply: [payload: WizardApply]; change: [] }>()
 
 const isNarrow = useIsNarrow()
 
-const groupSections: Record<Exclude<ProductGroup, 'selected'>, string[]> = {
+const groupSections: Record<FixedGroup, string[]> = {
   all100: ['women', 'men', 'unisex'],
   all10: ['mini10'],
   all5: ['mini'],
@@ -32,7 +34,7 @@ const groupSections: Record<Exclude<ProductGroup, 'selected'>, string[]> = {
   unisex: ['unisex'],
 }
 
-const groupLabels: Record<Exclude<ProductGroup, 'selected'>, string> = {
+const groupLabels: Record<FixedGroup, string> = {
   all100: 'Все 100 мл',
   women: 'Жіночі 100 мл',
   men: 'Чоловічі 100 мл',
@@ -91,11 +93,31 @@ function toggleSite(slug: string, checked: boolean | 'indeterminate') {
     .filter(item => (item === slug ? checked === true : checkedSites.value.includes(item)))
 }
 
+const fixedSections = new Set(Object.values(groupSections).flat())
+const otherSections = computed(() =>
+  Object.keys(props.sectionTitles).filter(
+    slug => !fixedSections.has(slug) && props.products.some(product => product.section === slug)
+  )
+)
+
+function groupLabel(value: Exclude<ProductGroup, 'selected'>) {
+  if (value.startsWith('section:')) {
+    const slug = value.slice('section:'.length)
+    return props.sectionTitles[slug] ?? slug
+  }
+  return groupLabels[value as FixedGroup]
+}
+
+function groupSlugs(value: Exclude<ProductGroup, 'selected'>) {
+  return value.startsWith('section:') ? [value.slice('section:'.length)] : groupSections[value as FixedGroup]
+}
+
 const groupItems = computed(() => [
   ...(props.selectedSkus.length
     ? [{ label: `Выбранные в списке (${props.selectedSkus.length})`, value: 'selected' }]
     : []),
   ...Object.entries(groupLabels).map(([value, label]) => ({ label, value })),
+  ...otherSections.value.map(slug => ({ label: groupLabel(`section:${slug}`), value: `section:${slug}` })),
 ])
 
 const isPercent = computed(() => action.value === 'minusPercent' || action.value === 'plusPercent')
@@ -115,7 +137,7 @@ const targetProducts = computed(() => {
     const skus = new Set(props.selectedSkus)
     return props.products.filter(product => skus.has(product.sku))
   }
-  const sections = groupSections[group.value]
+  const sections = groupSlugs(group.value)
   return props.products.filter(product => sections.includes(product.section))
 })
 
@@ -201,7 +223,7 @@ function apply() {
     note: {
       action: action.value,
       amount: amount.value,
-      group: group.value === 'selected' ? 'выбранные' : groupLabels[group.value].toLowerCase(),
+      group: group.value === 'selected' ? 'выбранные' : groupLabel(group.value).toLowerCase(),
       undo: false,
     },
   })
