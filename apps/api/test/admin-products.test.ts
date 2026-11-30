@@ -229,7 +229,12 @@ test('AP-2 a product with only a site image shows that image', async () => {
 test('AP-2 a product with own images on two sites shows the image of the site with the lower id', async () => {
   const one = await makeSite()
   const two = await makeSite()
-  const product = await makeProduct({ rows: [{ site: one, price: 100 }, { site: two, price: 100 }] })
+  const product = await makeProduct({
+    rows: [
+      { site: one, price: 100 },
+      { site: two, price: 100 },
+    ],
+  })
   const first = `first-${uid()}.jpg`
   await addImage(product.id, two.id, `second-${uid()}.jpg`)
   await addImage(product.id, one.id, first)
