@@ -45,6 +45,8 @@ declare module '@nuxt/schema' {
     card: {
       description: { showLabel: string; hideLabel: string }
       important?: { title: string; items: string[] }
+      // own blocks of some sections in place of `important` (EMILORA: gels have their own, perfumes the common one); the first block listing the section wins
+      importantSections?: { sections: string[]; title: string; items: string[] }[]
       left: { label: string }
       ordered: { label: string }
       buy: { label: string }

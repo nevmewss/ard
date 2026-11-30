@@ -48,6 +48,11 @@ const isInCart = computed(() => cart.items.some(item => item.sku === shown.value
 const isDescriptionOpen = ref(false)
 // a set is not one perfume, so the perfume claims (longevity, oils, similarity to the original) and the fake sold / left counters do not apply
 const isSet = computed(() => shown.value.section === FEE_FREE_SECTION)
+// a section may have its own block (EMILORA gels), every other section shows the common one
+const sectionImportant = computed(() =>
+  card.importantSections?.find(block => block.sections.includes(shown.value.section))
+)
+const important = computed(() => sectionImportant.value ?? card.important)
 const customLabel = computed(() =>
   cardLabelText(text('labels.custom'), list('labels.customSections'), shown.value.section)
 )
@@ -202,13 +207,14 @@ function buy() {
       />
       <!-- eslint-enable vue/no-v-html -->
       <div
-        v-if="card.important && !ticker && !isSet"
+        v-if="important && !ticker && !isSet"
         class="product-card-body-important"
+        :class="{ sectioned: sectionImportant }"
       >
-        <p class="product-card-body-important__title">{{ card.important.title }}</p>
+        <p class="product-card-body-important__title">{{ important.title }}</p>
         <ol class="product-card-body-important-list">
           <li
-            v-for="item in card.important.items"
+            v-for="item in important.items"
             :key="item"
             class="product-card-body-important-list__item"
           >
