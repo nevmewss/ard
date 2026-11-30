@@ -3,7 +3,7 @@ import { applyListEdits, listEditJournal, type ListEdit } from '@limans/domain/a
 import { cardPriceProblems, type CardPriceProblem } from '@limans/domain/admin-price'
 import { wizardAction, type WizardNote } from '@limans/domain/admin-price-wizard'
 import { volumeFromSku } from '@limans/domain/volume'
-import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
+import { and, asc, eq, inArray } from 'drizzle-orm'
 import { db, type Tx } from '../db/client.ts'
 import { brands, images, products, sections, siteProducts, sites } from '../db/schema.ts'
 import { writeJournal } from './journal.ts'
@@ -41,9 +41,10 @@ export async function listProductRows(executor: Executor, skus?: string[]): Prom
           .where(skus ? inArray(siteProducts.productId, ids) : undefined)
           .orderBy(asc(sites.id)),
         executor
-          .select({ productId: images.productId, path: images.path })
+          .select({ productId: images.productId, siteId: images.siteId, path: images.path })
           .from(images)
-          .where(and(isNull(images.siteId), skus ? inArray(images.productId, ids) : undefined)),
+          .where(skus ? inArray(images.productId, ids) : undefined)
+          .orderBy(asc(images.siteId)),
       ])
     : [[], []]
 
@@ -54,7 +55,14 @@ export async function listProductRows(executor: Executor, skus?: string[]): Prom
       { ...site, ...(inTicker ? { inTicker: true as const } : {}) },
     ])
   }
-  const imageOf = new Map(imageRows.map(image => [image.productId, image.path]))
+  // the common photo wins; a product photographed only for sites (EMILORA gels) shows the photo of the first such site
+  const imageOf = new Map<number, string>()
+  for (const image of imageRows) {
+    const current = imageOf.get(image.productId)
+    if (current === undefined || image.siteId === null) {
+      imageOf.set(image.productId, image.path)
+    }
+  }
 
   return productRows.map(({ id, ...product }) => {
     const image = imageOf.get(id)

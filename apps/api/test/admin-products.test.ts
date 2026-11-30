@@ -215,10 +215,33 @@ test('AP-2 the volume comes from the article', async () => {
   expect(row.volumeMl).toBe(10)
 })
 
-test('AP-2 a product with only a site image has image null', async () => {
+test('AP-2 a product with only a site image shows that image', async () => {
   const site = await makeSite()
   const product = await makeProduct({ rows: [{ site, price: 100 }] })
-  await addImage(product.id, site.id, `ap3-${uid()}.jpg`)
+  const own = `ap3-${uid()}.jpg`
+  await addImage(product.id, site.id, own)
+
+  const row = rowOf(await listing(), product.sku)
+
+  expect(row.image).toBe(`/images/360/${own}`)
+})
+
+test('AP-2 a product with own images on two sites shows the image of the site with the lower id', async () => {
+  const one = await makeSite()
+  const two = await makeSite()
+  const product = await makeProduct({ rows: [{ site: one, price: 100 }, { site: two, price: 100 }] })
+  const first = `first-${uid()}.jpg`
+  await addImage(product.id, two.id, `second-${uid()}.jpg`)
+  await addImage(product.id, one.id, first)
+
+  const row = rowOf(await listing(), product.sku)
+
+  expect(row.image).toBe(`/images/360/${first}`)
+})
+
+test('AP-2 a product without any image has image null', async () => {
+  const site = await makeSite()
+  const product = await makeProduct({ rows: [{ site, price: 100 }] })
 
   const row = rowOf(await listing(), product.sku)
 
