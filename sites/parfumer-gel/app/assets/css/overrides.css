@@ -57,7 +57,20 @@ html.site-parfumer-gel .product-card-body-important-list__item {
   padding-left: 16px;
 }
 
-/* a black dot instead of the number: the list has one item */
+html.site-parfumer-gel .product-card-body-important__title {
+  text-align: center;
+}
+
+/* the gel's properties after the guarantee: bold and close together */
+html.site-parfumer-gel .product-card-body-important-list__item:nth-child(n + 2) {
+  font-weight: 700;
+}
+
+html.site-parfumer-gel .product-card-body-important-list__item:nth-child(n + 3) {
+  margin-top: 2px;
+}
+
+/* a black dot instead of the number */
 html.site-parfumer-gel .product-card-body-important-list__item::before {
   position: absolute;
   top: 0;
