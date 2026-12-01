@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import logo from '~/assets/images/logo.png'
+
 const { brand } = useAppConfig()
 </script>
 
@@ -6,7 +8,13 @@ const { brand } = useAppConfig()
   <HeaderBar>
     <div class="brand-header">
       <div class="brand-header-brand">
-        <p class="brand-header-brand__logo">{{ brand.name }}</p>
+        <img
+          class="brand-header-brand__logo"
+          :src="logo"
+          width="900"
+          height="132"
+          :alt="brand.name"
+        />
         <p class="brand-header-brand__since">Працюємо з 2009 року</p>
       </div>
       <HeaderAddresses class="brand-header__addresses" />
@@ -38,13 +46,9 @@ const { brand } = useAppConfig()
 }
 
 .brand-header-brand__logo {
-  margin: 0;
-  color: #000;
-  font-size: min(35.1px, 13cqi);
-  font-weight: 900;
-  line-height: 1.05;
-  white-space: nowrap;
-  -webkit-text-stroke: 0.025em currentColor;
+  display: block;
+  width: min(190px, 100%);
+  height: auto;
 }
 
 .brand-header-brand__since {
@@ -87,7 +91,7 @@ const { brand } = useAppConfig()
   }
 
   .brand-header-brand__logo {
-    font-size: min(54.6px, 13cqi);
+    width: min(300px, 100%);
   }
 
   .brand-header-brand__since {
