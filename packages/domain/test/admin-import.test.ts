@@ -1535,8 +1535,8 @@ test('GEL-4 a new G row lands in the gel section of its volume with a gel title,
 
   expect(plan.errors).toEqual([])
   expect(plan.creates.map(create => [create.sku, create.after.section, create.after.title])).toEqual([
-    ['G144', 'gel250', "Гель для душу №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл"],
-    ['G0144', 'gel30', 'Гель для душу №0144 Жіночий 30 мл'],
+    ['G144', 'gel250', "Шампунь, Гель для душу 2в1 №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл"],
+    ['G0144', 'gel30', 'Шампунь, Гель для душу 2в1 №0144 Жіночий 30 мл'],
   ])
 })
 

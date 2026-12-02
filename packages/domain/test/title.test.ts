@@ -132,6 +132,28 @@ test.each([
   expect(displayTitleWithoutKind(catalogTitle)).toBe(expected)
 })
 
+test.each([
+  {
+    name: 'DT-10 the number after the 2-in-1 kind goes away and the kind stays',
+    catalogTitle: "Шампунь, Гель для душу 2в1 №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл",
+    expected: "Шампунь, Гель для душу 2в1 Eclat d'Arpège Жіночі 250 мл",
+  },
+  {
+    name: 'DT-10 a 30 ml 2-in-1 gel keeps its volume',
+    catalogTitle: "Шампунь, Гель для душу 2в1 № 0144 (аромат схожий на Eclat d'Arpège) Жіночий 30 мл",
+    expected: "Шампунь, Гель для душу 2в1 Eclat d'Arpège Жіночий 30 мл",
+  },
+])('$name', ({ catalogTitle, expected }) => {
+  expect(displayTitle(catalogTitle)).toBe(expected)
+  expect(displayTitleWithoutKind(catalogTitle)).toBe(expected)
+})
+
+test('DT-10 the number goes back after the 2-in-1 kind', () => {
+  expect(
+    displayTitleWithNumber("Шампунь, Гель для душу 2в1 №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл")
+  ).toBe("Шампунь, Гель для душу 2в1 №144 Eclat d'Arpège Жіночі 250 мл")
+})
+
 test('DT-10 the number goes back after Гель для душу', () => {
   expect(displayTitleWithNumber("Гель для душу №144 (аромат схожий на Eclat d'Arpège) Жіночі 250 мл")).toBe(
     "Гель для душу №144 Eclat d'Arpège Жіночі 250 мл"

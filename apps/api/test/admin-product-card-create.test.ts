@@ -379,10 +379,10 @@ test('GEL-4 a product with a gel SKU lands in the gel section of its volume with
   expect(small.status).toBe(201)
   expect(((await big.json()) as Response).product).toMatchObject({
     section: 'gel250',
-    title: 'Гель для душу Lost Cherry Унісекс 250 мл',
+    title: 'Шампунь, Гель для душу 2в1 Lost Cherry Унісекс 250 мл',
   })
   expect(((await small.json()) as Response).product).toMatchObject({
     section: 'gel30',
-    title: 'Гель для душу Lost Cherry Унісекс 30 мл',
+    title: 'Шампунь, Гель для душу 2в1 Lost Cherry Унісекс 30 мл',
   })
 })
