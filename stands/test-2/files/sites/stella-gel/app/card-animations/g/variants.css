@@ -1,5 +1,5 @@
 /* Run g: shower gel photo animations. The layer sits over the badges of the photo, keyframes move transforms,
-   opacity and the dash of the gel streams. */
+   opacity and the dash of the gel lines. */
 
 .anim-g-area {
   -webkit-tap-highlight-color: transparent;
@@ -20,7 +20,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 1px 1.5px rgba(150, 105, 0, 0.35));
+  filter: drop-shadow(0 1px 1px rgba(120, 85, 0, 0.3));
 }
 
 .anim-g-svg * {
@@ -33,33 +33,22 @@
 }
 
 .anim-g-gel {
-  fill: #f6dc62;
+  fill: #f5d95e;
+  stroke: #f5d95e;
 }
 
-.anim-g-stream,
-.anim-g-swirl {
+.anim-g-line {
   fill: none;
-  stroke: #f6dc62;
   stroke-linecap: round;
-  stroke-dasharray: 100 200;
+  stroke-linejoin: round;
 }
 
-.anim-g-stream {
-  stroke-width: 3.8;
+.anim-g-body {
+  stroke-dasharray: 100 300;
 }
 
-.anim-g-swirl {
-  stroke-width: 4.2;
-}
-
-.anim-g-gloss {
-  fill: rgba(255, 255, 255, 0.8);
-}
-
-.anim-g-suds {
-  fill: #fff;
-  stroke: rgba(150, 180, 210, 0.7);
-  stroke-width: 0.35;
+.anim-g-head {
+  stroke-dasharray: 4 300;
 }
 
 .anim-g-pt {
@@ -162,6 +151,79 @@ html .anim-g-stage .anim-g-glare-box {
   pointer-events: none;
 }
 
+@keyframes anim-g-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* gel welling up over the rim of the cap and staying there */
+@keyframes anim-g-swell {
+  0% {
+    transform: scale(0);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  24% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.8);
+  }
+}
+
+@keyframes anim-g-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes anim-g-run-head {
+  from {
+    stroke-dashoffset: 4;
+  }
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+
+/* the stream is drawn, keeps pouring for a while, and its tail runs down after it */
+@keyframes anim-g-pour {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  35%,
+  60% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes anim-g-pour-head {
+  0% {
+    stroke-dashoffset: 4;
+    opacity: 1;
+  }
+  35% {
+    stroke-dashoffset: -96;
+    opacity: 1;
+  }
+  37%,
+  100% {
+    stroke-dashoffset: -96;
+    opacity: 0;
+  }
+}
+
 @keyframes anim-g-ooze {
   0% {
     transform: scale(0);
@@ -218,22 +280,16 @@ html .anim-g-stage .anim-g-glare-box {
 
 @keyframes anim-g-puddle {
   0% {
-    transform: scale(0);
-    opacity: 1;
+    transform: scale(0.1, 0.3);
   }
-  18% {
-    transform: scale(1.12, 1.25);
+  45% {
+    transform: scale(1.1, 1.2);
   }
-  30% {
-    transform: scale(1);
-  }
-  85% {
-    transform: scale(1.04);
-    opacity: 1;
+  70% {
+    transform: scale(0.98);
   }
   100% {
-    transform: scale(1.08);
-    opacity: 0;
+    transform: scale(1);
   }
 }
 
@@ -274,36 +330,37 @@ html .anim-g-stage .anim-g-glare-box {
   }
 }
 
-@keyframes anim-g-stream {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  35%,
-  62% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: -100;
-  }
-}
-
 @keyframes anim-g-heap {
   0% {
     transform: scale(0);
-    opacity: 1;
   }
-  25% {
+  45% {
     transform: scale(1.12, 1.2);
   }
-  40% {
+  75% {
+    transform: scale(0.98);
+  }
+  100% {
     transform: scale(1);
   }
-  88% {
-    transform: scale(1);
+}
+
+/* drops thrown up where the stream lands, falling back in an arc */
+@keyframes anim-g-splash {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(calc(var(--tx) * 0.3), calc(var(--ty) * 0.5)) scale(1);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
     opacity: 1;
   }
   100% {
-    transform: scale(1.04);
+    transform: translate(calc(var(--tx) * 1.35), calc(var(--ty) * -0.3)) scale(0.8);
     opacity: 0;
   }
 }
@@ -322,13 +379,9 @@ html .anim-g-stage .anim-g-glare-box {
   55% {
     transform: translate(var(--tx), var(--ty)) scale(1);
   }
-  85% {
-    transform: translate(var(--tx), calc(var(--ty) + 6px)) scale(1);
-    opacity: 1;
-  }
   100% {
-    transform: translate(var(--tx), calc(var(--ty) + 10px)) scale(0.9);
-    opacity: 0;
+    transform: translate(var(--tx), calc(var(--ty) + 8px)) scale(1);
+    opacity: 1;
   }
 }
 
@@ -339,11 +392,9 @@ html .anim-g-stage .anim-g-glare-box {
   32%,
   66% {
     transform: translateY(0);
-    opacity: 1;
   }
   100% {
-    transform: translateY(22%);
-    opacity: 0;
+    transform: translateY(14%);
   }
 }
 
@@ -381,35 +432,30 @@ html .anim-g-stage .anim-g-glare-box {
 }
 
 @keyframes anim-g-swirl {
-  0% {
+  from {
     stroke-dashoffset: 100;
-    opacity: 1;
   }
-  25%,
-  80% {
+  to {
     stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
   }
 }
 
 @keyframes anim-g-suds {
   0% {
     transform: scale(0);
-    opacity: 1;
   }
-  40% {
-    transform: scale(1);
-  }
-  85% {
-    transform: scale(1);
-    opacity: 1;
+  60% {
+    transform: scale(1.1);
   }
   100% {
-    transform: scale(1.2);
-    opacity: 0;
+    transform: scale(1);
   }
+}
+
+/* small foam bubbles: no icon, lighter shadow */
+.anim-g-froth {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 3px rgba(130, 180, 235, 0.5),
+    0 1px 2px rgba(40, 60, 90, 0.18);
 }
