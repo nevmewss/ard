@@ -1,0 +1,3 @@
+/* Stand test-2: EVELIN changes the owner checks before the client sees them on the site.
+   A change lands here (and in files/ by the same paths as in the sources), pnpm stand up 2, the owner looks;
+   once approved it moves into sites/stella-gel and goes out with the release, and this file is emptied again. */
