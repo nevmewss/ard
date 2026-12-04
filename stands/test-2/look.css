@@ -8,3 +8,25 @@ html.site-stella-gel .team-header__replace {
   justify-self: center;
   max-width: 760px;
 }
+
+/* 04.12: the logo on the left, over the left edge of the buttons (on the PC the buttons keep to 760px
+   in the middle), a little smaller; the red shipping line less bold and a little smaller */
+html.site-stella-gel .team-header .team-header__logo {
+  justify-self: center;
+  width: 100%;
+  max-width: 760px;
+  font-size: clamp(30px, 9.2vw, 46px);
+  text-align: left;
+  text-indent: 0;
+}
+
+html.site-stella-gel .team-header .team-header__shipping {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  html.site-stella-gel .team-header .team-header__shipping {
+    font-size: 15px;
+  }
+}

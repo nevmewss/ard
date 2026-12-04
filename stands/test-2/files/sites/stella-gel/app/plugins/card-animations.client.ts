@@ -10,9 +10,6 @@ type Product = { sku: string | number; descriptionHtml?: string }
 type Ctx = { product?: Product; notes?: Product }
 type Variant = { id: string; title: string; apply: (card: Element, ctx: Ctx) => () => void }
 
-// Stand only: every gel card says which variant it plays, so the owner can name the one he wants.
-const LABELS = true
-
 export default defineNuxtPlugin(nuxtApp => {
   const byId = new Map(([...b, ...c] as Variant[]).map(v => [v.id, v]))
   const perfume = ['c6', 'b7', 'b8'].map(id => byId.get(id)!)
@@ -80,13 +77,8 @@ export default defineNuxtPlugin(nuxtApp => {
     const product = products.get(sku)
     if (/^G/i.test(sku)) {
       const variant = gel[nextGel++ % gel.length]!
+      // the four gel variants take turns down the feed (client's choice, 04.12)
       variant.apply(card, { product, notes: notes.get(number(sku)) })
-      if (LABELS) {
-        const label = document.createElement('span')
-        label.className = 'anim-g-label'
-        label.textContent = variant.title.split(' ')[0]!
-        card.querySelector('.product-card-image')?.appendChild(label)
-      }
     } else {
       perfume[nextPerfume++ % perfume.length]!.apply(card, { product })
     }

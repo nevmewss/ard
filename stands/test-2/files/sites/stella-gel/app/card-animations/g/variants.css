@@ -137,20 +137,6 @@ html .anim-g-stage .anim-g-glare-box {
   inset: 0;
 }
 
-.anim-g-label {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  z-index: 4;
-  padding: 3px 6px;
-  background: #0c0c0c;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-  pointer-events: none;
-}
-
 @keyframes anim-g-out {
   from {
     opacity: 1;
