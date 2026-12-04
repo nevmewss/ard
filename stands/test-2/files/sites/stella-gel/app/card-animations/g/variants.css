@@ -1,0 +1,415 @@
+/* Run g: shower gel photo animations. The layer sits over the badges of the photo, keyframes move transforms,
+   opacity and the dash of the gel streams. */
+
+.anim-g-area {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anim-g-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.anim-g-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(150, 105, 0, 0.35));
+}
+
+.anim-g-svg * {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.anim-g-svg .anim-g-top {
+  transform-origin: 50% 0;
+}
+
+.anim-g-gel {
+  fill: #f6dc62;
+}
+
+.anim-g-stream,
+.anim-g-swirl {
+  fill: none;
+  stroke: #f6dc62;
+  stroke-linecap: round;
+  stroke-dasharray: 100 200;
+}
+
+.anim-g-stream {
+  stroke-width: 3.8;
+}
+
+.anim-g-swirl {
+  stroke-width: 4.2;
+}
+
+.anim-g-gloss {
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+.anim-g-suds {
+  fill: #fff;
+  stroke: rgba(150, 180, 210, 0.7);
+  stroke-width: 0.35;
+}
+
+.anim-g-pt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.anim-g-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 2px 8px rgba(40, 30, 20, 0.18),
+    0 0 0 1px rgba(40, 30, 20, 0.05);
+}
+
+.anim-g-chip svg {
+  display: block;
+  width: 68%;
+  height: 68%;
+}
+
+/* a soap bubble: clear in the middle, a rainbow rim and a window of light */
+.anim-g-bubble {
+  background: radial-gradient(
+    circle at 33% 28%,
+    rgba(255, 255, 255, 0.95) 0 7%,
+    rgba(255, 255, 255, 0.6) 16%,
+    rgba(255, 255, 255, 0.45) 58%,
+    rgba(170, 215, 255, 0.55) 78%,
+    rgba(255, 185, 235, 0.7) 90%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(150, 200, 255, 0.45),
+    0 2px 6px rgba(40, 60, 90, 0.16);
+}
+
+/* a note caught in the gel */
+.anim-g-inside {
+  background: rgba(255, 250, 225, 0.92);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(225, 180, 40, 0.55),
+    0 2px 6px rgba(150, 105, 0, 0.25);
+}
+
+.anim-g-glare-box {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* the site squares every corner (* { border-radius: 0 !important }): the bubbles and the bottle stay round */
+html .anim-g-stage .anim-g-chip {
+  border-radius: 50% !important;
+}
+
+html .anim-g-stage .anim-g-glare-box {
+  border-radius: 22% / 7% !important;
+}
+
+.anim-g-glare {
+  position: absolute;
+  top: -10%;
+  left: -70%;
+  width: 55%;
+  height: 120%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 85%
+  );
+  transform: skewX(-14deg);
+}
+
+.anim-g-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.anim-g-label {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 4;
+  padding: 3px 6px;
+  background: #0c0c0c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+@keyframes anim-g-ooze {
+  0% {
+    transform: scale(0);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  45% {
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes anim-g-slide {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--tx), 0);
+  }
+}
+
+@keyframes anim-g-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--ty));
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-thread {
+  0% {
+    transform: scale(1, 0);
+  }
+  50%,
+  62% {
+    transform: scale(1, 1);
+  }
+  100% {
+    transform: scale(0, 1);
+  }
+}
+
+@keyframes anim-g-puddle {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  18% {
+    transform: scale(1.12, 1.25);
+  }
+  30% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-rise {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(calc(var(--tx) * 0.1), calc(var(--ty) * 0.08)) scale(1);
+    opacity: 1;
+  }
+  88% {
+    transform: translate(calc(var(--tx) * 0.95), calc(var(--ty) * 0.95)) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-wobble {
+  from {
+    transform: translateX(calc(var(--w) * -1));
+  }
+  to {
+    transform: translateX(var(--w));
+  }
+}
+
+@keyframes anim-g-glare {
+  from {
+    transform: skewX(-14deg) translateX(0);
+  }
+  to {
+    transform: skewX(-14deg) translateX(420%);
+  }
+}
+
+@keyframes anim-g-stream {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  35%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes anim-g-heap {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.12, 1.2);
+  }
+  40% {
+    transform: scale(1);
+  }
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-burst {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(var(--tx), var(--ty)) scale(1.1);
+  }
+  55% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+  85% {
+    transform: translate(var(--tx), calc(var(--ty) + 6px)) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), calc(var(--ty) + 10px)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-sheet {
+  0% {
+    transform: translateY(-58%);
+  }
+  32%,
+  66% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(22%);
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-drip {
+  0% {
+    transform: scale(1, 0);
+  }
+  55% {
+    transform: scale(1, 1);
+  }
+  100% {
+    transform: scale(1, 1.18);
+  }
+}
+
+@keyframes anim-g-float {
+  0% {
+    transform: translateY(0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(var(--w)) scale(1);
+  }
+  85% {
+    transform: translateY(calc(var(--w) * -1)) scale(1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes anim-g-swirl {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  25%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes anim-g-suds {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
