@@ -4894,3 +4894,18 @@ html.site-stella-gel .product-card .product-card-body-important {
   border-color: #ececec !important;
   background: #f7f7f7;
 }
+
+html.site-stella-gel .live-activity {
+  background: #fff;
+}
+
+/* "Гель для душу" is longer than the perfume titles: centred, a bit smaller and inside the frame of the tile */
+html.site-stella-gel .bottom-menu-sections-link {
+  padding-inline: 4px;
+  text-align: center;
+}
+
+html.site-stella-gel .bottom-menu-sections-link__line {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
