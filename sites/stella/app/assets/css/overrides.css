@@ -5085,3 +5085,24 @@ html.site-stella .team-header__replace {
     justify-self: center;
   }
 }
+
+/* 04.12, owner: the badges on the photo ("250 мл" at the top, "Стійкість..." and "Вистачає..." at the bottom)
+   must not touch the product. The photo keeps its size and gets a free band above and below for the badges;
+   the animation layers stay over the square of the photo, as before. */
+html.site-stella .product-card .product-card-image {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+html.site-stella .product-card .product-card-image__picture {
+  display: block;
+  box-sizing: content-box;
+  width: calc(100% - 16px);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 35px 8px 45px;
+}
+
+html.site-stella .product-card .product-card-image > [class*='anim-'][class*='-stage'] {
+  inset: 27px 0 37px;
+}
