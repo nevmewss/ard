@@ -4930,13 +4930,7 @@ html.site-stella-gel .product-card .product-card-body__ordered {
   display: none;
 }
 
-/* the replace button is as wide as one filter column, its caption under it from the left edge.
-   On a wide screen the filters stop at 760px in the middle: the replace block keeps to the same width, so the columns line up */
-html.site-stella-gel .team-header__replace {
-  justify-self: center;
-  max-width: 760px;
-}
-
+/* the replace button is as wide as one filter column, its caption under it from the left edge */
 html.site-stella-gel .team-header__replace .header-replace__toggle {
   width: calc(50% - 6px);
 }

@@ -1,3 +1,10 @@
 /* Stand test-2: EVELIN changes the owner checks before the client sees them on the site.
    A change lands here (and in files/ by the same paths as in the sources), pnpm stand up 2, the owner looks;
    once approved it moves into sites/stella-gel and goes out with the release, and this file is emptied again. */
+
+/* 04.12, on the PC the replace button stuck out to the left of the filters: the filters stop at 760px in the middle,
+   the replace block keeps to the same width, so the columns line up */
+html.site-stella-gel .team-header__replace {
+  justify-self: center;
+  max-width: 760px;
+}
