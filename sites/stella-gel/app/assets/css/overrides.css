@@ -4914,3 +4914,9 @@ html.site-stella-gel .bottom-menu-sections-link__line {
 html.site-stella-gel .bottom-menu-sections-link:nth-child(n)::before {
   background: radial-gradient(circle at 35% 35%, #ffb26b, #f06000);
 }
+
+/* the sage of stella (the chosen volume and its relatives) is black here */
+html.site-stella-gel {
+  --p-sage: var(--ev-black);
+  --p-sage-hover: #333;
+}
