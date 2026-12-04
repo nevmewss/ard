@@ -200,18 +200,6 @@ services:
       api:
         condition: service_healthy
 
-  stella-gel:
-    image: limans-storefront-stella-gel:${V_STELLA_GEL:?}
-    restart: unless-stopped
-    environment:
-      NUXT_API_BASE: http://api:3001
-      NUXT_GATEWAY_ENV: live
-      NUXT_DEBUG_KEY: sixnine
-    ports:
-      - '127.0.0.1:3117:3000'
-    depends_on:
-      api:
-        condition: service_healthy
 
   admin:
     image: limans-admin:${V_ADMIN:?}

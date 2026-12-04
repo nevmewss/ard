@@ -1,67 +1,13 @@
 <script setup lang="ts">
-import logo from '~/assets/images/logo-clear.webp'
-import ownerPhoto from '~/assets/images/owner.webp'
-import teamPhoto from '~/assets/images/team.webp'
-
 const { brand } = useAppConfig()
 </script>
 
 <template>
   <HeaderBar>
     <div class="team-header">
-      <figure class="team-header-photo">
-        <div class="team-header-photo__frame">
-          <img
-            class="team-header-photo__picture owner"
-            :src="ownerPhoto"
-            width="700"
-            height="1050"
-            alt="Власник"
-          />
-          <img
-            class="team-header-photo__picture team"
-            :src="teamPhoto"
-            width="1200"
-            height="696"
-            alt="Наша команда"
-          />
-          <img
-            class="team-header-photo__logo"
-            :src="logo"
-            width="1200"
-            height="514"
-            :alt="brand.name"
-          />
-        </div>
-        <figcaption class="team-header-photo__captions">
-          <span class="team-header-photo__caption">ВЛАСНИК</span>
-          <span class="team-header-photo__caption">НАША КОМАНДА</span>
-        </figcaption>
-      </figure>
-      <p class="team-header__hours">
-        ПРАЦЮЄМО ЦІЛОДОБОВО 24/7
-        <svg
-          class="team-header__clock"
-          viewBox="0 0 32 32"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <circle
-            cx="16"
-            cy="16"
-            r="13"
-          />
-          <path d="M16 8.5V16l5 3.5" />
-          <circle
-            class="team-header__clock-dot"
-            cx="16"
-            cy="16"
-            r="1.6"
-          />
-        </svg>
-      </p>
-      <HeaderAddresses class="team-header__stores" />
-      <SampleLeads class="team-header__samples" />
+      <p class="team-header__logo">{{ brand.name }}</p>
+      <p class="team-header__shipping">Відправка замовлень кожен день до 18:00</p>
+      <HeaderReplace class="team-header__replace" />
     </div>
     <div class="brand-header-actions">
       <SearchPicker kind="note" />
@@ -70,3 +16,39 @@ const { brand } = useAppConfig()
     </div>
   </HeaderBar>
 </template>
+
+<style scoped>
+/* the logo on the left, over the left edge of the buttons (on the PC they keep to 760px in the middle),
+   black and bold (04.12, owner: "жирнее на 30-40%, чтобы был логотип") */
+.team-header__logo {
+  justify-self: center;
+  width: 100%;
+  max-width: 760px;
+  margin: 4px 0 0;
+  color: var(--ev-black);
+  font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(30px, 9.2vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-align: left;
+}
+
+.team-header__shipping {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.team-header__replace {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .team-header__shipping {
+    font-size: 15px;
+  }
+}
+</style>

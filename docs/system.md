@@ -4,7 +4,7 @@
 
 ## Части
 
-- `sites/<сайт>/` - двенадцать тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, limans, lux-parfum, one-parfum, parfumer, parfumer-gel, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза (у parfumer-gel разделы ведутся в админке, таблица `site_sections`, `docs/specs/parfumer-gel.md`), в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
+- `sites/<сайт>/` - двенадцать тонких Nuxt-приложений, по одному на домен (aroma-parfum, aromateka, beauty, best-parfum, frensis, limans, lux-parfum, one-parfum, parfumer, parfumer-gel, stella, top-parfum). В `nuxt.config.ts` слаг сайта, его разделы каталога и проект шлюза (у parfumer-gel и stella разделы ведутся в админке, таблица `site_sections`, `docs/specs/parfumer-gel.md`, `docs/specs/stella-gel.md`), в `app/app.config.ts` данные бренда, в `app/assets/css/` тема.
 - `packages/storefront` - общий Nuxt-слой витрины, его подключает `extends` каждого сайта. Страницы, компоненты, корзина, оформление заказа, игры, пиксели. Его сервер пересылает `/api/**` и `/images/**` в бэкенд и сам ставит заголовки `X-Site`, `X-Site-Sections`, `X-Gateway-Project`, `X-Gateway-Env`, `X-Client-IP`.
 - `packages/domain` - чистые функции и Zod-схемы (сумма заказа, остатки, цены, импорт товаров, визиты, настройки сайта). Общие для витрины, бэкенда и админки.
 - `packages/contracts` - типы запросов и ответов API, только `type`.
@@ -66,23 +66,23 @@ flowchart LR
 - Бэкап базы - каждую ночь в 04:30 `scripts/backup.sh` из `/etc/cron.d/limans-backup`, дампы в `/opt/sixnine/limans/backups`, 14 последних, копии только на сервере. Том `images`, `gateway.db` шлюза и файлы окружения не сохраняются.
 - Бэкенд ходит к шлюзу на `host.docker.internal:8080`, ufw пускает на 8080 только подсеть сети compose `limans_default`. Выкат в конце проверяет этот путь (`scripts/deploy.sh`, шаг "gateway after"), правило ufw в репозитории не записано.
 
-| Адрес                       | Что          | Порт на хосте |
-| --------------------------- | ------------ | ------------- |
-| `beauty-parfum.shop`        | beauty       | 3100          |
-| `best-parfum.shop`          | best-parfum  | 3101          |
-| `admin.limans.shop`         | админка      | 3102          |
-| `parfumer.shop`             | parfumer     | 3103          |
-| `top-parfum.shop`           | top-parfum   | 3104          |
-| `lux-parfum.shop`           | lux-parfum   | 3105          |
-| `one-parfums.shop`          | one-parfum   | 3106          |
-| стенды, адресов нет с 26.11 | стенды       | 3107-3109     |
-| `aroma-parfum.shop`         | aroma-parfum | 3110          |
-| `aromateka.shop`            | aromateka    | 3111          |
-| `frensis.shop`              | frensis      | 3112          |
-| `stella-parfum.shop`        | stella       | 3113          |
-| `limans.shop`               | limans       | 3115          |
-| `emilora.shop`              | parfumer-gel | 3116          |
-| `api.limans.shop/gateway`   | шлюз         | 8080          |
+| Адрес                       | Что             | Порт на хосте |
+| --------------------------- | --------------- | ------------- |
+| `beauty-parfum.shop`        | beauty          | 3100          |
+| `best-parfum.shop`          | best-parfum     | 3101          |
+| `admin.limans.shop`         | админка         | 3102          |
+| `parfumer.shop`             | parfumer        | 3103          |
+| `top-parfum.shop`           | top-parfum      | 3104          |
+| `lux-parfum.shop`           | lux-parfum      | 3105          |
+| `one-parfums.shop`          | one-parfum      | 3106          |
+| стенды, адресов нет с 26.11 | стенды          | 3107-3109     |
+| `aroma-parfum.shop`         | aroma-parfum    | 3110          |
+| `aromateka.shop`            | aromateka       | 3111          |
+| `frensis.shop`              | frensis         | 3112          |
+| `stella-parfum.shop`        | stella (EVELIN) | 3113          |
+| `limans.shop`               | limans          | 3115          |
+| `emilora.shop`              | parfumer-gel    | 3116          |
+| `api.limans.shop/gateway`   | шлюз            | 8080          |
 
 У каждого домена сайта `www.` уводит на голый домен.
 

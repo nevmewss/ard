@@ -21,7 +21,6 @@
     "dev-fe:limans": "pnpm --filter @limans/site-limans dev",
     "dev-fe:stella": "pnpm --filter @limans/site-stella dev",
     "dev-fe:parfumer-gel": "pnpm --filter @limans/site-parfumer-gel dev",
-    "dev-fe:stella-gel": "pnpm --filter @limans/site-stella-gel dev",
     "e2e": "pnpm --filter './sites/*' build && pnpm --filter @limans/e2e e2e",
     "release": "scripts/deploy.sh",
     "stand": "scripts/stand.sh",

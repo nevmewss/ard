@@ -14,7 +14,6 @@ export const CABINET_SOURCES: Record<string, string> = {
   limans: 'Limans',
   // the OpenCart source of the site's orders, the one the gateway sends (EMILORA since 29.11, gateway 53)
   'parfumer-gel': 'EMILORA',
-  'stella-gel': 'EVELIN',
 }
 
 /** Sources the gateway sent before the current names, counted as orders of the site they belong to. */

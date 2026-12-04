@@ -3738,11 +3738,11 @@ html.site-stella {
   --t1-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --t1-ink: #1f1d24;
   --t1-muted: #8b8790;
-  --t1-pink: #ef2f74;
-  --t1-pink-soft: #fde3ec;
-  --t1-pink-text: #e2245f;
-  --t1-pink-grad: linear-gradient(180deg, #ff6ea2 0%, #f53c7f 55%, #e91e63 100%);
-  --t1-pink-shadow: 0 6px 14px -6px rgba(233, 30, 99, 0.55);
+  --t1-pink: #ff6a00;
+  --t1-pink-soft: #fff0e3;
+  --t1-pink-text: #e25500;
+  --t1-pink-grad: linear-gradient(180deg, #ff9a3c 0%, #ff7a12 55%, #f06000 100%);
+  --t1-pink-shadow: 0 6px 14px -6px rgba(240, 96, 0, 0.55);
   --t1-green: #46a046;
   --t1-green-soft: #e4f1da;
   --t1-green-text: #23361c;
@@ -3779,7 +3779,7 @@ html.site-stella {
   --color-cart-text: #fff;
   --color-cart-line: transparent;
   --color-marker-women: #4caf50;
-  --color-marker-men: #ef2f74;
+  --color-marker-men: #ff6a00;
   --color-marker-unisex: #e9b872;
   --font-body: var(--t1-font);
   --font-display: var(--t1-font);
@@ -4126,9 +4126,9 @@ html.site-stella .product-card .product-card-body-important-list__item::before {
   height: 15px;
   border: 0;
   border-radius: 6px !important;
-  background: #e2f0d8 !important;
+  background: var(--t1-pink-soft) !important;
   box-shadow: none;
-  color: #2f4a26;
+  color: var(--t1-pink-text);
   font-size: 8.5px;
   font-weight: 800;
   line-height: 1;
@@ -4468,7 +4468,7 @@ html.site-stella .search-picker__toggle[aria-expanded='true'] {
   border-radius: 999px !important;
   background: var(--t1-pink-grad) !important;
   box-shadow:
-    0 10px 20px -10px rgba(233, 30, 99, 0.65),
+    0 10px 20px -10px rgba(240, 96, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
   color: #fff !important;
   font-weight: 800;
@@ -4478,7 +4478,7 @@ html.site-stella .search-picker__toggle[aria-expanded='true'] {
 html.site-stella .search-picker__toggle[aria-expanded='true'] {
   box-shadow:
     0 0 0 3px var(--t1-pink-soft),
-    0 10px 20px -10px rgba(233, 30, 99, 0.65) !important;
+    0 10px 20px -10px rgba(240, 96, 0, 0.65) !important;
 }
 
 html.site-stella .header-addresses-item__pin,
@@ -4626,7 +4626,7 @@ html.site-stella .checkout-delivery-field__input:focus,
 html.site-stella .cart-line-info-controls__quantity:focus,
 html.site-stella .header-lead-form__input:focus {
   border-color: var(--t1-pink) !important;
-  outline-color: rgba(239, 47, 116, 0.25) !important;
+  outline-color: rgba(255, 106, 0, 0.25) !important;
 }
 
 html.site-stella .sample-leads-item__toggle {
@@ -4634,7 +4634,7 @@ html.site-stella .sample-leads-item__toggle {
   border-radius: 999px !important;
   background: var(--t1-pink-grad) !important;
   box-shadow:
-    0 10px 20px -10px rgba(233, 30, 99, 0.65),
+    0 10px 20px -10px rgba(240, 96, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
   color: #fff !important;
   font-family: inherit;
@@ -4654,7 +4654,7 @@ html.site-stella .sample-leads-item__note {
 html.site-stella .header-lead-form__submit {
   border: 0 !important;
   background: var(--t1-pink-grad) !important;
-  box-shadow: 0 10px 20px -10px rgba(233, 30, 99, 0.65) !important;
+  box-shadow: 0 10px 20px -10px rgba(240, 96, 0, 0.65) !important;
   color: #fff !important;
 }
 
@@ -4708,17 +4708,17 @@ html.site-stella {
     radial-gradient(45% 30% at 100% 70%, rgba(255, 200, 216, 0.4), transparent 70%),
     linear-gradient(180deg, #fdf4ef 0%, #fbebe8 50%, #fdf2ec 100%);
   --cabinet-top-bg:
-    radial-gradient(60% 80% at 100% 0%, rgba(239, 47, 116, 0.16), transparent 70%),
+    radial-gradient(60% 80% at 100% 0%, rgba(255, 106, 0, 0.16), transparent 70%),
     linear-gradient(180deg, #ffe9f0 0%, #fdf4ef 100%);
   --cabinet-plate-bg: rgba(255, 255, 255, 0.85);
   --cabinet-plate-line: rgba(255, 255, 255, 0.95);
   --cabinet-plate-radius: 18px;
   --cabinet-plate-shadow: var(--shadow-raised);
-  --cabinet-cta-bg: linear-gradient(#ff6ea2 0%, #f53c7f 55%, #e91e63 100%);
+  --cabinet-cta-bg: linear-gradient(#ff9a3c 0%, #ff7a12 55%, #f06000 100%);
   --cabinet-cta-text: #fff;
   --cabinet-cta-line: transparent;
   --cabinet-cta-radius: 999px;
-  --cabinet-cta-glow: #e91e63;
+  --cabinet-cta-glow: #f06000;
   --cabinet-brand-font: 'Lora', Georgia, serif;
   --cabinet-brand-weight: 600;
   --cabinet-brand-spacing: 0.2em;
@@ -4756,4 +4756,244 @@ html.site-stella .bottom-menu-sections-link.cabinet:nth-child(n)::before {
   html.site-stella .bottom-menu-sections-link__from {
     font-size: 8.5px;
   }
+}
+
+/* EVELIN, 04.12: black and orange. Orange buy buttons, the description button only in an orange frame, the price a red text and not a button */
+html.site-stella {
+  --ev-orange: #ff6a00;
+  --ev-orange-dark: #e25500;
+  --ev-orange-grad: linear-gradient(180deg, #ff9a3c 0%, #ff7a12 55%, #f06000 100%);
+  --ev-black: #0c0c0c;
+  --ev-red: #e5242a;
+  --color-accent: var(--ev-red);
+  --color-accent-hover: #b81a20;
+  --color-action: var(--ev-orange);
+  --color-action-hover: var(--ev-orange-dark);
+  --color-action-text: #fff;
+  --color-action-line: var(--ev-orange);
+  --t1-ink: var(--ev-black);
+  --t1-green: var(--ev-orange);
+  --t1-green-soft: #fff0e3;
+  --t1-green-text: var(--ev-black);
+  --t1-panel: #f5f5f5;
+  --t1-beige: #1a1a1a;
+  --t1-beige-text: #fff;
+}
+
+html.site-stella .product-card .product-card-body__price {
+  display: block;
+  width: auto;
+  margin: 8px 0 0;
+  padding: 0;
+  border-radius: 0 !important;
+  background: none;
+  box-shadow: none;
+  color: var(--ev-red);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+html.site-stella .product-card .product-card-body__price::after {
+  content: none;
+}
+
+html.site-stella .product-card .product-card-body__buy {
+  background: var(--ev-orange-grad) !important;
+  box-shadow: 0 6px 14px -6px rgba(240, 96, 0, 0.55);
+  color: #fff;
+}
+
+html.site-stella .product-card .product-card-body__description-toggle {
+  border: 1.5px solid var(--ev-orange);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ev-black);
+}
+
+html.site-stella .product-card .product-card-body__description-toggle:hover,
+html.site-stella .product-card .product-card-body__description-toggle:focus-visible {
+  background: #fff0e3;
+}
+
+/* the replace form opens under the button, as wide as the centred button column */
+html.site-stella .team-header__replace .header-replace-panel {
+  width: 100%;
+}
+
+/* the gel labels are long: two lines rather than over the edge of the photo */
+html.site-stella .product-card .product-card-image-badges__badge {
+  max-width: calc(50% - 2px);
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* the gels' own block: title in the centre, the gel's properties after the guarantee bold and close together */
+html.site-stella .product-card .product-card-body-important.sectioned .product-card-body-important__title {
+  justify-content: center;
+  text-align: center;
+}
+
+html.site-stella
+  .product-card
+  .product-card-body-important.sectioned
+  .product-card-body-important-list__item:nth-child(n + 2) {
+  font-weight: 700;
+}
+
+html.site-stella .pwa-install-bar {
+  background: var(--ev-black);
+  color: #fff;
+}
+
+html.site-stella .pwa-install-bar__press {
+  background: var(--ev-orange);
+  border-color: var(--ev-orange);
+  color: #fff;
+}
+
+/* EVELIN: a white page without the pink glow, leaves and flowers of stella */
+html.site-stella {
+  --v-header-accent: var(--ev-red);
+  --cabinet-bg: #fff;
+  --cabinet-top-bg: linear-gradient(180deg, #fff0e3 0%, #fff 100%);
+}
+
+html.site-stella body {
+  background: #fff;
+}
+
+html.site-stella body::before {
+  content: none;
+}
+
+html.site-stella .sample-leads-item:nth-child(1) .sample-leads-item__toggle {
+  background: var(--ev-black) !important;
+  box-shadow: 0 10px 20px -10px rgba(12, 12, 12, 0.55) !important;
+}
+
+html.site-stella .sample-leads-item:nth-child(2) .sample-leads-item__toggle {
+  background: var(--ev-orange-grad) !important;
+  box-shadow: 0 10px 20px -10px rgba(240, 96, 0, 0.65) !important;
+}
+
+html.site-stella .live-visitors {
+  background: #f3f3f3;
+}
+
+html.site-stella .live-checkouts {
+  background: #fff0e3;
+}
+
+html.site-stella .bottom-menu-sections-link:nth-child(n) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ev-black);
+}
+
+html.site-stella .product-card .product-card-body-important {
+  border-color: #ececec !important;
+  background: #f7f7f7;
+}
+
+html.site-stella .live-activity {
+  background: #fff;
+}
+
+/* "Гель для душу" is longer than the perfume titles: centred, a bit smaller and inside the frame of the tile */
+html.site-stella .bottom-menu-sections-link {
+  padding-inline: 4px;
+  text-align: center;
+}
+
+html.site-stella .bottom-menu-sections-link__line {
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+html.site-stella .bottom-menu-sections-link:nth-child(n)::before {
+  background: radial-gradient(circle at 35% 35%, #ffb26b, #f06000);
+}
+
+/* the sage of stella (the chosen volume and its relatives) is black here */
+html.site-stella {
+  --p-sage: var(--ev-black);
+  --p-sage-hover: #333;
+}
+
+/* EVELIN, TZ 04.12 (screens 1 and 2 of the client): square buttons, the header buttons black, no sold counter */
+html.site-stella .product-card .product-card-body__buy {
+  border-radius: 0 !important;
+}
+
+html.site-stella .product-card .product-card-body__ordered {
+  display: none;
+}
+
+/* the replace button is as wide as one filter column, its caption under it from the left edge */
+html.site-stella .team-header__replace .header-replace__toggle {
+  width: calc(50% - 6px);
+}
+
+html.site-stella .team-header__replace .header-replace__caption {
+  text-align: left;
+}
+
+html.site-stella .team-header__replace .header-replace__toggle,
+html.site-stella .brand-header-actions .search-picker__toggle,
+html.site-stella .brand-header-actions .price-filter__toggle {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ev-black) !important;
+  box-shadow: none !important;
+  outline: 0;
+  color: #fff;
+}
+
+/* the price filter sits under the scent filter instead of in the middle of the row */
+html.site-stella .brand-header-actions .brand-header-actions__price {
+  grid-column: 1;
+}
+
+html.site-stella .brand-header-actions .price-filter__toggle {
+  width: 100%;
+}
+
+/* "now ordering" and "now on the site" side by side in one row, two separate chips, close to the screen edges */
+html.site-stella .live-activity-row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-inline: -10px;
+}
+
+html.site-stella .live-visitors,
+html.site-stella .live-checkouts {
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 7px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+html.site-stella .live-checkouts {
+  order: -1;
+}
+
+html.site-stella .live-visitors-text,
+html.site-stella .live-checkouts-text,
+html.site-stella .live-visitors-text__count,
+html.site-stella .live-checkouts-text__count {
+  font-size: clamp(8px, 2.45vw, 10px);
+}
+
+/* 04.12, on the PC the replace button stuck out to the left of the filters: the filters stop at 760px in the middle,
+   the replace block keeps to the same width, so the columns line up */
+html.site-stella .team-header__replace {
+  justify-self: center;
+  max-width: 760px;
 }

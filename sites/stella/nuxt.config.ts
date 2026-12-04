@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { class: 'site-stella' },
-      meta: [{ name: 'theme-color', content: '#ffffff' }],
+      meta: [{ name: 'theme-color', content: '#0c0c0c' }],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' },
@@ -16,7 +16,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     site: 'stella',
-    siteSections: 'men,unisex,mini,women,mini10',
+    // the header is still required by the backend, but the sections shown are the ones switched on in the admin (site_sections)
+    siteSections: 'men,unisex,mini,women,mini10,gel250,gel30',
     gatewayProject: 'STELLA',
   },
 })

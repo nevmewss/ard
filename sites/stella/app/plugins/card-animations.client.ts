@@ -1,19 +1,29 @@
 import { variants as b } from '~/card-animations/b/variants.js'
 import { variants as c } from '~/card-animations/c/variants.js'
+import { variants as g } from '~/card-animations/g/variants.js'
+import { parseNotes } from '~/card-animations/c/icons.js'
 import '~/card-animations/b/variants.css'
 import '~/card-animations/c/variants.css'
+import '~/card-animations/g/variants.css'
 
-type Product = { sku: string | number }
-type Variant = { id: string; apply: (card: Element, ctx: { product?: Product }) => () => void }
+type Product = { sku: string | number; descriptionHtml?: string }
+type Ctx = { product?: Product; notes?: Product }
+type Variant = { id: string; title: string; apply: (card: Element, ctx: Ctx) => () => void }
 
 export default defineNuxtPlugin(nuxtApp => {
   const byId = new Map(([...b, ...c] as Variant[]).map(v => [v.id, v]))
-  const list = ['c6', 'b7', 'b8'].map(id => byId.get(id)!)
+  const perfume = ['c6', 'b7', 'b8'].map(id => byId.get(id)!)
+  const gel = g as Variant[]
   const products = new Map<string, Product>()
+  // A gel's description has no notes: they come from the perfume with the same number, G144 - 0144.
+  const notes = new Map<string, Product>()
   const done = new WeakSet<Element>()
-  let next = 0
+  let nextPerfume = 0
+  let nextGel = 0
 
-  const skuOf = (card: Element) => card.querySelector('.product-card-body__sku')?.textContent?.replace(/\D+/g, '') ?? ''
+  const number = (sku: string) => sku.replace(/^G/i, '').replace(/^0+/, '')
+  const skuOf = (card: Element) =>
+    card.querySelector('.product-card-body__sku')?.textContent?.split(':').pop()?.trim() ?? ''
 
   const shown = new WeakSet<Element>()
   const play = (card: Element) => {
@@ -63,7 +73,15 @@ export default defineNuxtPlugin(nuxtApp => {
       return
     }
     done.add(card)
-    list[next++ % list.length]!.apply(card, { product: products.get(skuOf(card)) })
+    const sku = skuOf(card)
+    const product = products.get(sku)
+    if (/^G/i.test(sku)) {
+      const variant = gel[nextGel++ % gel.length]!
+      // the four gel variants take turns down the feed (client's choice, 04.12)
+      variant.apply(card, { product, notes: notes.get(number(sku)) })
+    } else {
+      perfume[nextPerfume++ % perfume.length]!.apply(card, { product })
+    }
     seen.observe(card)
   }
 
@@ -72,7 +90,15 @@ export default defineNuxtPlugin(nuxtApp => {
   // Touching cards before hydration makes Vue adopt the injected nodes and breaks the card.
   nuxtApp.hook('app:mounted', () => {
     $fetch<{ products: Product[] }>('/api/catalog')
-      .then(d => d.products.forEach(p => products.set(String(p.sku), p)))
+      .then(d =>
+        d.products.forEach(p => {
+          const sku = String(p.sku)
+          products.set(sku, p)
+          if (!/^G/i.test(sku) && !notes.has(number(sku)) && parseNotes(p.descriptionHtml).length) {
+            notes.set(number(sku), p)
+          }
+        })
+      )
       .finally(() => {
         scan()
         new MutationObserver(scan).observe(document.body, { childList: true, subtree: true })

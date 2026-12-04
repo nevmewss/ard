@@ -1,6 +1,6 @@
 export default defineAppConfig({
   brand: {
-    name: 'STELLA',
+    name: 'EVELIN',
   },
   home: {
     blocks: [
@@ -8,6 +8,8 @@ export default defineAppConfig({
         title: 'НАЙПРОДАВАНІШІ АРОМАТИ 100 МЛ',
         sections: ['women', 'men', 'unisex'],
       },
+      { title: 'ТОП ГЕЛІ ДЛЯ ДУШУ 250 МЛ', sections: ['gel250'] },
+      { title: 'ТОП ГЕЛІ ДЛЯ ДУШУ 30 МЛ', sections: ['gel30'] },
       { title: 'ТОП ПАРФУМИ 5 МЛ', sections: ['mini'] },
       { title: 'ТОП ПАРФУМИ 10 МЛ', sections: ['mini10'] },
     ],
@@ -19,13 +21,15 @@ export default defineAppConfig({
       { title: 'Унісекс Парфуми', section: 'unisex' },
       { title: 'Парфуми 5 мл', section: 'mini' },
       { title: 'Парфуми 10 мл', section: 'mini10' },
+      { title: 'Гель для душу 250 мл', section: 'gel250' },
+      { title: 'Гель для душу 30 мл', section: 'gel30' },
     ],
     info: [
       { title: 'Доставка та оплата', slug: 'delivery' },
       { title: 'Умови повернення товару', slug: 'returns' },
       { title: 'Публічна оферта', slug: 'offer' },
     ],
-    copyright: '© 2026 Stella-parfum.shop',
+    copyright: '© 2026 EVELIN',
   },
   search: { placeholder: 'ПОШУК ЗА НАЗВОЮ АРОМАТУ', place: 'bottomMenu' },
   bottomMenu: {
@@ -35,6 +39,8 @@ export default defineAppConfig({
       { section: 'unisex', title: 'Унісекс', volume: '100 мл', marker: 'unisex' },
       { section: 'mini', title: 'Парфуми', volume: '5 мл' },
       { section: 'mini10', title: 'Парфуми', volume: '10 мл' },
+      { section: 'gel250', title: 'Гель для душу', volume: '250 мл' },
+      { section: 'gel30', title: 'Гель для душу', volume: '30 мл' },
     ],
   },
   catalog: {
@@ -45,6 +51,8 @@ export default defineAppConfig({
       unisex: 'УНІСЕКС ПАРФУМИ 100 МЛ',
       mini: 'ПАРФУМИ 5 МЛ',
       mini10: 'ПАРФУМИ 10 МЛ',
+      gel250: 'ГЕЛІ ДЛЯ ДУШУ 250 МЛ',
+      gel30: 'ГЕЛІ ДЛЯ ДУШУ 30 МЛ',
     },
   },
   headerToast: { confetti: false },
@@ -53,12 +61,13 @@ export default defineAppConfig({
   },
   cart: {
     prizeLabel: 'приз з гри',
+    sprayLabel: 'Дозатор',
   },
   cabinet: {
     gameGroup: 3,
   },
   card: {
-    description: { showLabel: 'Опис про аромат', hideLabel: 'Опис про аромат' },
+    description: { showLabel: 'Опис аромату', hideLabel: 'Опис аромату' },
     important: {
       title: 'Інформація для клієнта',
       items: [
@@ -68,6 +77,19 @@ export default defineAppConfig({
         'Для повернення коштів, заміна аромату, напишіть в повідомлення на сайті',
       ],
     },
+    // gels have their own block, perfumes of any volume the one above
+    importantSections: [
+      {
+        sections: ['gel250', 'gel30'],
+        title: 'ДУЖЕ ВАЖЛИВО',
+        items: [
+          'Якщо не сподобається Гель для душу — підберемо інший за наш рахунок або повернемо кошти',
+          'Не сушить шкіру',
+          'Тонізує шкіру',
+          'В складі Вітамін Е та В5',
+        ],
+      },
+    ],
     left: { label: 'Залишилось на складі:' },
     ordered: { label: 'Продано' },
     buy: { label: 'Купити' },
@@ -82,10 +104,8 @@ export default defineAppConfig({
     options: ['Цитрусові', 'Фруктові', 'Квіткові', 'Солодкі', 'Шлейфові', 'Свіжі'],
   },
   seo: {
-    title: 'STELLA',
+    title: 'EVELIN',
     image: 'https://stella-parfum.shop/icon-512.png',
-    descriptions: {
-      home: 'Працюємо більше 15 років. 100 мл - від 127 грн. 10 мл - від 46 грн. 5 мл - від 31 грн. Доставка - День в день. Якщо аромат не сподобається - Повернемо кошти або замінимо аромат за свій рахунок.',
-    },
+    descriptions: {},
   },
 })

@@ -1,32 +1,4 @@
 /* Stand test-2: EVELIN changes the owner checks before the client sees them on the site.
-   A change lands here (and in files/ by the same paths as in the sources), pnpm stand up 2, the owner looks;
-   once approved it moves into sites/stella-gel and goes out with the release, and this file is emptied again. */
-
-/* 04.12, on the PC the replace button stuck out to the left of the filters: the filters stop at 760px in the middle,
-   the replace block keeps to the same width, so the columns line up */
-html.site-stella-gel .team-header__replace {
-  justify-self: center;
-  max-width: 760px;
-}
-
-/* 04.12: the logo on the left, over the left edge of the buttons (on the PC the buttons keep to 760px
-   in the middle), a little smaller; the red shipping line less bold and a little smaller */
-html.site-stella-gel .team-header .team-header__logo {
-  justify-self: center;
-  width: 100%;
-  max-width: 760px;
-  font-size: clamp(30px, 9.2vw, 46px);
-  text-align: left;
-  text-indent: 0;
-}
-
-html.site-stella-gel .team-header .team-header__shipping {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-@media (min-width: 640px) {
-  html.site-stella-gel .team-header .team-header__shipping {
-    font-size: 15px;
-  }
-}
+   EVELIN is the site stella (stella-parfum.shop) since 04.12. A change lands here (and in files/ by the same paths
+   as in the sources), pnpm stand up 2, the owner looks; once approved it moves into sites/stella and goes out with
+   the release, and this file is emptied again. */
