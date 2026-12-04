@@ -2216,7 +2216,7 @@ check('GF-8 doGet отдаёт версию 53 - заказ без следа р
   const script = loadScript({ properties: PARTNER });
   const ответ = JSON.parse(script.sandbox.doGet().getContent());
 
-  assertEqual(ответ.version, 55, 'версия поднимается тем же коммитом, что и правка');
+  assertEqual(ответ.version, 56, 'версия поднимается тем же коммитом, что и правка');
 });
 
 /* ------------------------------------------------------------------ */

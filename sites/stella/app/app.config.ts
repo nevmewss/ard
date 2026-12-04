@@ -105,7 +105,7 @@ export default defineAppConfig({
   },
   seo: {
     title: 'EVELIN',
-    image: 'https://stella-parfum.shop/icon-512.png',
+    image: 'https://evelin-g.shop/icon-512.png',
     descriptions: {},
   },
 })

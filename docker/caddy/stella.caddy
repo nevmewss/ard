@@ -1,4 +1,6 @@
-stella-parfum.shop {
+# EVELIN (сайт stella). С 04.12.2026 домен evelin-g.shop, прежний stella-parfum.shop уводит на него,
+# чтобы старые ссылки и реклама продолжали работать.
+evelin-g.shop {
 	encode zstd gzip
 	import upstream 3113
 
@@ -11,6 +13,6 @@ stella-parfum.shop {
 	}
 }
 
-www.stella-parfum.shop {
-	redir https://stella-parfum.shop{uri} permanent
+www.evelin-g.shop, stella-parfum.shop, www.stella-parfum.shop {
+	redir https://evelin-g.shop{uri} permanent
 }

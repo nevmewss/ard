@@ -205,13 +205,13 @@ var PROJECTS = [
     aliases: ['FRENSIS']
   },
   /* Копия frensis с оформлением макета клиента (тест-стенд 1), домен
-     stella-parfum.shop. Свой счётчик номеров. С 04.12 витрина называется
+     stella-parfum.shop, с 04.12 evelin-g.shop. Свой счётчик номеров. С 04.12 витрина называется
      EVELIN и продаёт ещё гели для душа, как EMILORA: гелей в опенкарте нет. */
   {
     name: 'STELLA',
     counter: 'STELLA_ORDER_NUMBER',
     source: 'Stella',
-    hosts: ['stella-parfum.shop'],
+    hosts: ['evelin-g.shop', 'stella-parfum.shop'],
     aliases: ['STELLA', 'EVELIN']
   },
   /* Копия frensis с оформлением limans.shop (перенос 13.11). Своя шапка
@@ -428,12 +428,13 @@ function isTestLead_(data) {
   52 - проект PARFUMER-GEL, копия parfumer под гели для душа (28.11).
   53 - источник заказов PARFUMER-GEL в OpenCart - "EMILORA" (клиент 29.11).
   54 - проект STELLA-GEL (EVELIN), копия stella под гели, источник "EVELIN" (04.12).
-  55 - проекта STELLA-GEL больше нет: EVELIN стал сайтом stella, проект STELLA (04.12). */
+  55 - проекта STELLA-GEL больше нет: EVELIN стал сайтом stella, проект STELLA (04.12).
+  56 - домен STELLA (EVELIN) - evelin-g.shop, прежний stella-parfum.shop вторым в hosts (04.12). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 55
+    version: 56
   });
 }
 
