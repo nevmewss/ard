@@ -4851,3 +4851,46 @@ html.site-stella-gel .pwa-install-bar__press {
   border-color: var(--ev-orange);
   color: #fff;
 }
+
+/* EVELIN: a white page without the pink glow, leaves and flowers of stella */
+html.site-stella-gel {
+  --v-header-accent: var(--ev-red);
+  --cabinet-bg: #fff;
+  --cabinet-top-bg: linear-gradient(180deg, #fff0e3 0%, #fff 100%);
+}
+
+html.site-stella-gel body {
+  background: #fff;
+}
+
+html.site-stella-gel body::before {
+  content: none;
+}
+
+html.site-stella-gel .sample-leads-item:nth-child(1) .sample-leads-item__toggle {
+  background: var(--ev-black) !important;
+  box-shadow: 0 10px 20px -10px rgba(12, 12, 12, 0.55) !important;
+}
+
+html.site-stella-gel .sample-leads-item:nth-child(2) .sample-leads-item__toggle {
+  background: var(--ev-orange-grad) !important;
+  box-shadow: 0 10px 20px -10px rgba(240, 96, 0, 0.65) !important;
+}
+
+html.site-stella-gel .live-visitors {
+  background: #f3f3f3;
+}
+
+html.site-stella-gel .live-checkouts {
+  background: #fff0e3;
+}
+
+html.site-stella-gel .bottom-menu-sections-link:nth-child(n) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ev-black);
+}
+
+html.site-stella-gel .product-card .product-card-body-important {
+  border-color: #ececec !important;
+  background: #f7f7f7;
+}
