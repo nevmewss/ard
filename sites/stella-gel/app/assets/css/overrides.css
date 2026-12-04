@@ -4906,6 +4906,11 @@ html.site-stella-gel .bottom-menu-sections-link {
 }
 
 html.site-stella-gel .bottom-menu-sections-link__line {
-  font-size: 12.5px;
-  line-height: 1.2;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+html.site-stella-gel .bottom-menu-sections-link:nth-child(n)::before {
+  background: radial-gradient(circle at 35% 35%, #ffb26b, #f06000);
 }
