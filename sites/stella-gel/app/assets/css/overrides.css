@@ -4920,3 +4920,73 @@ html.site-stella-gel {
   --p-sage: var(--ev-black);
   --p-sage-hover: #333;
 }
+
+/* EVELIN, TZ 04.12 (screens 1 and 2 of the client): square buttons, the header buttons black, no sold counter */
+html.site-stella-gel .product-card .product-card-body__buy {
+  border-radius: 0 !important;
+}
+
+html.site-stella-gel .product-card .product-card-body__ordered {
+  display: none;
+}
+
+/* the replace button is as wide as one filter column, its caption under it from the left edge */
+html.site-stella-gel .team-header__replace .header-replace__toggle {
+  width: calc(50% - 6px);
+}
+
+html.site-stella-gel .team-header__replace .header-replace__caption {
+  text-align: left;
+}
+
+html.site-stella-gel .team-header__replace .header-replace__toggle,
+html.site-stella-gel .brand-header-actions .search-picker__toggle,
+html.site-stella-gel .brand-header-actions .price-filter__toggle {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ev-black) !important;
+  box-shadow: none !important;
+  outline: 0;
+  color: #fff;
+}
+
+/* the price filter sits under the scent filter instead of in the middle of the row */
+html.site-stella-gel .brand-header-actions .brand-header-actions__price {
+  grid-column: 1;
+}
+
+html.site-stella-gel .brand-header-actions .price-filter__toggle {
+  width: 100%;
+}
+
+/* "now ordering" and "now on the site" side by side in one row, two separate chips, close to the screen edges */
+html.site-stella-gel .live-activity-row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-inline: -10px;
+}
+
+html.site-stella-gel .live-visitors,
+html.site-stella-gel .live-checkouts {
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 7px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+html.site-stella-gel .live-checkouts {
+  order: -1;
+}
+
+html.site-stella-gel .live-visitors-text,
+html.site-stella-gel .live-checkouts-text,
+html.site-stella-gel .live-visitors-text__count,
+html.site-stella-gel .live-checkouts-text__count {
+  font-size: clamp(8px, 2.45vw, 10px);
+}

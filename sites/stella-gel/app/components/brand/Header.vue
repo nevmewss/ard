@@ -7,9 +7,7 @@ const { brand } = useAppConfig()
     <div class="team-header">
       <p class="team-header__logo">{{ brand.name }}</p>
       <p class="team-header__shipping">Відправка замовлень кожен день до 18:00</p>
-      <HeaderAddresses class="team-header__stores" />
       <HeaderReplace class="team-header__replace" />
-      <SampleLeads class="team-header__samples" />
     </div>
     <div class="brand-header-actions">
       <SearchPicker kind="note" />
@@ -42,9 +40,7 @@ const { brand } = useAppConfig()
 }
 
 .team-header__replace {
-  justify-self: center;
   width: 100%;
-  max-width: 320px;
 }
 
 @media (min-width: 640px) {
