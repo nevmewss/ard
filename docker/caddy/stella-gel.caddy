@@ -1,0 +1,15 @@
+# EVELIN, copy of stella for shower gels (04.12). Its domain is not known yet: until then the site lives on an sslip.io name,
+# which resolves to the server by itself, and is kept out of search engines. With the domain, put it here in place of that name.
+evelin.173.242.48.189.sslip.io {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	import upstream 3117
+
+	log {
+		output file /var/log/caddy/stella-gel.log {
+			roll_size 20MB
+			roll_keep 10
+		}
+		format json
+	}
+}

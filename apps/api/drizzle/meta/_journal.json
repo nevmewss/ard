@@ -519,6 +519,13 @@
       "when": 1795879462317,
       "tag": "0073_parfumer_gel_site",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1796395413898,
+      "tag": "0074_stella_gel_site",
+      "breakpoints": true
     }
   ]
 }

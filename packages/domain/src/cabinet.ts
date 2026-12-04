@@ -12,11 +12,13 @@ export const CABINET_SOURCES: Record<string, string> = {
   frensis: 'Frensis',
   stella: 'Stella',
   limans: 'Limans',
-  'parfumer-gel': 'Parfumer-Gel',
+  // the OpenCart source of the site's orders, the one the gateway sends (EMILORA since 29.11, gateway 53)
+  'parfumer-gel': 'EMILORA',
+  'stella-gel': 'EVELIN',
 }
 
 /** Sources the gateway sent before the current names, counted as orders of the site they belong to. */
-const LEGACY_SOURCES: Record<string, string> = { Gandella: 'Best-Parfum' }
+const LEGACY_SOURCES: Record<string, string> = { Gandella: 'Best-Parfum', 'Parfumer-Gel': 'EMILORA' }
 
 export const GIFT_VOLUMES = [5, 10, 100] as const
 export type GiftVolume = (typeof GIFT_VOLUMES)[number]

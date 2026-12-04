@@ -236,6 +236,16 @@ var PROJECTS = [
     source: 'EMILORA',
     hosts: ['emilora.shop'],
     aliases: ['PARFUMER-GEL', 'PARFUMER GEL', 'EMILORA']
+  },
+  /* EVELIN - копия stella под гели для душа, как EMILORA (04.12). Домена
+     пока нет, сайт живёт на временном адресе sslip.io. Свой счётчик номеров,
+     в OpenCart источник "EVELIN"; гели в опенкарте не заведены, как у EMILORA. */
+  {
+    name: 'STELLA-GEL',
+    counter: 'STELLA_GEL_ORDER_NUMBER',
+    source: 'EVELIN',
+    hosts: [],
+    aliases: ['STELLA-GEL', 'STELLA GEL', 'EVELIN']
   }
 ];
 
@@ -425,12 +435,13 @@ function isTestLead_(data) {
        темой и в OpenCart темой "Заміна аромату: <текст>" - у адреса сообщений
        своего поля для текста нет. Без текста всё как в 50.
   52 - проект PARFUMER-GEL, копия parfumer под гели для душа (28.11).
-  53 - источник заказов PARFUMER-GEL в OpenCart - "EMILORA" (клиент 29.11). */
+  53 - источник заказов PARFUMER-GEL в OpenCart - "EMILORA" (клиент 29.11).
+  54 - проект STELLA-GEL (EVELIN), копия stella под гели, источник "EVELIN" (04.12). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 53
+    version: 54
   });
 }
 
