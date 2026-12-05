@@ -206,3 +206,62 @@ test('ST-15 a section with static stock is never hidden and is capped by its own
   expect(body.caps[`${world.prefix}-2`]).toBe(staticStock(`${world.prefix}-2`))
   expect(body.caps[`${world.prefix}-1`]).toBeUndefined()
 })
+
+test('SS-5 a combined section shows the products of its switched off parts, with its own tile and no part tiles', async () => {
+  const world = await makeWorld()
+  const cookie = await login()
+  const combined = `${world.prefix}-all`
+  await db.insert(sections).values({ slug: combined, title: 'Усе', parts: [`${world.prefix}-p`, `${world.prefix}-g`] })
+  const put = (items: ReturnType<typeof item>[]) =>
+    app.request('/admin/sections', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({ site: `${world.prefix}-site`, items }),
+    })
+  const catalog = async () =>
+    (await (
+      await app.request('/catalog', {
+        headers: { 'X-Site': `${world.prefix}-site`, 'X-Site-Sections': `${world.prefix}-p` },
+      })
+    ).json()) as {
+      sections: { slug: string; parts?: string[] }[]
+      menu?: { section: string }[]
+      products: { sku: string; section: string }[]
+    }
+
+  expect(
+    (await put([item(`${world.prefix}-p`, false), item(`${world.prefix}-g`, false), item(combined, true)])).status
+  ).toBe(200)
+  let body = await catalog()
+  expect(body.products.map(product => product.sku).sort()).toEqual([`${world.prefix}-1`, `${world.prefix}-2`])
+  expect(body.sections).toEqual([{ slug: combined, title: 'Усе', parts: [`${world.prefix}-p`, `${world.prefix}-g`] }])
+  expect(body.menu?.map(entry => entry.section)).toEqual([combined])
+
+  // a part switched on by itself gets its own tile again, next to the combined one
+  expect(
+    (await put([item(`${world.prefix}-p`, true), item(`${world.prefix}-g`, false), item(combined, true)])).status
+  ).toBe(200)
+  body = await catalog()
+  expect(body.sections.map(section => section.slug)).toEqual([`${world.prefix}-p`, combined])
+  expect(body.menu?.map(entry => entry.section)).toEqual([`${world.prefix}-p`, combined])
+
+  // switched off, it takes its products with it
+  expect(
+    (await put([item(`${world.prefix}-p`, false), item(`${world.prefix}-g`, false), item(combined, false)])).status
+  ).toBe(200)
+  expect((await catalog()).products).toEqual([])
+
+  // the admin shows what it gathers, and no product can be put into it
+  const list = (await (await app.request('/admin/sections', { headers: { Cookie: cookie } })).json()) as {
+    sections: { slug: string; parts?: string[] }[]
+  }
+  expect(list.sections.find(section => section.slug === combined)?.parts).toEqual([
+    `${world.prefix}-p`,
+    `${world.prefix}-g`,
+  ])
+  expect(list.sections.find(section => section.slug === `${world.prefix}-p`)?.parts).toBeUndefined()
+  const productList = (await (await app.request('/admin/products', { headers: { Cookie: cookie } })).json()) as {
+    sections: { slug: string }[]
+  }
+  expect(productList.sections.some(section => section.slug === combined)).toBe(false)
+})

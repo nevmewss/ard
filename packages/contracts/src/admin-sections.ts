@@ -1,4 +1,5 @@
-export type AdminSection = { slug: string; title: string }
+// parts - a combined section, it shows the products of these sections and has none of its own
+export type AdminSection = { slug: string; title: string; parts?: string[] }
 
 export type AdminSiteSection = {
   section: string

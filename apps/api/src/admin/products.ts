@@ -5,6 +5,7 @@ import { wizardAction, type WizardNote } from '@limans/domain/admin-price-wizard
 import { volumeFromSku } from '@limans/domain/volume'
 import { and, asc, eq, inArray } from 'drizzle-orm'
 import { db, type Tx } from '../db/client.ts'
+import { ownSection } from '../own-sections.ts'
 import { brands, images, products, sections, siteProducts, sites } from '../db/schema.ts'
 import { writeJournal } from './journal.ts'
 
@@ -78,7 +79,11 @@ export async function listProductRows(executor: Executor, skus?: string[]): Prom
 export async function listProducts(): Promise<{ products: AdminProductRow[]; sections: AdminSection[] }> {
   const [rows, sectionRows] = await Promise.all([
     listProductRows(db),
-    db.select({ slug: sections.slug, title: sections.title }).from(sections).orderBy(asc(sections.id)),
+    db
+      .select({ slug: sections.slug, title: sections.title })
+      .from(sections)
+      .where(ownSection())
+      .orderBy(asc(sections.id)),
   ])
   return { products: rows, sections: sectionRows }
 }

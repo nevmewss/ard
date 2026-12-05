@@ -19,6 +19,7 @@ import { skuInFeed } from '@limans/domain/stock'
 import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
 import * as XLSX from 'xlsx'
 import { db, type Tx } from '../db/client.ts'
+import { ownSection } from '../own-sections.ts'
 import { aromaGroups, brands, productAromaGroups, products, sections, siteProducts, sites } from '../db/schema.ts'
 import { stockFeed } from '../stock-source.ts'
 import { writeJournal } from './journal.ts'
@@ -63,6 +64,7 @@ async function storedCatalog(executor: Executor): Promise<StoredCatalog> {
       executor
         .select({ id: sections.id, slug: sections.slug, title: sections.title })
         .from(sections)
+        .where(ownSection())
         .orderBy(asc(sections.id)),
       executor.select({ title: brands.title }).from(brands).orderBy(asc(brands.id)),
       executor.select({ title: aromaGroups.title }).from(aromaGroups).orderBy(asc(aromaGroups.id)),

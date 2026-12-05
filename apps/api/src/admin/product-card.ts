@@ -13,6 +13,7 @@ import { gelCard } from '@limans/domain/gel'
 import { skuInFeed } from '@limans/domain/stock'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { db, type Tx } from '../db/client.ts'
+import { ownSection } from '../own-sections.ts'
 import {
   aromaGroups,
   brands,
@@ -106,7 +107,11 @@ export async function readCard(sku: string): Promise<AdminCard | null> {
 
 export async function cardOptions(): Promise<AdminCardOptions> {
   const [sectionRows, brandRows, groupRows, collectionRows, priceRows] = await Promise.all([
-    db.select({ slug: sections.slug, title: sections.title }).from(sections).orderBy(asc(sections.id)),
+    db
+      .select({ slug: sections.slug, title: sections.title })
+      .from(sections)
+      .where(ownSection())
+      .orderBy(asc(sections.id)),
     db.select({ title: brands.title }).from(brands).orderBy(asc(brands.id)),
     db.select({ title: aromaGroups.title }).from(aromaGroups).orderBy(asc(aromaGroups.id)),
     db.select({ slug: collections.slug, title: collections.title }).from(collections).orderBy(asc(collections.id)),
@@ -215,7 +220,7 @@ async function resolveUpdate(tx: Tx, update: AdminCardUpdate, isOwner: boolean, 
   const [section] = await tx
     .select({ id: sections.id, title: sections.title })
     .from(sections)
-    .where(eq(sections.slug, sectionSlug))
+    .where(and(eq(sections.slug, sectionSlug), ownSection()))
   if (!section) {
     return { ok: false, field: 'section' } as const
   }

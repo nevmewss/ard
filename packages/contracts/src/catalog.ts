@@ -3,6 +3,8 @@ import type { SettingKey, SettingValue } from '@limans/domain/site-settings'
 export type CatalogSection = {
   slug: string
   title: string
+  // a combined section: no product has it as its own section, it shows the products of these sections
+  parts?: string[]
 }
 
 export type CatalogCollection = {

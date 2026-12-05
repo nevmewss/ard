@@ -27,7 +27,7 @@ function withoutPhoto() {
 
 export async function listSections(): Promise<AdminSectionsList> {
   const sectionRows = await db
-    .select({ slug: sections.slug, title: sections.title })
+    .select({ slug: sections.slug, title: sections.title, parts: sections.parts })
     .from(sections)
     .orderBy(asc(sections.id))
   const rows = await db
@@ -55,7 +55,7 @@ export async function listSections(): Promise<AdminSectionsList> {
     .where(and(eq(products.isActive, true), withoutPhoto()))
     .groupBy(sections.slug)
   return {
-    sections: sectionRows,
+    sections: sectionRows.map(({ parts, ...section }) => (parts.length > 0 ? { ...section, parts } : section)),
     sites: [...bySite].map(([site, items]) => ({ site, items })),
     noPhoto: Object.fromEntries(noPhotoRows.map(row => [row.section, row.count])),
   }

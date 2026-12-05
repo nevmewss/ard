@@ -47,17 +47,44 @@ export const siteSectionsFromHeader = createMiddleware<{
   await next()
 })
 
-// null - the site has no rows in site_sections and its sections come from the header
+// null - the site has no rows in site_sections and its sections come from the header.
+// These are the sections whose products the site sells: a switched on combined section brings the products of its
+// parts even when the parts themselves are switched off.
 export async function managedSectionIds(siteId: number): Promise<number[] | null> {
+  const listed = await listedSections(siteId)
+  if (listed === null) {
+    return null
+  }
+  const parts = [...new Set(listed.flatMap(row => row.parts))]
+  const partRows =
+    parts.length === 0 ? [] : await db.select({ id: sections.id }).from(sections).where(inArray(sections.slug, parts))
+  const ids = new Set([
+    ...listed.filter(row => row.parts.length === 0).map(row => row.id),
+    ...partRows.map(row => row.id),
+  ])
+  return [...ids]
+}
+
+// null - the site has no rows in site_sections; otherwise its switched on sections, combined ones with their parts
+export async function listedSections(
+  siteId: number
+): Promise<{ id: number; slug: string; title: string; parts: string[] }[] | null> {
   const rows = await db
-    .select({ sectionId: siteSections.sectionId, enabled: siteSections.enabled })
+    .select({
+      id: sections.id,
+      slug: sections.slug,
+      title: sections.title,
+      parts: sections.parts,
+      enabled: siteSections.enabled,
+    })
     .from(siteSections)
+    .innerJoin(sections, eq(sections.id, siteSections.sectionId))
     .where(eq(siteSections.siteId, siteId))
     .orderBy(asc(siteSections.position))
   if (rows.length === 0) {
     return null
   }
-  return rows.filter(row => row.enabled).map(row => row.sectionId)
+  return rows.filter(row => row.enabled).map(({ id, slug, title, parts }) => ({ id, slug, title, parts }))
 }
 
 export async function siteMenu(siteId: number) {

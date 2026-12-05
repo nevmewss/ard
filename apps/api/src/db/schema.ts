@@ -59,6 +59,12 @@ export const sections = pgTable('sections', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   slug: text().notNull().unique(),
   title: text().notNull(),
+  // a combined section (EVELIN "Парфуми 100 мл" = women, men, unisex) has no products of its own:
+  // switched on, it shows the products of its parts. An ordinary section has none.
+  parts: text()
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
 })
 
 export const brands = pgTable(

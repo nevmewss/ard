@@ -48,6 +48,11 @@ function titleOf(slug: string): string {
   return list.value?.sections.find(section => section.slug === slug)?.title ?? slug
 }
 
+function partsOf(slug: string): string {
+  const parts = list.value?.sections.find(section => section.slug === slug)?.parts ?? []
+  return parts.map(titleOf).join(', ')
+}
+
 function isDirty(site: string): boolean {
   const saved = list.value?.sites.find(entry => entry.site === site)?.items ?? []
   return JSON.stringify(saved) !== JSON.stringify(draft[site] ?? [])
@@ -174,7 +179,9 @@ const pruneRows = computed(() =>
       <p class="sections-page__lead">
         Какие разделы показывает сайт и в каком порядке они стоят в нижнем меню. Выключенный раздел пропадает с сайта
         целиком: из меню, каталога, поиска и корзины. Товары при этом остаются в админке, остатки из опенкарта приходят
-        как раньше - раздел прячется только для покупателя. Здесь только сайты, у которых разделы ведутся в админке.
+        как раньше - раздел прячется только для покупателя. Сборный раздел (например, "Парфуми 100 мл") сам показывает
+        товары своих разделов, даже если они выключены; включённые отдельно, они остаются и своими плитками. Здесь
+        только сайты, у которых разделы ведутся в админке.
       </p>
 
       <p
@@ -224,6 +231,12 @@ const pruneRows = computed(() =>
             <div class="sections-site-list-row__name">
               <strong>{{ titleOf(item.section) }}</strong>
               <span class="sections-site-list-row__state">{{ item.enabled ? 'включён' : 'выключен' }}</span>
+              <span
+                v-if="partsOf(item.section)"
+                class="sections-site-list-row__state"
+              >
+                сам собирает: {{ partsOf(item.section) }}
+              </span>
             </div>
             <UFormField
               label="Плитка меню"

@@ -1,4 +1,11 @@
-import type { CatalogCollection, CatalogProduct, CatalogResponse, CatalogTile, Gender } from '@limans/contracts/catalog'
+import type {
+  CatalogCollection,
+  CatalogProduct,
+  CatalogResponse,
+  CatalogSection,
+  CatalogTile,
+  Gender,
+} from '@limans/contracts/catalog'
 import { fillDescriptionPlaceholders, shortDescriptionHtml } from '@limans/domain/description-html'
 import { orderHits } from '@limans/domain/hits'
 import { missingSettings, resolveSettings, type SettingKey, type SettingValue } from '@limans/domain/site-settings'
@@ -22,7 +29,7 @@ import {
   siteSettings,
   superSaleProducts,
 } from '../db/schema.ts'
-import { siteFromHeader, siteMenu, siteSectionsFromHeader, type Site } from '../middleware/site.ts'
+import { listedSections, siteFromHeader, siteMenu, siteSectionsFromHeader, type Site } from '../middleware/site.ts'
 import { shownOnSite } from '../shown-on-site.ts'
 
 const byUkrainian = new Intl.Collator('uk').compare
@@ -163,7 +170,19 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
       sectionOf.set(row.sectionId, { slug: row.sectionSlug, title: row.sectionTitle })
     }
     const shownSections = new Set(shown.map(row => row.sectionSlug))
-    const menu = (await siteMenu(site.id)).filter(item => shownSections.has(item.section))
+    let catalogSections: CatalogSection[] = [...sectionOf].sort(([a], [b]) => a - b).map(([, section]) => section)
+    // a site whose sections are switched in the admin lists only its switched on sections: the parts of a combined
+    // section that are switched off themselves sell inside it and have no page, tile or block of their own
+    const listed = await listedSections(site.id)
+    if (listed !== null) {
+      const own = new Set(listed.filter(row => row.parts.length === 0).map(row => row.slug))
+      const combined = listed
+        .filter(row => row.parts.some(part => shownSections.has(part)))
+        .map(({ slug, title, parts }) => ({ slug, title, parts }))
+      catalogSections = [...catalogSections.filter(section => own.has(section.slug)), ...combined]
+    }
+    const listedSlugs = new Set(catalogSections.map(section => section.slug))
+    const menu = (await siteMenu(site.id)).filter(item => listedSlugs.has(item.section))
     const shownIds = new Set(shown.map(row => row.id))
     const listedCollections = new Map<string, CatalogCollection>(
       collectionRows.filter(row => shownIds.has(row.productId)).map(({ slug, title }) => [slug, { slug, title }])
@@ -174,7 +193,7 @@ export const catalog = new Hono<{ Variables: { site: Site; sectionIds: number[] 
     const topSkus = shown.filter(row => row.isTop).map(row => row.sku)
 
     return c.json({
-      sections: [...sectionOf].sort(([a], [b]) => a - b).map(([, section]) => section),
+      sections: catalogSections,
       ...(listedCollections.size > 0 ? { collections: [...listedCollections.values()] } : {}),
       ...(tileRows.length > 0 ? { tiles: tileRows satisfies CatalogTile[] } : {}),
       ...(menu.length > 0 ? { menu } : {}),

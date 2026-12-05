@@ -10,7 +10,8 @@ export function useSectionCatalog(slug: string) {
 
     return {
       title: menu?.find(item => item.section === slug)?.pageTitle ?? catalog.sectionTitles[slug] ?? section.title,
-      products: products.filter(product => product.section === slug),
+      // a combined section ("Парфуми 100 мл") shows the products of its parts
+      products: products.filter(product => (section.parts ?? [slug]).includes(product.section)),
     }
   })
 }
