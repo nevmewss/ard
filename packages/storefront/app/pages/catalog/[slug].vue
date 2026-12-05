@@ -19,15 +19,22 @@ const note = ref('')
 const notes = computed(() =>
   [...new Set(sectionProducts.value.flatMap(product => product.aromaGroups))].sort((a, b) => a.localeCompare(b, 'uk'))
 )
-const withGender = slug === 'mini' || slug === 'mini10'
+const GENDERS: readonly string[] = ['women', 'men', 'unisex'] satisfies Gender[]
+// a sample takes the gender of its bottle; a bottle in a combined section ("Парфуми 100 мл") - of its own section
+const genderOf = (product: { gender?: Gender; section: string }) =>
+  product.gender ?? (GENDERS.includes(product.section) ? (product.section as Gender) : undefined)
+const withGender =
+  slug === 'mini' || slug === 'mini10' || (section.value?.parts ?? []).some(part => GENDERS.includes(part))
 const genders = ref<Gender[]>([])
 const products = computed(() => {
   const byGender = genders.value.length > 0 && genders.value.length < 3
-  return sectionProducts.value.filter(
-    product =>
+  return sectionProducts.value.filter(product => {
+    const gender = genderOf(product)
+    return (
       (!note.value || product.aromaGroups.includes(note.value)) &&
-      (!byGender || (product.gender !== undefined && genders.value.includes(product.gender)))
-  )
+      (!byGender || (gender !== undefined && genders.value.includes(gender)))
+    )
+  })
 })
 </script>
 
