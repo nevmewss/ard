@@ -107,6 +107,7 @@ onBeforeUnmount(() => {
       />
     </svg>
     <span class="push-offer-banner__text">Безкоштовна доставка</span>
+    <span class="push-offer-banner__price">0 грн</span>
   </p>
   <button
     v-else-if="variant === 'wheel'"
@@ -249,5 +250,13 @@ onBeforeUnmount(() => {
 
 .push-offer-banner__icon {
   flex: none;
+}
+
+/* owner 06.12: the buyer sees in the cart that the delivery really costs nothing */
+.push-offer-banner__price {
+  flex: none;
+  margin-left: auto;
+  font-weight: 900;
+  white-space: nowrap;
 }
 </style>

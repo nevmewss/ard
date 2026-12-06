@@ -1,5 +1,12 @@
 <script setup lang="ts">
-const { prize, stored } = defineProps<{ prize: string; stored: boolean }>()
+// text, note and button replace the bottle wording for a push discount or free delivery
+const {
+  prize,
+  stored,
+  text = '',
+  note = 'Аромат підбирає склад',
+  button = 'До кошика',
+} = defineProps<{ prize: string; stored: boolean; text?: string; note?: string; button?: string }>()
 const emit = defineEmits<{ close: []; toCart: [] }>()
 const card = useTemplateRef('card')
 const canvas = useTemplateRef('canvas')
@@ -105,18 +112,23 @@ onBeforeUnmount(() => {
       >
         <template v-if="stored">
           <span class="game-gift-card__title">Вітаємо!</span>
-          Флакон {{ prize }} мл за 1 грн - ваш подарунок до замовлення
+          {{ text || `Флакон ${prize} мл за 1 грн - ваш подарунок до замовлення` }}
         </template>
         <template v-else>Не вдалося додати подарунок у кошик. Спробуйте оновити сторінку</template>
       </p>
       <template v-if="stored">
-        <p class="game-gift-card__note">Аромат підбирає склад</p>
+        <p
+          v-if="note"
+          class="game-gift-card__note"
+        >
+          {{ note }}
+        </p>
         <button
           type="button"
           class="game-gift-card__to-cart"
           @click="emit('toCart')"
         >
-          До кошика
+          {{ button }}
         </button>
       </template>
     </div>

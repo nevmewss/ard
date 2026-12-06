@@ -38,7 +38,8 @@ function setOffer(offer: PushOffer | null, windows: boolean) {
   if (!windows || !offer || offer.token === store.shownToken) {
     return
   }
-  const popup = offer.kind === 'gift' ? 'gift' : offer.kind === 'wheel' && offer.wheelMl === null ? 'wheel' : null
+  // a discount and a free delivery celebrate too (owner 06.12): the window with confetti, like the gift
+  const popup = offer.kind !== 'wheel' ? offer.kind : offer.wheelMl === null ? 'wheel' : null
   if (popup) {
     store.popup = popup
     store.shownToken = offer.token
