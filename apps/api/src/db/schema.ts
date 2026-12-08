@@ -242,6 +242,8 @@ export const orders = pgTable(
   },
   t => [
     unique().on(t.siteId, t.attemptId),
+    // the PWA admin looks up the app orders of every install by its device, without it the leads page took 15-28 s
+    index('orders_site_browser_idx').on(t.siteId, t.browserId),
     check('orders_status_known', sql`${t.status} in ('new', 'forwarded', 'failed')`),
     check('orders_opencart_known', sql`${t.opencart} in ('created', 'test', 'skipped', 'failed', 'unknown')`),
   ]
@@ -572,6 +574,8 @@ export const pushDeliveries = pgTable(
   t => [
     unique().on(t.templateId, t.slot, t.siteId, t.browserId),
     index('push_deliveries_site_browser_idx').on(t.siteId, t.browserId),
+    // "bought by push" asks for the delivery of each order
+    index('push_deliveries_order_idx').on(t.orderId),
     check('push_deliveries_status_known', sql`${t.status} in ('sending', 'sent', 'failed', 'gone', 'unknown')`),
     check('push_deliveries_gifts_known', sql`${t.gifts} <@ array[5, 10, 100] and cardinality(${t.gifts}) <= 30`),
     check('push_deliveries_discount_percent_range', sql`${t.discountPercent} between 1 and 99`),

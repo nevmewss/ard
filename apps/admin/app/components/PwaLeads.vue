@@ -45,12 +45,13 @@ const query = computed(() => ({
 }))
 
 // "Все сайты" unticked and no site ticked: nothing to show, the server would read an empty list as all sites
-const noSites = computed(() => sites.selected.length === 0)
-const { data } = useAsyncData(
+// before the sites load the list is empty too, that is all sites
+const noSites = computed(() => sites.loaded && sites.selected.length === 0)
+const { data, status, error } = useAsyncData(
   'admin-pwa-leads',
   () => (noSites.value ? Promise.resolve(null) : api<AdminPwaLeadsResponse>('/pwa/leads', { query: query.value })),
   {
-    watch: [query],
+    watch: [query, noSites],
   }
 )
 const result = computed(() => (data.value && 'rows' in data.value ? data.value : null))
@@ -323,6 +324,18 @@ const numbers = computed<NumberCard[]>(() => {
       class="pwa-leads__note"
     >
       Сайты не выбраны. Отметьте "Все сайты" или нужные сайты в фильтре выше.
+    </p>
+    <p
+      v-else-if="!result && status === 'pending'"
+      class="pwa-leads__note"
+    >
+      Загрузка...
+    </p>
+    <p
+      v-else-if="!result && error"
+      class="pwa-leads__note"
+    >
+      Не удалось загрузить. Обновите страницу.
     </p>
     <template v-else-if="result">
       <p class="pwa-leads__note">
