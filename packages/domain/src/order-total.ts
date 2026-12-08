@@ -13,7 +13,8 @@ export function certificateLine() {
 
 export type OrderTotalInput = {
   lines: { price: number; quantity: number; feeFree?: boolean }[]
-  prize: boolean
+  // a 1 UAH bottle (game, cabinet, push), or how many of them: a gift push may give several
+  prize: boolean | number
   premiumSet: boolean
   premiumSetPrice: number
   bottleFee: number
@@ -51,7 +52,7 @@ export function orderTotal(input: OrderTotalInput): OrderTotal {
   const spray = feeUnits * input.sprayFee
   const packing = units > 0 ? input.packingFee : 0
   const premiumSet = input.premiumSet ? input.premiumSetPrice : 0
-  const prize = input.prize ? PRIZE_PRICE : 0
+  const prize = PRIZE_PRICE * (typeof input.prize === 'number' ? input.prize : input.prize ? 1 : 0)
   const subtotal = products + bottle + spray + packing + premiumSet + prize
   const fopDiscountAvailable = units > 0 ? Math.floor((subtotal * input.fopDiscountPercent + 50) / 100) : 0
   const fopDiscount = input.fop ? fopDiscountAvailable : 0

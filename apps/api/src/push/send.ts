@@ -91,7 +91,7 @@ export async function deliverPush(
       browserId: recipient.browserId,
       subscriptionId: recipient.subscriptionId,
       offerKind: template.offerKind,
-      giftMl: template.giftMl,
+      gifts: template.gifts,
       discountPercent: template.discountPercent,
       body: pushText(template.body, recipient.siteTitle),
       token,

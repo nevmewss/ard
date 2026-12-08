@@ -135,6 +135,32 @@ type NumberCard = {
   star?: boolean
 }
 
+// the bar under the numbers (owner 08.12): the orders of the table under the filters, "3 847 грн", "73,5%", "0%"
+const money = (value: number) => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} грн`
+const barShare = (value: number | null) => (value === null ? '0%' : `${String(value).replace('.', ',')}%`)
+const tableBar = computed(() => {
+  const table = result.value?.stats.table
+  if (!table) {
+    return []
+  }
+  const of = `доля от всех заказов в таблице (${table.orders}) под теми же фильтрами, кроме фильтра статуса`
+  return [
+    {
+      key: 'sum',
+      text: `Сумма заказов: ${money(table.sum)}`,
+      hint: 'Заказы в строках таблицы под выбранными фильтрами, сумма - та, что сейчас в OpenCart',
+    },
+    {
+      key: 'average',
+      text: `Средний чек: ${table.averageCheck === null ? '-' : money(table.averageCheck)}`,
+      hint: 'Сумма заказов, делённая на их число',
+    },
+    { key: 'done', text: `СЗ - ${barShare(table.shares.done)}`, hint: `Сделка завершена: ${of}` },
+    { key: 'refunded', text: `ПВ - ${barShare(table.shares.refunded)}`, hint: `Полный возврат: ${of}` },
+    { key: 'failed', text: `НЕ - ${barShare(table.shares.failed)}`, hint: `Неудавшийся: ${of}` },
+  ]
+})
+
 const numbers = computed<NumberCard[]>(() => {
   const stats = result.value?.stats
   if (!stats) {
@@ -350,6 +376,23 @@ const numbers = computed<NumberCard[]>(() => {
           </dd>
         </div>
       </dl>
+      <div class="pwa-leads-bar">
+        <UTooltip
+          v-for="cell in tableBar"
+          :key="cell.key"
+          :text="cell.hint"
+          :delay-duration="0"
+          :ui="tooltipUi"
+        >
+          <span
+            class="pwa-leads-bar__cell"
+            :data-key="cell.key"
+            tabindex="0"
+          >
+            {{ cell.text }}
+          </span>
+        </UTooltip>
+      </div>
       <PwaLeadsTable
         :page="page"
         :rows="result.rows"
@@ -466,6 +509,29 @@ const numbers = computed<NumberCard[]>(() => {
   color: var(--ui-text-muted);
   font-size: 13px;
   font-weight: 400;
+}
+
+.pwa-leads-bar {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  border: 3px solid var(--ui-text-highlighted);
+  border-radius: 8px;
+}
+
+.pwa-leads-bar__cell {
+  flex: 1 1 auto;
+  padding: 10px 16px;
+  border-right: 2px solid var(--ui-text-highlighted);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: center;
+  cursor: help;
+}
+
+.pwa-leads-bar__cell:last-child {
+  border-right: 0;
 }
 
 @media (max-width: 767px) {

@@ -540,6 +540,27 @@
       "when": 1796490250898,
       "tag": "0076_combined_sections",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1796751290189,
+      "tag": "0077_opencart_total",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1796751546357,
+      "tag": "0078_push_gifts",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1796751554885,
+      "tag": "0079_push_gifts_drop_gift_ml",
+      "breakpoints": true
     }
   ]
 }

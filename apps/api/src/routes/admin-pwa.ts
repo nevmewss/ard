@@ -161,6 +161,8 @@ export const adminPwaRoute = new Hono<AdminEnv>()
       removed: removed === undefined ? undefined : removed === 'yes',
       page: page ?? 1,
     }
-    const [leads, stats] = await Promise.all([pwaLeads(filters), pwaStats(filters)])
+    // the leads first: they ask OpenCart for the orders on the screen, the numbers then read the fresh totals
+    const leads = await pwaLeads(filters)
+    const stats = await pwaStats(filters)
     return c.json({ ...leads, stats } satisfies AdminPwaLeadsResponse)
   })

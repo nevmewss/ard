@@ -106,6 +106,7 @@ type DeliveryInput = {
   browserId: string
   offerKind: OfferKind
   giftMl?: 5 | 10 | 100
+  gifts?: (5 | 10 | 100)[]
   discountPercent?: number
   status?: 'sending' | 'sent' | 'failed' | 'gone' | 'unknown'
   opened?: boolean
@@ -142,7 +143,7 @@ async function addDelivery(input: DeliveryInput) {
         browserId: input.browserId,
         subscriptionId,
         offerKind: input.offerKind,
-        giftMl: input.giftMl ?? null,
+        gifts: input.gifts ?? (input.giftMl === undefined ? null : [input.giftMl]),
         discountPercent: input.discountPercent ?? null,
         token,
         status: input.status ?? 'sent',
@@ -171,7 +172,7 @@ function hoursAgo(hours: number) {
 }
 
 function giftOffer(token: string, giftMl: 5 | 10 | 100) {
-  return { kind: 'gift', token, giftMl }
+  return { kind: 'gift', token, gifts: [giftMl], giftMl }
 }
 
 function discountOffer(token: string, percent: number) {
@@ -1186,7 +1187,13 @@ test('PO-15 the offer ends at the earlier of 24 hours and the next delivered pus
   await addDelivery({ shop, browserId: nextPushBrowser, offerKind: 'gift', giftMl: 5, sentAt: hoursAgo(3) })
   await addDelivery({ shop, browserId: nextPushBrowser, offerKind: 'none', opened: false, sentAt: hoursAgo(2) })
   await addDelivery({ shop, browserId: expiredLatestBrowser, offerKind: 'gift', giftMl: 5, sentAt: hoursAgo(3) })
-  await addDelivery({ shop, browserId: expiredLatestBrowser, offerKind: 'discount', discountPercent: 20, sentAt: hoursAgo(25) })
+  await addDelivery({
+    shop,
+    browserId: expiredLatestBrowser,
+    offerKind: 'discount',
+    discountPercent: 20,
+    sentAt: hoursAgo(25),
+  })
 
   const nextPush = await getOffer(shop.slug, nextPushBrowser)
   const expiredLatest = await getOffer(shop.slug, expiredLatestBrowser)
@@ -1243,7 +1250,10 @@ test('PO-15 a retry with the same attemptId after 24 hours is 409 total_changed 
   const failed = await postOrder(shop, { lines, expectedTotal: 219, browserId, pushToken: delivery.token })
   expect(failed.status).toBe(502)
   const order = await savedOrder(shop, failed.attemptId)
-  await db.update(pushDeliveries).set({ sentAt: hoursAgo(25) }).where(eq(pushDeliveries.id, delivery.id))
+  await db
+    .update(pushDeliveries)
+    .set({ sentAt: hoursAgo(25) })
+    .where(eq(pushDeliveries.id, delivery.id))
   await setGateway(shop.project, 'ok')
   const bodiesBefore = await gatewayBodies(shop.project)
 
@@ -1259,4 +1269,41 @@ test('PO-15 a retry with the same attemptId after 24 hours is 409 total_changed 
   expect(retry.body).toEqual(conflict(218, { pushOffer: null }))
   expect((await deliveryRow(delivery.id)).orderId).toBe(order.id)
   expect(await gatewayBodies(shop.project)).toEqual(bodiesBefore)
+})
+
+test('PO-6 a push with several gifts puts one line per volume, the bottles as the quantity, each 1 UAH in the total', async () => {
+  const shop = await setupShop()
+  const browserId = randomUUID()
+  const delivery = await addDelivery({ shop, browserId, offerKind: 'gift', gifts: [5, 5, 100] })
+  const sku = shop.skus[0]!
+
+  expect((await getOffer(shop.slug, browserId)).body?.offer).toEqual({
+    kind: 'gift',
+    token: delivery.token,
+    gifts: [5, 5, 100],
+    giftMl: 5,
+  })
+
+  // 2 * 173 + bottle 22 + spray 22 + packing 23 + three gifts 3
+  const result = await postOrder(shop, {
+    lines: [{ sku, quantity: 2 }],
+    expectedTotal: 416,
+    browserId,
+    pushToken: delivery.token,
+  })
+
+  expect(result.status).toBe(200)
+  const order = await savedOrder(shop, result.attemptId)
+  expect(order.total).toBe(416)
+  expect(
+    (await linesOf(order.id))
+      .filter(line => line.kind === 'prize')
+      .map(line => [line.sku, line.price, line.quantity])
+      .sort()
+  ).toEqual([
+    ['PUSH-GIFT-100ML', 1, 1],
+    ['PUSH-GIFT-5ML', 1, 2],
+  ])
+  const [body] = await gatewayBodies(shop.project)
+  expect(body).toMatchObject({ value: 416 })
 })

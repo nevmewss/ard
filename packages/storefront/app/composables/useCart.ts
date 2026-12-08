@@ -93,7 +93,9 @@ export function useCart() {
     fopDiscountPercent: settings.number('cart.fopDiscount') ?? 0,
   }))
   const rates = computed(() => order.serverRates ?? catalogRates.value)
-  const hasPrize = computed(() => gift.value !== null || push.giftMl.value !== null)
+  const hasPrize = computed(() => gift.value !== null || push.gifts.value !== null)
+  // several bottles of a gift push are 1 UAH each, as the server counts them
+  const prizeCount = computed(() => push.gifts.value?.length ?? (gift.value !== null ? 1 : 0))
   function totalWith(withRates: OrderRates, withoutPush = false) {
     return orderTotal({
       lines: rows.value.map(row => ({
@@ -101,7 +103,7 @@ export function useCart() {
         quantity: row.quantity,
         feeFree: row.product.section === FEE_FREE_SECTION,
       })),
-      prize: hasPrize.value,
+      prize: prizeCount.value,
       premiumSet: checkout.premiumSet,
       ...withRates,
       fop: checkout.fop,

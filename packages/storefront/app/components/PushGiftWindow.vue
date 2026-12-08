@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const store = usePushOfferStore()
 const cart = useCartStore()
-const { giftMl, percent, delivery } = usePushOffer()
+const { gifts, percent, delivery } = usePushOffer()
 
 function close() {
   store.popup = null
@@ -15,9 +15,10 @@ function toCart() {
 
 <template>
   <GameGift
-    v-if="store.popup === 'gift' && giftMl"
-    :prize="String(giftMl)"
+    v-if="store.popup === 'gift' && gifts"
+    :prize="String(gifts[0])"
     stored
+    :text="pushGiftWindowText(gifts)"
     @close="close"
     @to-cart="toCart"
   />

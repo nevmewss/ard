@@ -429,12 +429,14 @@ function isTestLead_(data) {
   53 - источник заказов PARFUMER-GEL в OpenCart - "EMILORA" (клиент 29.11).
   54 - проект STELLA-GEL (EVELIN), копия stella под гели, источник "EVELIN" (04.12).
   55 - проекта STELLA-GEL больше нет: EVELIN стал сайтом stella, проект STELLA (04.12).
-  56 - домен STELLA (EVELIN) - evelin-g.shop, прежний stella-parfum.shop вторым в hosts (04.12). */
+  56 - домен STELLA (EVELIN) - evelin-g.shop, прежний stella-parfum.shop вторым в hosts (04.12).
+  57 - подарков пуша в заказе может быть несколько: строки `PUSH-GIFT-<n>ML` со штуками,
+       `wheel_prize` - цена всех флаконов вместе, 2 × 5 мл и 100 мл дают 3 (08.12). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 56
+    version: 57
   });
 }
 
@@ -1739,13 +1741,15 @@ function buildProducts_(data) {
       continue;
     }
 
+    /* Подарков пуша может быть несколько (08.12): строка на объём, флаконы - её штуки,
+       в options `wheel_prize` уходит цена всех флаконов вместе. */
     var pushGift = model.match(PUSH_GIFT_RE);
     if (pushGift) {
       if (!hasPushGift) {
         hasPushGift = true;
         pushGiftMl = Number(pushGift[1]);
-        pushGiftPrice = Number(item.price) || 0;
       }
+      pushGiftPrice += (Number(item.price) || 0) * Math.max(1, Number(item.quantity) || 1);
       continue;
     }
 

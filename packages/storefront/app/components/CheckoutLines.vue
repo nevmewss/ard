@@ -4,7 +4,8 @@ import { formatPrice } from '@limans/domain/price'
 
 const { rows, setQuantity } = useCart()
 const gift = useCabinetGift()
-const { delivery, giftMl: pushGiftMl, refuseGift } = usePushOffer()
+const { delivery, gifts: pushGifts, refuseGift } = usePushOffer()
+const pushGiftGroups = computed(() => pushGiftGroupsOf(pushGifts.value))
 const certificate = useCertificateStore()
 const productTitle = useProductTitle()
 const linePriceNote = useSiteConfig().checkout?.linePriceNote
@@ -80,10 +81,12 @@ const linePriceNote = useSiteConfig().checkout?.linePriceNote
       :prize="String(gift)"
     />
     <PrizeLine
-      v-if="pushGiftMl"
+      v-for="[volume, count] in pushGiftGroups"
+      :key="`push-${volume}`"
       push
       class="checkout-lines__prize"
-      :prize="String(pushGiftMl)"
+      :prize="String(volume)"
+      :count="count"
       @remove="refuseGift"
     />
     <PushOfferBanner

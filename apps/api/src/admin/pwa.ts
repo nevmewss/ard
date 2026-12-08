@@ -6,8 +6,9 @@ import type {
   AdminPwaOrderStats,
   AdminPwaSettings,
   AdminPwaStats,
+  AdminPwaTableStats,
 } from '@limans/contracts/admin-pwa'
-import { statusGroup, type GiftVolume } from '@limans/domain/cabinet'
+import { STATUS_DONE, STATUS_FAILED, STATUS_REFUNDED, statusGroup, type GiftVolume } from '@limans/domain/cabinet'
 import {
   pushOfferText,
   pushScheduleText,
@@ -19,6 +20,7 @@ import {
   PWA_DEVICE_PLATFORM,
   PWA_ORDER_STATUS_IDS,
   pwaDeviceOf,
+  pwaPercent,
   pwaShares,
   type PwaDevice,
   type PwaOrderStatus,
@@ -40,6 +42,7 @@ import {
   sites,
 } from '../db/schema.ts'
 import { env } from '../env.ts'
+import { refreshShownOrders } from '../order-status-refresh.ts'
 import { dayStart, writeJournal } from './journal.ts'
 import { writeNew } from './photos.ts'
 import { kyivToday } from './stats.ts'
@@ -56,7 +59,7 @@ type TemplateRow = typeof pushTemplates.$inferSelect
 function templateView(row: TemplateRow): AdminPushTemplate {
   return {
     ...row,
-    giftMl: row.giftMl as GiftVolume | null,
+    gifts: row.gifts as GiftVolume[] | null,
     sendAt: row.sendAt?.toISOString() ?? null,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
@@ -114,7 +117,8 @@ function values(input: PushTemplateInput) {
     body: input.body,
     image: input.image,
     offerKind: input.offerKind,
-    giftMl: input.giftMl,
+    // ascending, so the same bottles in another order are no change and read the same everywhere
+    gifts: input.gifts === null ? null : [...input.gifts].sort((a, b) => a - b),
     discountPercent: input.discountPercent,
     scheduleKind: input.scheduleKind,
     sendAt: input.sendAt === null ? null : new Date(input.sendAt),
@@ -275,6 +279,9 @@ const firstAppOrder = (column: SQL) =>
 const lastAppOrder = (column: SQL | PgColumn) =>
   sql`(select ${column} from ${orders} where ${orders.siteId} = ${pwaInstalls.siteId} and ${orders.browserId} = ${pwaInstalls.browserId} and ${orders.fromApp} and ${orders.status} = 'forwarded' order by ${orders.createdAt} desc, ${orders.id} desc limit 1)`
 
+// the total OpenCart holds now (a manager may change the order on the phone), our own until OpenCart answered
+const orderTotal = sql<number>`coalesce(${orders.opencartTotal}, ${orders.total})`
+
 // an order took the push offer when the push delivery it claimed points at it
 const tookPush = sql`exists (select 1 from ${pushDeliveries} where ${pushDeliveries.orderId} = ${orders.id})`
 
@@ -324,7 +331,7 @@ async function appOrderStats(filters: PwaLeadFilters): Promise<AdminPwaOrderStat
     .select({
       bought: sql<number>`count(*)::int`,
       boughtPush: sql<number>`(count(*) filter (where ${tookPush}))::int`,
-      averageCheck: sql<number | null>`round(avg(${orders.total}))::int`,
+      averageCheck: sql<number | null>`round(avg(${orderTotal}))::int`,
     })
     .from(orders)
     .innerJoin(sites, eq(sites.id, orders.siteId))
@@ -371,6 +378,41 @@ export async function pwaStats(filters: PwaLeadFilters): Promise<AdminPwaStats> 
     removed,
     days: periodDays(filters.from ?? firstConsentDay, filters.to),
     orders: await appOrderStats(filters),
+    table: await tableOrderStats(filters),
+  }
+}
+
+// the bar under the numbers: the orders of the table rows, as the table shows them; the status filter narrows the sum and
+// the average check, the shares stay of all orders under the other filters, 100 push orders with 10 done give 10%
+async function tableOrderStats(filters: PwaLeadFilters): Promise<AdminPwaTableStats> {
+  const lastId = lastAppOrder(orders.id)
+  const lastStatus = lastAppOrder(orders.opencartStatusId)
+  const shown = filters.orderStatus
+    ? sql`${lastStatus} = ${PWA_ORDER_STATUS_IDS[filters.orderStatus]}`
+    : sql`${lastId} is not null`
+  const withStatus = (statusId: number) => sql<number>`(count(*) filter (where ${lastStatus} = ${statusId}))::int`
+  const [row] = await db
+    .select({
+      orders: sql<number>`count(${lastId})::int`,
+      done: withStatus(STATUS_DONE),
+      refunded: withStatus(STATUS_REFUNDED),
+      failed: withStatus(STATUS_FAILED),
+      shown: sql<number>`(count(*) filter (where ${shown}))::int`,
+      sum: sql<number>`(coalesce(sum(${lastAppOrder(orderTotal)}) filter (where ${shown}), 0))::int`,
+    })
+    .from(pwaInstalls)
+    .innerJoin(sites, eq(sites.id, pwaInstalls.siteId))
+    .where(leadCondition({ ...filters, orderStatus: undefined }))
+  const { orders: count, done, refunded, failed, shown: shownCount, sum } = row!
+  return {
+    orders: count,
+    sum,
+    averageCheck: shownCount === 0 ? null : Math.round(sum / shownCount),
+    shares: {
+      done: pwaPercent(done, count),
+      refunded: pwaPercent(refunded, count),
+      failed: pwaPercent(failed, count),
+    },
   }
 }
 
@@ -381,9 +423,9 @@ function periodDays(from: string | null, to: string | undefined): number {
   return from && from <= last ? (Date.parse(last) - Date.parse(from)) / 86_400_000 + 1 : 0
 }
 
-export async function pwaLeads(filters: PwaLeadFilters) {
+function leadCondition(filters: PwaLeadFilters) {
   const byOrder = filters.bought === true || filters.pushOrder === true
-  const where = and(
+  return and(
     siteCondition(filters),
     deviceCondition(filters),
     byOrder ? appOrderIn(filters, filters.pushOrder === true) : eventIn(installBase, filters),
@@ -396,6 +438,10 @@ export async function pwaLeads(filters: PwaLeadFilters) {
     filters.pushOrder === false ? sql`not ${appOrderIn(filters, true)}` : undefined,
     filters.removed === undefined ? undefined : sql`(${removedAt} is not null) = ${filters.removed}`
   )
+}
+
+export async function pwaLeads(filters: PwaLeadFilters) {
+  const where = leadCondition(filters)
   const [counted] = await db
     .select({ total: sql<number>`count(*)::int` })
     .from(pwaInstalls)
@@ -423,7 +469,10 @@ export async function pwaLeads(filters: PwaLeadFilters) {
     .orderBy(sql`${installBase} desc`, sql`${pwaInstalls.id} desc`)
     .limit(PWA_LEADS_PAGE_SIZE)
     .offset((filters.page - 1) * PWA_LEADS_PAGE_SIZE)
-  const lastOrders = await leadOrders(rows.flatMap(row => (row.lastOrderId === null ? [] : [row.lastOrderId])))
+  const orderIds = rows.flatMap(row => (row.lastOrderId === null ? [] : [row.lastOrderId]))
+  // the orders on the screen are asked of OpenCart right now, so a total changed on the phone shows at once
+  await refreshShownOrders(orderIds)
+  const lastOrders = await leadOrders(orderIds)
   return {
     rows: rows.map((row): AdminPwaLeadRow => ({
       id: row.id,
@@ -456,7 +505,7 @@ async function leadOrders(ids: number[]): Promise<Map<number, AdminPwaLeadOrder>
     .select({
       id: orders.id,
       number: orders.orderNumber,
-      total: orders.total,
+      total: orderTotal,
       statusId: orders.opencartStatusId,
       push: sql<boolean>`${tookPush}`,
     })

@@ -20,7 +20,8 @@ const rows = computed(() =>
       const change = seconds != null && before ? roundPercent(((seconds - before) / before) * 100) : null
       return { ...site, visits: value?.visits ?? 0, seconds, change }
     })
-    .sort((a, b) => (b.seconds ?? -1) - (a.seconds ?? -1))
+    // most visits first (owner 08.12), the longer time breaks a tie
+    .sort((a, b) => b.visits - a.visits || (b.seconds ?? -1) - (a.seconds ?? -1))
 )
 
 function roundPercent(percent: number): number {

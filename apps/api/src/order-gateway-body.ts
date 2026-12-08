@@ -2,7 +2,7 @@ import type { OrderRequest } from '@limans/domain/order'
 import { cabinetGiftLine } from '@limans/domain/cabinet'
 import { PREMIUM_SET, certificateLine, prizeLine, type OrderRates, type OrderTotal } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
-import { pushGiftLine } from '@limans/domain/push-offer'
+import { pushGiftLines } from '@limans/domain/push-offer'
 
 export type OrderLine = {
   kind: 'product' | 'prize' | 'certificate' | 'premium_set'
@@ -21,7 +21,7 @@ export function orderLines(
   premiumSetPrice: number,
   premiumSetTitle: string,
   giftVolumeMl: number | null = null,
-  pushGiftMl: number | null = null
+  pushGiftMls: readonly number[] = []
 ): OrderLine[] {
   return [
     ...products.map(line => ({ ...line, kind: 'product' as const })),
@@ -36,18 +36,14 @@ export function orderLines(
           },
         ]
       : []),
-    ...(pushGiftMl !== null
-      ? [
-          {
-            kind: 'prize' as const,
-            productId: null,
-            ...pushGiftLine(pushGiftMl),
-            quantity: 1,
-            sale: false,
-          },
-        ]
-      : []),
-    ...(order.prize && giftVolumeMl === null && pushGiftMl === null
+    // one line per volume, the bottles of one volume as its quantity
+    ...pushGiftLines(pushGiftMls).map(line => ({
+      kind: 'prize' as const,
+      productId: null,
+      ...line,
+      sale: false,
+    })),
+    ...(order.prize && giftVolumeMl === null && pushGiftMls.length === 0
       ? [
           {
             kind: 'prize' as const,

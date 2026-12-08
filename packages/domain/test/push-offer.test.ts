@@ -3,7 +3,9 @@ import {
   pushBlockText,
   pushDiscountPrice,
   pushGiftLine,
-  pushGiftVolume,
+  pushGiftLines,
+  pushGifts,
+  pushGiftsText,
   PUSH_OFFER_MS,
   pushOfferSecondsLeft,
   pushOrderOffer,
@@ -26,36 +28,37 @@ test('PO-6 the gift line is PUSH-GIFT-<n>ML, "Подарунок з пуша <n>
   expect(pushGiftLine(100)).toEqual({ sku: 'PUSH-GIFT-100ML', title: 'Подарунок з пуша 100 мл', price: 1 })
 })
 
-test('PO-6 the gift volume of an order offer is the gift ml of a gift and the spun ml of a wheel, and null for a discount and a delivery', () => {
-  const gift: PushOrderOffer = { kind: 'gift', token: TOKEN, giftMl: 100 }
+test('PO-6 the gift bottles of an order offer are the gifts of a gift and the spun ml of a wheel, none for a discount and a delivery', () => {
+  const gift: PushOrderOffer = { kind: 'gift', token: TOKEN, gifts: [5, 5, 100], giftMl: 5 }
   const wheel: PushOrderOffer = { kind: 'wheel', token: TOKEN, wheelMl: 10 }
   const discount: PushOrderOffer = { kind: 'discount', token: TOKEN, percent: 20 }
   const delivery: PushOrderOffer = { kind: 'delivery', token: TOKEN }
 
-  expect(pushGiftVolume(gift)).toBe(100)
-  expect(pushGiftVolume(wheel)).toBe(10)
-  expect(pushGiftVolume(discount)).toBeNull()
-  expect(pushGiftVolume(delivery)).toBeNull()
+  expect(pushGifts(gift)).toEqual([5, 5, 100])
+  expect(pushGifts(wheel)).toEqual([10])
+  expect(pushGifts(discount)).toEqual([])
+  expect(pushGifts(delivery)).toEqual([])
 })
 
 test('PO-4 a wheel that was not spun makes no order offer, every other offer stays as it is', () => {
   const unspun: PushOffer = { kind: 'wheel', token: TOKEN, wheelMl: null }
   const spun: PushOffer = { kind: 'wheel', token: TOKEN, wheelMl: 5 }
-  const gift: PushOffer = { kind: 'gift', token: TOKEN, giftMl: 10 }
+  const gift: PushOffer = { kind: 'gift', token: TOKEN, gifts: [10], giftMl: 10 }
   const discount: PushOffer = { kind: 'discount', token: TOKEN, percent: 7 }
   const delivery: PushOffer = { kind: 'delivery', token: TOKEN }
 
   expect(pushOrderOffer(unspun)).toBeNull()
   expect(pushOrderOffer(spun)).toEqual({ kind: 'wheel', token: TOKEN, wheelMl: 5 })
-  expect(pushOrderOffer(gift)).toEqual({ kind: 'gift', token: TOKEN, giftMl: 10 })
+  expect(pushOrderOffer(gift)).toEqual({ kind: 'gift', token: TOKEN, gifts: [10], giftMl: 10 })
   expect(pushOrderOffer(discount)).toEqual({ kind: 'discount', token: TOKEN, percent: 7 })
   expect(pushOrderOffer(delivery)).toEqual({ kind: 'delivery', token: TOKEN })
 })
 
 test('PO-12 the block text is "скидка N%", "<n> мл подарок", "бесплатная доставка" and "барабан, <n> мл подарок"', () => {
   expect(pushBlockText({ kind: 'discount', token: TOKEN, percent: 20 })).toBe('скидка 20%')
-  expect(pushBlockText({ kind: 'gift', token: TOKEN, giftMl: 5 })).toBe('5 мл подарок')
-  expect(pushBlockText({ kind: 'gift', token: TOKEN, giftMl: 100 })).toBe('100 мл подарок')
+  expect(pushBlockText({ kind: 'gift', token: TOKEN, gifts: [5], giftMl: 5 })).toBe('5 мл подарок')
+  expect(pushBlockText({ kind: 'gift', token: TOKEN, gifts: [100], giftMl: 100 })).toBe('100 мл подарок')
+  expect(pushBlockText({ kind: 'gift', token: TOKEN, gifts: [5, 5, 100], giftMl: 5 })).toBe('подарки 2 × 5 мл + 100 мл')
   expect(pushBlockText({ kind: 'delivery', token: TOKEN })).toBe('бесплатная доставка')
   expect(pushBlockText({ kind: 'wheel', token: TOKEN, wheelMl: 10 })).toBe('барабан, 10 мл подарок')
 })
@@ -81,4 +84,13 @@ test('PO-15 the offer lives 24 hours: the seconds left are ceil((sentAt + 24 h -
   expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS))).toBeLessThanOrEqual(0)
   expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS + 1))).toBeLessThanOrEqual(0)
   expect(pushOfferSecondsLeft(sentAt, after(PUSH_OFFER_MS + 5_000))).toBe(-5)
+})
+
+test('PO-6 several gift bottles: one line per volume with the bottles as the quantity, smallest first', () => {
+  expect(pushGiftLines([100, 5, 5])).toEqual([
+    { sku: 'PUSH-GIFT-5ML', title: 'Подарунок з пуша 5 мл', price: 1, quantity: 2 },
+    { sku: 'PUSH-GIFT-100ML', title: 'Подарунок з пуша 100 мл', price: 1, quantity: 1 },
+  ])
+  expect(pushGiftsText([10])).toBe('10 мл')
+  expect(pushGiftsText([100, 5, 5, 10])).toBe('2 × 5 мл + 10 мл + 100 мл')
 })

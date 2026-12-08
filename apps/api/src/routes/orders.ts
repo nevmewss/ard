@@ -5,7 +5,7 @@ import { FEE_FREE_SECTION, MIN_ORDER_PRODUCTS, orderTotal } from '@limans/domain
 import {
   pushBlockText,
   pushDiscountPrice,
-  pushGiftVolume,
+  pushGifts,
   pushOrderOffer,
   type PushOrderOffer,
 } from '@limans/domain/push-offer'
@@ -134,16 +134,17 @@ export const ordersRoute = new Hono<{ Variables: { site: Site; sectionIds: numbe
       const percent = offer?.kind === 'discount' ? offer.percent : null
       const priced =
         percent === null ? found : found.map(line => ({ ...line, price: pushDiscountPrice(line.price, percent) }))
-      const pushGiftMl = offer ? pushGiftVolume(offer) : null
+      const pushGiftMls = offer ? pushGifts(offer) : []
       // the gift of the cabinet, of the push and the prize from the game are the same 1 UAH bottle, an order carries one of them
       const totals = orderTotal({
         lines: priced,
-        prize: order.prize !== null || gift !== null || pushGiftMl !== null,
+        // several bottles of a gift push are 1 UAH each
+        prize: pushGiftMls.length > 0 ? pushGiftMls.length : order.prize !== null || gift !== null,
         premiumSet: order.premiumSet,
         ...rates,
         fop: order.fop,
       })
-      return { gift, lines: priced, pushGiftMl, totals }
+      return { gift, lines: priced, pushGiftMls, totals }
     }
 
     const live =
@@ -177,7 +178,7 @@ export const ordersRoute = new Hono<{ Variables: { site: Site; sectionIds: numbe
       rates.premiumSetPrice,
       premiumSetTitle,
       priced.gift?.volumeMl ?? null,
-      priced.pushGiftMl
+      priced.pushGiftMls
     )
     const gatewayBody = orderGatewayBody({
       project,

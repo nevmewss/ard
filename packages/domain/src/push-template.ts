@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { GIFT_VOLUMES } from './cabinet.ts'
+import { pushGiftsText } from './push-offer.ts'
 
 export const PUSH_OFFER_KINDS = ['gift', 'discount', 'delivery', 'wheel', 'none'] as const
 export const PUSH_SCHEDULE_KINDS = ['once', 'daily', 'after_consent'] as const
@@ -7,6 +8,8 @@ export const PUSH_SCHEDULE_KINDS = ['once', 'daily', 'after_consent'] as const
 export const PUSH_TITLE_MAX = 80
 export const PUSH_BODY_MAX = 250
 export const PUSH_DELAY_HOURS_MAX = 720
+// bottles in one gift push; each is 1 UAH, the cap only guards the form from a slip of the finger
+export const PUSH_GIFTS_MAX = 30
 
 // the file name of an uploaded template image, admin/pwa.ts saves it under IMAGES_DIR/original/push
 export const PUSH_IMAGE_PATH = /^\/images\/original\/push\/[0-9a-f]{12}\.jpg$/
@@ -19,7 +22,7 @@ export type PushTemplateField =
   | 'body'
   | 'image'
   | 'offerKind'
-  | 'giftMl'
+  | 'gifts'
   | 'discountPercent'
   | 'scheduleKind'
   | 'sendAt'
@@ -54,7 +57,8 @@ const baseSchema = z.strictObject({
   body: text(PUSH_BODY_MAX),
   image: z.string().regex(PUSH_IMAGE_PATH).nullable(),
   offerKind: z.enum(PUSH_OFFER_KINDS),
-  giftMl: z.literal(GIFT_VOLUMES).nullable(),
+  // one entry per bottle, 2 × 5 мл and 1 × 100 мл is [5, 5, 100] (owner 08.12: any number of gifts)
+  gifts: z.array(z.literal(GIFT_VOLUMES)).min(1, 'required').max(PUSH_GIFTS_MAX, 'too_long').nullable(),
   discountPercent: z.number().int().min(1).max(99).nullable(),
   scheduleKind: z.enum(PUSH_SCHEDULE_KINDS),
   sendAt: z.iso.datetime({ offset: true }).nullable(),
@@ -66,12 +70,12 @@ const baseSchema = z.strictObject({
   enabled: z.boolean(),
 })
 
-const OFFER_FIELDS = ['giftMl', 'discountPercent'] as const
+const OFFER_FIELDS = ['gifts', 'discountPercent'] as const
 const SCHEDULE_FIELDS = ['sendAt', 'dailyTime', 'delayHours'] as const
 
 // an offer and a schedule each carry exactly the one field of their kind, the others stay null
 const offerField: Record<PushOfferKind, (typeof OFFER_FIELDS)[number] | null> = {
-  gift: 'giftMl',
+  gift: 'gifts',
   discount: 'discountPercent',
   delivery: null,
   wheel: null,
@@ -113,12 +117,12 @@ export function pushTemplateProblems(input: unknown): { field: PushTemplateField
   }))
 }
 
-type OfferParts = { offerKind: PushOfferKind; giftMl: number | null; discountPercent: number | null }
+type OfferParts = { offerKind: PushOfferKind; gifts: readonly number[] | null; discountPercent: number | null }
 
 export function pushOfferText(template: OfferParts): string {
   switch (template.offerKind) {
     case 'gift':
-      return `Подарок ${template.giftMl} мл`
+      return `Подарок ${pushGiftsText(template.gifts ?? [])}`
     case 'discount':
       return `Скидка ${template.discountPercent}%`
     case 'delivery':

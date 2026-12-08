@@ -3,7 +3,7 @@ import { cabinetGiftLine, phoneLast9 } from '@limans/domain/cabinet'
 import { phoneDigits } from '@limans/domain/phone'
 import { MIN_ORDER_PRODUCTS, PREMIUM_SET, type OrderRates } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
-import { pushGiftLine, type PushOffer } from '@limans/domain/push-offer'
+import { pushGiftLines, type PushOffer } from '@limans/domain/push-offer'
 
 const ATTEMPT_KEY = 'orderAttempt'
 const TIMEOUT_MS = 30_000
@@ -103,15 +103,16 @@ export function useOrderSubmit() {
     }
   }
 
-  function prizeLine() {
-    const pushMl = push.giftMl.value
-    if (pushMl) {
-      return pushGiftLine(pushMl)
+  // the 1 UAH bottles of the order as purchase lines: those of a push (one line per volume) or the cabinet gift
+  function prizeLines() {
+    const pushGifts = push.gifts.value
+    if (pushGifts) {
+      return pushGiftLines(pushGifts)
     }
-    return gift.value ? cabinetGiftLine(gift.value) : null
+    return gift.value ? [{ ...cabinetGiftLine(gift.value), quantity: 1 }] : []
   }
 
-  function reportPurchase(body: OrderRequest, prize: ReturnType<typeof prizeLine>) {
+  function reportPurchase(body: OrderRequest, prizes: ReturnType<typeof prizeLines>) {
     const items = [
       ...rows.value.map(row => ({
         sku: row.product.sku,
@@ -119,7 +120,7 @@ export function useOrderSubmit() {
         price: row.price,
         quantity: row.quantity,
       })),
-      ...(prize ? [{ ...prize, quantity: 1 }] : []),
+      ...prizes,
       ...(body.premiumSet
         ? [{ ...PREMIUM_SET, title: text('cart.setTitle'), price: rates.value.premiumSetPrice, quantity: 1 }]
         : []),
@@ -132,7 +133,7 @@ export function useOrderSubmit() {
     total: number,
     withCertificate: boolean,
     giftMl: number | null,
-    prize: ReturnType<typeof prizeLine>
+    prizes: ReturnType<typeof prizeLines>
   ) {
     rememberOrder(
       rows.value.map(row => ({
@@ -146,7 +147,10 @@ export function useOrderSubmit() {
       cabinetExtras(totals.value, {
         setTitle: text('cart.setTitle'),
         sprayLabel: useSiteConfig().cart.sprayLabel,
-        prize: prize?.title ?? null,
+        prize:
+          prizes.length === 0
+            ? null
+            : prizes.map(line => (line.quantity > 1 ? `${line.title} × ${line.quantity}` : line.title)).join(', '),
         certificate: withCertificate,
         fopPercent: rates.value.fopDiscountPercent,
       }),
@@ -207,7 +211,7 @@ export function useOrderSubmit() {
       return
     }
     const giftMl = gift.value
-    const prize = prizeLine()
+    const prizes = prizeLines()
     order.sending = true
     order.failed = false
     order.notice = ''
@@ -229,8 +233,8 @@ export function useOrderSubmit() {
           })
         | undefined
       if (response.status === 200) {
-        reportPurchase(parsed.data, prize)
-        succeed(answer?.orderNumber ?? null, parsed.data.expectedTotal, parsed.data.certificate, giftMl, prize)
+        reportPurchase(parsed.data, prizes)
+        succeed(answer?.orderNumber ?? null, parsed.data.expectedTotal, parsed.data.certificate, giftMl, prizes)
         if (parsed.data.pushToken) {
           push.forgetOffer()
         }

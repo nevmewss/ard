@@ -6,7 +6,9 @@ const emit = defineEmits<{ checkout: [] }>()
 const cart = useCartStore()
 const order = useOrderStore()
 const gift = useCabinetGift()
-const { delivery, wheelToSpin, giftMl: pushGiftMl, refuseGift } = usePushOffer()
+const { delivery, wheelToSpin, gifts: pushGifts, refuseGift } = usePushOffer()
+// one line per volume of the push bottles, 2 × 5 мл is one line with the count
+const pushGiftGroups = computed(() => pushGiftGroupsOf(pushGifts.value))
 const certificate = useCertificateStore()
 const { rows, goneProducts, totals, fullTotals, hasPrize, forget } = useCart()
 const productTitle = useProductTitle()
@@ -79,9 +81,11 @@ onMounted(() => continueButton.value?.focus())
         :prize="String(gift)"
       />
       <PrizeLine
-        v-if="pushGiftMl"
+        v-for="[volume, count] in pushGiftGroups"
+        :key="`push-${volume}`"
         push
-        :prize="String(pushGiftMl)"
+        :prize="String(volume)"
+        :count="count"
         @remove="refuseGift"
       />
       <CertificateLine v-if="certificate.inCart" />

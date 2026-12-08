@@ -63,8 +63,11 @@ function tildaNumber() {
   return `T${randomUUID().replace(/-/g, '').slice(0, 12)}`
 }
 
-function ok(statusId: number): Answer {
-  return { status: 200, body: { success: true, order: { status_id: statusId } } }
+function ok(statusId: number, total?: number): Answer {
+  return {
+    status: 200,
+    body: { success: true, order: { status_id: statusId, ...(total === undefined ? {} : { total }) } },
+  }
 }
 
 async function siteId() {
@@ -82,6 +85,7 @@ type OrderSeed = {
   tildaNumber?: string | null
   statusId?: number | null
   checkedAt?: Date | null
+  total?: number | null
 }
 
 async function addOrder(seed: OrderSeed = {}) {
@@ -115,6 +119,7 @@ async function addOrder(seed: OrderSeed = {}) {
       fromApp: seed.fromApp ?? true,
       opencartStatusId: seed.statusId ?? null,
       opencartStatusCheckedAt: seed.checkedAt ?? null,
+      opencartTotal: seed.total ?? null,
       gatewayBody: {},
     })
     .returning({ id: orders.id })
@@ -127,7 +132,11 @@ async function addOrder(seed: OrderSeed = {}) {
 
 async function stored(id: number) {
   const [row] = await db
-    .select({ statusId: orders.opencartStatusId, checkedAt: orders.opencartStatusCheckedAt })
+    .select({
+      statusId: orders.opencartStatusId,
+      checkedAt: orders.opencartStatusCheckedAt,
+      total: orders.opencartTotal,
+    })
     .from(orders)
     .where(eq(orders.id, id))
   if (!row) {
@@ -210,11 +219,11 @@ test('R6 an order without a tilda number is not asked', async () => {
   expect((await stored(order.id)).checkedAt).toBeNull()
 })
 
-test('R6 an order with a final status 5, 10 or 13 is not asked, 22 is not final', async () => {
-  const done = await addOrder({ statusId: 5 })
-  const failed = await addOrder({ statusId: 10 })
-  const refunded = await addOrder({ statusId: 13 })
-  const shipped = await addOrder({ statusId: 22 })
+test('R6 an order with a final status 5, 10 or 13 and a stored total is not asked, 22 is not final', async () => {
+  const done = await addOrder({ statusId: 5, total: 100 })
+  const failed = await addOrder({ statusId: 10, total: 100 })
+  const refunded = await addOrder({ statusId: 13, total: 100 })
+  const shipped = await addOrder({ statusId: 22, total: 100 })
   for (const order of [done, failed, refunded, shipped]) {
     answers.set(order.tildaNumber!, ok(5))
   }
@@ -229,9 +238,9 @@ test('R6 an order with a final status 5, 10 or 13 is not asked, 22 is not final'
   expect((await stored(refunded.id)).checkedAt).toBeNull()
 })
 
-test('R6 an order checked 14 minutes ago is not asked, one checked 16 minutes ago is', async () => {
-  const recent = await addOrder({ statusId: 2, checkedAt: new Date(Date.now() - 14 * MINUTE) })
-  const due = await addOrder({ statusId: 2, checkedAt: new Date(Date.now() - 16 * MINUTE) })
+test('R6 an order checked 2 minutes ago is not asked, one checked 4 minutes ago is', async () => {
+  const recent = await addOrder({ statusId: 2, checkedAt: new Date(Date.now() - 2 * MINUTE) })
+  const due = await addOrder({ statusId: 2, checkedAt: new Date(Date.now() - 4 * MINUTE) })
   answers.set(recent.tildaNumber!, ok(22))
   answers.set(due.tildaNumber!, ok(22))
 
@@ -243,17 +252,17 @@ test('R6 an order checked 14 minutes ago is not asked, one checked 16 minutes ag
   expect((await stored(due.id)).statusId).toBe(22)
 })
 
-test('R6 at most 20 orders are asked per call and the return value is 20', async () => {
-  for (let index = 0; index < 25; index++) {
+test('R6 at most 100 orders are asked per call and the return value is 100', async () => {
+  for (let index = 0; index < 105; index++) {
     const order = await addOrder()
     answers.set(order.tildaNumber!, ok(2))
   }
 
   const updated = await refreshAppOrderStatuses()
 
-  expect(updated).toBe(20)
-  expect(calls).toHaveLength(20)
-  expect(new Set(asked()).size).toBe(20)
+  expect(updated).toBe(100)
+  expect(calls).toHaveLength(100)
+  expect(new Set(asked()).size).toBe(100)
 })
 
 test('R6 a refused answer keeps the previous status id, sets the checked time and is not counted', async () => {
@@ -296,4 +305,32 @@ test('R6 an answer from a down OpenCart keeps the previous status id, sets the c
   expect(updated).toBe(0)
   expect(row.statusId).toBe(2)
   expect(row.checkedAt?.getTime()).toBeGreaterThanOrEqual(before - 1000)
+})
+
+test('R6 the total OpenCart holds is stored, rounded; an answer without a total keeps the stored one', async () => {
+  const changed = await addOrder({ statusId: 2 })
+  const silent = await addOrder({ statusId: 2, total: 250 })
+  answers.set(changed.tildaNumber!, ok(22, 367.4))
+  answers.set(silent.tildaNumber!, ok(22))
+
+  await refreshAppOrderStatuses()
+
+  expect((await stored(changed.id)).total).toBe(367)
+  expect((await stored(silent.id)).total).toBe(250)
+})
+
+test('R6 a final order without a stored total is asked once for it, then never again', async () => {
+  const done = await addOrder({ statusId: 5, checkedAt: new Date(Date.now() - 20 * MINUTE) })
+  answers.set(done.tildaNumber!, ok(5, 410))
+
+  await refreshAppOrderStatuses()
+  expect((await stored(done.id)).total).toBe(410)
+
+  await db
+    .update(orders)
+    .set({ opencartStatusCheckedAt: new Date(Date.now() - 20 * MINUTE) })
+    .where(eq(orders.id, done.id))
+  calls.length = 0
+  await refreshAppOrderStatuses()
+  expect(asked()).not.toContain(done.tildaNumber)
 })

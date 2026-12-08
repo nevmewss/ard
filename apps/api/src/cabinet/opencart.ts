@@ -44,7 +44,9 @@ const orderSchema = z.object({
 })
 
 const ordersSchema = z.object({ orders: z.array(orderSchema) })
-const statusSchema = z.object({ order: z.object({ status_id: z.coerce.number().int() }) })
+const statusSchema = z.object({
+  order: z.object({ status_id: z.coerce.number().int(), total: z.coerce.number().nullish() }),
+})
 const confirmationSchema = z.object({ order: orderSchema.extend({ confirmed: z.boolean() }) })
 const loginSchema = z.object({ token: z.string().min(1) })
 
@@ -135,7 +137,7 @@ function failureOf(answer: Exclude<Answer, { kind: 'ok' }>): { kind: 'refused' }
 export async function fetchStatus(
   source: string,
   externalNumber: string
-): Promise<{ kind: 'ok'; statusId: number } | { kind: 'refused' } | { kind: 'down' }> {
+): Promise<{ kind: 'ok'; statusId: number; total: number | null } | { kind: 'refused' } | { kind: 'down' }> {
   const answer = await call('status', {
     method: 'POST',
     body: { source, order_external_number: externalNumber },
@@ -148,7 +150,9 @@ export async function fetchStatus(
     console.error('OpenCart account status did not match the contract', z.prettifyError(parsed.error))
     return { kind: 'down' }
   }
-  return { kind: 'ok', statusId: parsed.data.order.status_id }
+  const { status_id: statusId, total } = parsed.data.order
+  // the total is in whole hryvnias everywhere in the admin
+  return { kind: 'ok', statusId, total: total === null || total === undefined ? null : Math.round(total) }
 }
 
 export type OpencartConfirmation = OpencartOrder & { confirmed: boolean }

@@ -7,7 +7,7 @@ function template(fields: { title?: string; body?: string } = {}) {
     body: fields.body ?? 'Текст',
     image: null,
     offerKind: 'none',
-    giftMl: null,
+    gifts: null,
     discountPercent: null,
     scheduleKind: 'daily',
     sendAt: null,
@@ -56,4 +56,15 @@ test('R7 a body over 1000 code points or a title over 320 is rejected as too_lon
   expect(JSON.stringify(longTitle.error?.issues)).toContain('too_long')
   expect(pushTemplateSchema.safeParse(template({ body: '⚠️'.repeat(250) })).success).toBe(true)
   expect(pushTemplateSchema.safeParse(template({ title: '⚠️'.repeat(80) })).success).toBe(true)
+})
+
+test('R2 a gift takes 1 to 30 bottles of 5, 10 or 100 ml, any mix; no other kind takes them', () => {
+  const gift = (gifts: unknown) => ({ ...template(), offerKind: 'gift', gifts })
+  expect(pushTemplateSchema.safeParse(gift([5, 5, 100])).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(gift(Array(30).fill(10))).success).toBe(true)
+  expect(pushTemplateSchema.safeParse(gift(Array(31).fill(10))).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(gift([])).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(gift([7])).success).toBe(false)
+  expect(pushTemplateSchema.safeParse(gift(null)).success).toBe(false)
+  expect(pushTemplateSchema.safeParse({ ...template(), gifts: [5] }).success).toBe(false)
 })

@@ -4,7 +4,8 @@ import { PRIZE_PRICE } from '@limans/domain/order-total'
 import { formatPrice } from '@limans/domain/price'
 import { pushGiftLine } from '@limans/domain/push-offer'
 
-const { prize, push = false } = defineProps<{ prize: string; push?: boolean }>()
+// count: bottles of this volume, a gift push may give several (2 × 5 мл is one line for 2 UAH)
+const { prize, push = false, count = 1 } = defineProps<{ prize: string; push?: boolean; count?: number }>()
 const emit = defineEmits<{ remove: [] }>()
 const title = computed(() => (push ? pushGiftLine(Number(prize)) : cabinetGiftLine(Number(prize))).title)
 </script>
@@ -17,10 +18,10 @@ const title = computed(() => (push ? pushGiftLine(Number(prize)) : cabinetGiftLi
     />
     <div class="prize-line-info">
       <p class="prize-line-info__name">{{ title }}</p>
-      <p class="prize-line-info__meta">{{ prize }} мл</p>
+      <p class="prize-line-info__meta">{{ prize }} мл{{ count > 1 ? ` × ${count}` : '' }}</p>
       <p class="prize-line-info__note">Аромат підбирає склад</p>
     </div>
-    <p class="prize-line__price">{{ formatPrice(PRIZE_PRICE) }}</p>
+    <p class="prize-line__price">{{ formatPrice(PRIZE_PRICE * count) }}</p>
     <button
       v-if="push"
       type="button"

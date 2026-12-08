@@ -118,16 +118,20 @@ export function usePushOffer() {
   const percent = computed(() => (store.offer?.kind === 'discount' ? store.offer.percent : null))
   const delivery = computed(() => store.offer?.kind === 'delivery')
   const wheelToSpin = computed(() => store.offer?.kind === 'wheel' && store.offer.wheelMl === null)
-  const giftMl = computed(() => {
+  // the 1 UAH bottles of the offer, one entry per bottle ([5, 5, 100]), null when there are none or the buyer took them out
+  const gifts = computed<number[] | null>(() => {
     const { offer } = store
     if (!offer || offer.token === store.refusedToken) {
       return null
     }
-    return offer.kind === 'gift' ? offer.giftMl : offer.kind === 'wheel' ? offer.wheelMl : null
+    if (offer.kind === 'gift') {
+      return offer.gifts
+    }
+    return offer.kind === 'wheel' && offer.wheelMl !== null ? [offer.wheelMl] : null
   })
   // the offer the order sends, PV-6: a gift the buyer took out and a wheel not yet spun are not sent
   const orderToken = computed(() =>
-    store.offer && (percent.value !== null || delivery.value || giftMl.value !== null) ? store.offer.token : null
+    store.offer && (percent.value !== null || delivery.value || gifts.value !== null) ? store.offer.token : null
   )
 
   function priceOf(price: number): number {
@@ -169,7 +173,7 @@ export function usePushOffer() {
     percent,
     delivery,
     wheelToSpin,
-    giftMl,
+    gifts,
     orderToken,
     priceOf,
     refuseGift,

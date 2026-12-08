@@ -13,7 +13,13 @@ function offerOf(row: typeof pushDeliveries.$inferSelect): PushOffer | null {
   switch (row.offerKind) {
     // the push_deliveries checks tie gift_ml to a gift and discount_percent to a discount
     case 'gift':
-      return { kind: 'gift', token: row.token, giftMl: row.giftMl as GiftVolume }
+      // the push_deliveries checks tie a non-empty list of 5, 10 and 100 to a gift
+      return {
+        kind: 'gift',
+        token: row.token,
+        gifts: row.gifts as GiftVolume[],
+        giftMl: row.gifts![0] as GiftVolume,
+      }
     case 'discount':
       return { kind: 'discount', token: row.token, percent: row.discountPercent! }
     case 'delivery':

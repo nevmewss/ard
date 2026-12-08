@@ -13,7 +13,7 @@
 ```ts
 // packages/domain/src/push-offer.ts, pure, no clock and no database
 type PushOffer =
-  | { kind: 'gift'; token: string; giftMl: 5 | 10 | 100 }
+  | { kind: 'gift'; token: string; gifts: (5 | 10 | 100)[]; giftMl: 5 | 10 | 100 } // gifts ascending, giftMl = gifts[0] for pages older than 08.12
   | { kind: 'discount'; token: string; percent: number } // 1..99
   | { kind: 'delivery'; token: string }
   | { kind: 'wheel'; token: string; wheelMl: 5 | 10 | null } // null until the first spin
@@ -22,7 +22,7 @@ const pushTokenSchema: z.ZodString // 43 characters of base64url
 function pushDiscountPrice(price: number, percent: number): number // floor((price * (100 - percent) + 50) / 100)
 function pushGiftLine(volumeMl: number): { sku: string; title: string; price: number } // PUSH-GIFT-<n>ML, "Подарунок з пуша <n> мл", 1 UAH
 function pushOrderOffer(offer: PushOffer): PushOrderOffer | null // null for a wheel that was not spun (PO-4)
-function pushGiftVolume(offer: PushOrderOffer): number | null // gift -> giftMl, wheel -> wheelMl, others null
+function pushGifts(offer: PushOrderOffer): number[] // gift -> gifts, wheel -> [wheelMl], others []; each bottle 1 UAH, one order line PUSH-GIFT-<n>ML per volume with the bottles as quantity (08.12)
 function pushBlockText(offer: PushOrderOffer): string // "скидка 20%", "5 мл подарок", "бесплатная доставка", "барабан, 10 мл подарок"
 const PUSH_OFFER_MS: number // 24 hours, PO-15
 function pushOfferSecondsLeft(sentAt: Date, now: Date): number // ceil((sentAt + PUSH_OFFER_MS - now) / 1000), 0 or less means over

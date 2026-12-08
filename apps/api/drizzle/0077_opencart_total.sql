@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "opencart_total" integer;

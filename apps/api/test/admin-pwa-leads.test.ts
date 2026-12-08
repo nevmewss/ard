@@ -97,6 +97,7 @@ type OrderSeed = {
   createdAt?: Date
   orderNumber?: string | null
   statusId?: number | null
+  opencartTotal?: number | null
 }
 
 async function addOrder(site: Site, browserId: string, seed: OrderSeed = {}) {
@@ -128,6 +129,7 @@ async function addOrder(site: Site, browserId: string, seed: OrderSeed = {}) {
         browserId,
         fromApp: seed.fromApp ?? true,
         opencartStatusId: seed.statusId ?? null,
+        opencartTotal: seed.opencartTotal ?? null,
         gatewayBody: {},
         ...(seed.createdAt ? { createdAt: seed.createdAt } : {}),
       })
@@ -604,4 +606,65 @@ test('R5 pushOrder=yes with a period: one person with two push orders is 2 in st
   expect(ids(rows)).toEqual(ids([buyer]))
   expect(total).toBe(1)
   expect(stats.orders.boughtPush).toBe(2)
+})
+
+test('R7 the bar: shares of done, refunded and failed are of all orders of the rows, the status filter narrows only the sum and the average check', async () => {
+  const site = await makeSite()
+  const statuses = [5, 5, 13, 10, 2]
+  for (const [index, statusId] of statuses.entries()) {
+    const lead = await addInstall(site)
+    await addOrder(site, lead.browserId, { total: 100 * (index + 1), statusId })
+  }
+  await addInstall(site)
+
+  const all = await okLeads({ sites: site.slug })
+  expect(all.stats.table).toEqual({
+    orders: 5,
+    sum: 1500,
+    averageCheck: 300,
+    shares: { done: 40, refunded: 20, failed: 20 },
+  })
+
+  const done = await okLeads({ sites: site.slug, status: 'done' })
+  expect(done.rows).toHaveLength(2)
+  expect(done.stats.table).toEqual({
+    orders: 5,
+    sum: 300,
+    averageCheck: 150,
+    shares: { done: 40, refunded: 20, failed: 20 },
+  })
+})
+
+test('R7 the bar follows the push filter: the shares are of the push buyers only', async () => {
+  const site = await makeSite()
+  const pushed = await addInstall(site)
+  await addPushTaken(site, pushed.browserId, await addOrder(site, pushed.browserId, { total: 200, statusId: 5 }))
+  const plain = await addInstall(site)
+  await addOrder(site, plain.browserId, { total: 900, statusId: 10 })
+
+  const { stats } = await okLeads({ sites: site.slug, pushOrder: 'yes' })
+  expect(stats.table).toEqual({ orders: 1, sum: 200, averageCheck: 200, shares: { done: 100, refunded: 0, failed: 0 } })
+})
+
+test('R7 without orders the bar is empty: sum 0, no average check, no shares', async () => {
+  const site = await makeSite()
+  await addInstall(site)
+  const { stats } = await okLeads({ sites: site.slug })
+  expect(stats.table).toEqual({
+    orders: 0,
+    sum: 0,
+    averageCheck: null,
+    shares: { done: null, refunded: null, failed: null },
+  })
+})
+
+test('R8 the total OpenCart holds replaces our own in the row, in "Купили" and in the bar', async () => {
+  const site = await makeSite()
+  const lead = await addInstall(site)
+  await addOrder(site, lead.browserId, { total: 292, opencartTotal: 367, orderNumber: 'OC-1', statusId: 2 })
+
+  const { rows, stats } = await okLeads({ sites: site.slug })
+  expect(rows[0]?.order?.total).toBe(367)
+  expect(stats.orders.averageCheck).toBe(367)
+  expect(stats.table.sum).toBe(367)
 })

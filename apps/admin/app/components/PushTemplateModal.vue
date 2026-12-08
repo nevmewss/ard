@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { AdminPushImageResponse, AdminPushTemplate, AdminPushTemplateResponse } from '@limans/contracts/admin-pwa'
-import { GIFT_VOLUMES } from '@limans/domain/cabinet'
+import { GIFT_VOLUMES, type GiftVolume } from '@limans/domain/cabinet'
+import { PUSH_GIFTS_MAX } from '@limans/domain/push-template'
 import { kyivInstant } from '@limans/domain/push-schedule'
 import {
   PUSH_BODY_MAX,
@@ -38,7 +39,11 @@ const problemTexts: Record<PushTemplateField, Partial<Record<PushTemplateProblem
   body: { empty: 'Введите текст', too_long: `Не больше ${PUSH_BODY_MAX} символов`, invalid: 'Введите текст' },
   image: { invalid: 'Этой картинки нет на сервере, загрузите её заново' },
   offerKind: { invalid: 'Выберите, что даёт пуш' },
-  giftMl: { required: 'Выберите объём подарка', invalid: 'Выберите объём подарка' },
+  gifts: {
+    required: 'Выберите хотя бы один подарок',
+    too_long: `Не больше ${PUSH_GIFTS_MAX} подарков в одном пуше`,
+    invalid: 'Выберите хотя бы один подарок',
+  },
   discountPercent: { required: 'Введите процент скидки', invalid: 'Нужно целое число от 1 до 99' },
   scheduleKind: { invalid: 'Выберите, когда уходит пуш' },
   sendAt: { required: 'Укажите дату и время', in_past: 'Время должно быть в будущем', invalid: 'Укажите дату и время' },
@@ -92,7 +97,8 @@ const form = reactive({
   body: '',
   image: null as string | null,
   offerKind: 'gift' as PushOfferKind,
-  giftMl: 5 as number | null,
+  // how many bottles of each volume, owner 08.12: "2 флакона по 5 мл", "1 шт 100 мл и 1 шт 5 мл"
+  giftCounts: { 5: 1, 10: 0, 100: 0 } as Record<GiftVolume, number>,
   discountPercent: null as number | null,
   scheduleKind: 'daily' as PushScheduleKind,
   onceDate: '',
@@ -126,7 +132,12 @@ function fill(template: AdminPushTemplate | null) {
   form.body = template?.body ?? ''
   form.image = template?.image ?? null
   form.offerKind = template?.offerKind ?? 'gift'
-  form.giftMl = template?.giftMl ?? 5
+  form.giftCounts = Object.fromEntries(
+    GIFT_VOLUMES.map(volume => [
+      volume,
+      template?.gifts ? template.gifts.filter(gift => gift === volume).length : volume === 5 ? 1 : 0,
+    ])
+  ) as Record<GiftVolume, number>
   form.discountPercent = template?.discountPercent ?? null
   form.scheduleKind = template?.scheduleKind ?? 'daily'
   form.onceDate = template?.sendAt ? kyivDateInput(template.sendAt) : ''
@@ -151,7 +162,10 @@ const request = computed(() => ({
   body: form.body,
   image: form.image,
   offerKind: form.offerKind,
-  giftMl: form.offerKind === 'gift' ? form.giftMl : null,
+  gifts:
+    form.offerKind === 'gift'
+      ? GIFT_VOLUMES.flatMap(volume => Array<GiftVolume>(form.giftCounts[volume] || 0).fill(volume))
+      : null,
   discountPercent: form.offerKind === 'discount' ? form.discountPercent : null,
   scheduleKind: form.scheduleKind,
   sendAt:
@@ -360,20 +374,27 @@ async function save() {
 
         <UFormField
           v-if="form.offerKind === 'gift'"
-          label="Объём подарка"
+          label="Подарки"
+          help="Сколько флаконов каждого объёма получит покупатель, каждый за 1 грн. Можно сочетать: 2 × 5 мл и 1 × 100 мл"
           required
-          :error="errorOf('giftMl')"
+          :error="errorOf('gifts')"
         >
-          <UFieldGroup>
-            <UButton
+          <div class="push-template-modal__gifts">
+            <div
               v-for="volume in GIFT_VOLUMES"
               :key="volume"
-              :label="`${volume} мл`"
-              :color="form.giftMl === volume ? 'primary' : 'neutral'"
-              :variant="form.giftMl === volume ? 'solid' : 'outline'"
-              @click="form.giftMl = volume"
-            />
-          </UFieldGroup>
+              class="push-template-modal__gift"
+            >
+              <span class="push-template-modal__gift-volume">{{ volume }} мл</span>
+              <UInputNumber
+                v-model="form.giftCounts[volume]"
+                :min="0"
+                :max="PUSH_GIFTS_MAX"
+                :aria-label="`Сколько флаконов ${volume} мл`"
+                class="push-template-modal__gift-count"
+              />
+            </div>
+          </div>
         </UFormField>
 
         <UFormField
@@ -580,5 +601,26 @@ async function save() {
 
 .push-template-modal__date {
   width: 180px;
+}
+
+.push-template-modal__gifts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.push-template-modal__gift {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.push-template-modal__gift-volume {
+  min-width: 52px;
+  font-weight: 600;
+}
+
+.push-template-modal__gift-count {
+  width: 110px;
 }
 </style>

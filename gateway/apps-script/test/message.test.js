@@ -2216,7 +2216,7 @@ check('GF-8 doGet отдаёт версию 53 - заказ без следа р
   const script = loadScript({ properties: PARTNER });
   const ответ = JSON.parse(script.sandbox.doGet().getContent());
 
-  assertEqual(ответ.version, 56, 'версия поднимается тем же коммитом, что и правка');
+  assertEqual(ответ.version, 57, 'версия поднимается тем же коммитом, что и правка');
 });
 
 /* ------------------------------------------------------------------ */
@@ -2403,6 +2403,25 @@ check('G6 приз 10 мл со скидкой ФОП - итог сходитс�
   const message = plain(script.sandbox.buildMessage_(data, { project, orderNumber: 10031 }));
   assert(message.indexOf('🎁 Подарунок: флакон 10 мл за 1 грн') !== -1, 'объём из кода позиции');
   assert(message.indexOf('5 мл') === -1, 'чужого объёма в сообщении нет');
+});
+
+check('G16 несколько подарков пуша - wheel_prize сумма всех флаконов, итог сходится', () => {
+  const script = loadScript({ properties: CONFIGURED });
+  const data = parfumerOrder({
+    total: '207 грн',
+    value: 207,
+    ecommerceItems: [
+      { item_id: '6', price: 159, quantity: 1 },
+      { item_id: 'PUSH-GIFT-5ML', price: 1, quantity: 2 },
+      { item_id: 'PUSH-GIFT-100ML', price: 1, quantity: 1 }
+    ]
+  });
+  const parts = script.sandbox.buildProducts_(data);
+  const fees = script.sandbox.buildFees_(data, parts);
+
+  assertEqual(parts.products.length, 1, 'подарки не товары');
+  assertEqual(fees.options.wheel_prize, 3);
+  assertEqual(fees.matches, true, 'посчитано ' + fees.expected + ', сайт прислал ' + fees.value);
 });
 
 check('G7 приз вместе с премиальным набором - обе строки, итог сходится', () => {

@@ -18,7 +18,8 @@ export type AdminPushTemplate = {
   body: string
   image: string | null
   offerKind: PushOfferKind
-  giftMl: GiftVolume | null
+  /** One entry per bottle, ascending: [5, 5, 100]. */
+  gifts: GiftVolume[] | null
   discountPercent: number | null
   scheduleKind: PushScheduleKind | null
   sendAt: string | null
@@ -75,6 +76,18 @@ export type AdminPwaLeadRow = {
 /** App orders of the period, test ones left out; averageCheck in whole UAH, null without orders. */
 export type AdminPwaOrderStats = { bought: number; boughtPush: number; averageCheck: number | null }
 
+/**
+ * The bar under the numbers, over the orders of the table rows (the newest app order of each lead, as the table shows it).
+ * The status shares are taken of all such orders under the other filters, the sum and the average check - of the rows
+ * the status filter leaves. Totals are the ones OpenCart holds now, our own until it answered.
+ */
+export type AdminPwaTableStats = {
+  orders: number
+  sum: number
+  averageCheck: number | null
+  shares: { done: number | null; refunded: number | null; failed: number | null }
+}
+
 export type AdminPwaStats = {
   counts: PwaCounts
   shares: PwaShares
@@ -84,6 +97,7 @@ export type AdminPwaStats = {
   /** Kyiv days of the chosen period up to today; without a start date, from the first push consent ever. */
   days: number
   orders: AdminPwaOrderStats
+  table: AdminPwaTableStats
 }
 
 export type AdminPwaLeadsResponse =

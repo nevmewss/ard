@@ -234,6 +234,8 @@ export const orders = pgTable(
     fromApp: boolean('from_app').notNull().default(false),
     opencartStatusId: integer('opencart_status_id'),
     opencartStatusCheckedAt: timestamp('opencart_status_checked_at', { withTimezone: true }),
+    // the total OpenCart holds now: a manager on the phone may add or take out goods; null until the first answer
+    opencartTotal: integer('opencart_total'),
     gatewayBody: jsonb('gateway_body').$type<Record<string, unknown>>().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
@@ -511,7 +513,8 @@ export const pushTemplates = pgTable(
     body: text().notNull(),
     image: text(),
     offerKind: text('offer_kind').$type<'gift' | 'discount' | 'delivery' | 'wheel' | 'none'>().notNull(),
-    giftMl: integer('gift_ml'),
+    // one entry per bottle, ascending: 2 × 5 мл and 1 × 100 мл is [5, 5, 100]
+    gifts: integer().array(),
     discountPercent: integer('discount_percent'),
     scheduleKind: text('schedule_kind').$type<'once' | 'daily' | 'after_consent'>(),
     sendAt: timestamp('send_at', { withTimezone: true }),
@@ -523,12 +526,15 @@ export const pushTemplates = pgTable(
   },
   t => [
     check('push_templates_offer_kind_known', sql`${t.offerKind} in ('gift', 'discount', 'delivery', 'wheel', 'none')`),
-    check('push_templates_gift_ml_known', sql`${t.giftMl} in (5, 10, 100)`),
+    check('push_templates_gifts_known', sql`${t.gifts} <@ array[5, 10, 100] and cardinality(${t.gifts}) <= 30`),
     check('push_templates_discount_percent_range', sql`${t.discountPercent} between 1 and 99`),
     check('push_templates_schedule_kind_known', sql`${t.scheduleKind} in ('once', 'daily', 'after_consent')`),
     check('push_templates_daily_time_format', sql`${t.dailyTime} ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'`),
     check('push_templates_delay_hours_not_negative', sql`${t.delayHours} >= 0`),
-    check('push_templates_gift_ml_matches_kind', sql`(${t.offerKind} = 'gift') = (${t.giftMl} is not null)`),
+    check(
+      'push_templates_gifts_match_kind',
+      sql`(${t.offerKind} = 'gift') = (coalesce(cardinality(${t.gifts}), 0) > 0)`
+    ),
     check(
       'push_templates_discount_percent_matches_kind',
       sql`(${t.offerKind} = 'discount') = (${t.discountPercent} is not null)`
@@ -550,7 +556,8 @@ export const pushDeliveries = pgTable(
       .notNull()
       .references(() => pushSubscriptions.id),
     offerKind: text('offer_kind').$type<'gift' | 'discount' | 'delivery' | 'wheel' | 'none'>().notNull(),
-    giftMl: integer('gift_ml'),
+    // one entry per bottle, ascending: 2 × 5 мл and 1 × 100 мл is [5, 5, 100]
+    gifts: integer().array(),
     discountPercent: integer('discount_percent'),
     // the text that went in the push, after the {site} substitution; null for rows sent before the column existed
     body: text(),
@@ -566,9 +573,12 @@ export const pushDeliveries = pgTable(
     unique().on(t.templateId, t.slot, t.siteId, t.browserId),
     index('push_deliveries_site_browser_idx').on(t.siteId, t.browserId),
     check('push_deliveries_status_known', sql`${t.status} in ('sending', 'sent', 'failed', 'gone', 'unknown')`),
-    check('push_deliveries_gift_ml_known', sql`${t.giftMl} in (5, 10, 100)`),
+    check('push_deliveries_gifts_known', sql`${t.gifts} <@ array[5, 10, 100] and cardinality(${t.gifts}) <= 30`),
     check('push_deliveries_discount_percent_range', sql`${t.discountPercent} between 1 and 99`),
-    check('push_deliveries_gift_ml_matches_kind', sql`(${t.offerKind} = 'gift') = (${t.giftMl} is not null)`),
+    check(
+      'push_deliveries_gifts_match_kind',
+      sql`(${t.offerKind} = 'gift') = (coalesce(cardinality(${t.gifts}), 0) > 0)`
+    ),
     check(
       'push_deliveries_discount_percent_matches_kind',
       sql`(${t.offerKind} = 'discount') = (${t.discountPercent} is not null)`
