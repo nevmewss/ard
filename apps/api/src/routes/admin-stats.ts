@@ -1,6 +1,6 @@
 import type { StatsPeriodDays, StatsResponse } from '@limans/contracts/admin-stats'
 import { Hono } from 'hono'
-import { dayStats, isStatsDay, visitStats } from '../admin/stats.ts'
+import { customStats, dayStats, isStatsDay, isStatsRange, visitStats } from '../admin/stats.ts'
 import { requireAccount, requireOwner, type AdminEnv } from '../middleware/admin-session.ts'
 
 const PERIODS = new Map<string, StatsPeriodDays>([
@@ -10,10 +10,19 @@ const PERIODS = new Map<string, StatsPeriodDays>([
 ])
 
 export const statsRoute = new Hono<AdminEnv>().use(requireAccount, requireOwner).get('/', async c => {
+  // the chosen site chips, through a comma: the selection numbers are of them together
+  const chosen = (c.req.query('sites') ?? '').split(',').filter(Boolean).slice(0, 100)
   const day = c.req.query('day')
   if (day !== undefined) {
     return isStatsDay(day)
-      ? c.json((await dayStats(day)) satisfies StatsResponse)
+      ? c.json((await dayStats(day, chosen)) satisfies StatsResponse)
+      : c.json({ error: 'invalid_request' } satisfies StatsResponse, 400)
+  }
+  const from = c.req.query('from')
+  const to = c.req.query('to')
+  if (from !== undefined || to !== undefined) {
+    return from !== undefined && to !== undefined && isStatsRange(from, to)
+      ? c.json((await customStats(from, to, chosen)) satisfies StatsResponse)
       : c.json({ error: 'invalid_request' } satisfies StatsResponse, 400)
   }
   const requested = c.req.query('days')
@@ -21,5 +30,5 @@ export const statsRoute = new Hono<AdminEnv>().use(requireAccount, requireOwner)
   if (!days) {
     return c.json({ error: 'invalid_request' } satisfies StatsResponse, 400)
   }
-  return c.json((await visitStats(days)) satisfies StatsResponse)
+  return c.json((await visitStats(days, chosen)) satisfies StatsResponse)
 })

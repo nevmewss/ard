@@ -20,19 +20,21 @@ export type StatsPeriod = {
   days: StatsDay[]
 }
 
+/** The chosen sites together (all of them without a choice): visits and their median, now and in the period before. */
+export type StatsSelection = { current: StatsValue; previous: StatsValue }
+
+type StatsBody = {
+  sites: { slug: string; title: string }[]
+  current: StatsPeriod
+  previous: StatsPeriod
+  selected: StatsSelection
+}
+
 export type StatsResponse =
-  | {
-      days: StatsPeriodDays
-      sites: { slug: string; title: string }[]
-      current: StatsPeriod
-      previous: StatsPeriod
-    }
-  | {
-      date: string
-      sites: { slug: string; title: string }[]
-      current: StatsPeriod
-      previous: StatsPeriod
-    }
+  | (StatsBody & { days: StatsPeriodDays })
+  | (StatsBody & { date: string })
+  // any days from - to, both ends inside, the previous period is as many days right before (owner 09.12)
+  | (StatsBody & { range: { from: string; to: string } })
   | { error: 'invalid_request' }
   | { error: 'unauthorized' }
   | { error: 'owners_only' }
