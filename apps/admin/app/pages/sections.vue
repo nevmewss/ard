@@ -40,9 +40,7 @@ if (data.value) {
   reset(data.value)
 }
 
-const sites = computed(() =>
-  (list.value?.sites ?? []).filter(site => sitesStore.selected.length === 0 || sitesStore.selected.includes(site.site))
-)
+const sites = computed(() => (list.value?.sites ?? []).filter(site => sitesStore.selected.includes(site.site)))
 
 function titleOf(slug: string): string {
   return list.value?.sections.find(section => section.slug === slug)?.title ?? slug

@@ -8,12 +8,22 @@ const store = useSitesStore()
 const isOpen = ref(false)
 const isHelpOpen = ref(false)
 
-const items = computed(() => store.sites.map(site => ({ label: site.title, value: site.slug })))
+// owner 09.12: a "Все сайты" item on top, ticked when every site is shown; unticked it shows nothing,
+// then sites are ticked one by one
+const ALL = '__all'
+const items = computed(() => [
+  { label: 'Все сайты', value: ALL },
+  ...store.sites.map(site => ({ label: site.title, value: site.slug })),
+])
+const isAll = computed(() => store.sites.length > 0 && store.selected.length === store.sites.length)
 
 const summary = computed(() => {
   const count = store.selected.length
-  if (count === store.sites.length) {
+  if (isAll.value) {
     return 'Все сайты'
+  }
+  if (count === 0) {
+    return 'Сайты не выбраны'
   }
   if (count <= 2) {
     return store.sites
@@ -24,11 +34,12 @@ const summary = computed(() => {
   return `${count} из ${store.sites.length} сайтов`
 })
 
-// owner 09.12: "all sites" has no ticks; ticking a site shows only the ticked ones, taking the last tick off shows all again
-const ticked = computed(() => (store.selected.length === store.sites.length ? [] : store.selected))
+const ticked = computed(() => (isAll.value ? [ALL] : store.selected))
 
 function onSelect(value: string[]) {
-  store.selected = value.length ? value : store.sites.map(site => site.slug)
+  // "Все сайты" ticked shows every site; from "all", unticking it shows nothing and ticking a site shows only that site
+  store.selected =
+    !isAll.value && value.includes(ALL) ? store.sites.map(site => site.slug) : value.filter(slug => slug !== ALL)
 }
 
 function openHelp() {
@@ -58,7 +69,7 @@ function openHelp() {
     </template>
     <template #content-bottom>
       <p class="site-filter__hint">
-        Без галочек - все сайты. Отметьте сайты, чтобы смотреть только их. Это только вид: прячет колонки и записи
+        "Все сайты" - видно все. Снимите эту галочку и отметьте нужные сайты. Это только вид: прячет колонки и записи
         других сайтов, ничего не меняет. Общее видно всегда.
         <button
           type="button"

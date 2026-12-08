@@ -44,9 +44,11 @@ const query = computed(() => ({
   page: page.value,
 }))
 
+// "Все сайты" unticked and no site ticked: nothing to show, the server would read an empty list as all sites
+const noSites = computed(() => sites.selected.length === 0)
 const { data } = useAsyncData(
   'admin-pwa-leads',
-  () => api<AdminPwaLeadsResponse>('/pwa/leads', { query: query.value }),
+  () => (noSites.value ? Promise.resolve(null) : api<AdminPwaLeadsResponse>('/pwa/leads', { query: query.value })),
   {
     watch: [query],
   }
@@ -316,7 +318,13 @@ const numbers = computed<NumberCard[]>(() => {
       />
     </div>
 
-    <template v-if="result">
+    <p
+      v-if="noSites"
+      class="pwa-leads__note"
+    >
+      Сайты не выбраны. Отметьте "Все сайты" или нужные сайты в фильтре выше.
+    </p>
+    <template v-else-if="result">
       <p class="pwa-leads__note">
         Числа за выбранные даты, сайты и устройство, каждое по дню своего события: нажатие, установка, открытие,
         регистрация. Удалили приложение - из тех, кто разрешил уведомления в эти дни. Человек, который нажал в
