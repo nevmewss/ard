@@ -24,10 +24,11 @@ const summary = computed(() => {
   return `${count} из ${store.sites.length} сайтов`
 })
 
+// owner 09.12: "all sites" has no ticks; ticking a site shows only the ticked ones, taking the last tick off shows all again
+const ticked = computed(() => (store.selected.length === store.sites.length ? [] : store.selected))
+
 function onSelect(value: string[]) {
-  if (value.length) {
-    store.selected = value
-  }
+  store.selected = value.length ? value : store.sites.map(site => site.slug)
 }
 
 function openHelp() {
@@ -40,28 +41,25 @@ function openHelp() {
   <USelectMenu
     v-bind="$attrs"
     v-model:open="isOpen"
-    :model-value="store.selected"
+    :model-value="ticked"
     :items="items"
     :search-input="false"
     value-key="value"
     multiple
-    placeholder="Сайты не выбраны"
+    placeholder="Все сайты"
     aria-label="Сайты"
     icon="i-lucide-globe"
     class="site-filter"
     :ui="wide ? { base: 'w-full' } : undefined"
     @update:model-value="onSelect"
   >
-    <template
-      v-if="store.selected.length > 0"
-      #default
-    >
+    <template #default>
       {{ summary }}
     </template>
     <template #content-bottom>
       <p class="site-filter__hint">
-        Это только вид: прячет колонки и записи других сайтов, ничего не меняет. Общее видно всегда. Хотя бы один сайт
-        выбран всегда.
+        Без галочек - все сайты. Отметьте сайты, чтобы смотреть только их. Это только вид: прячет колонки и записи
+        других сайтов, ничего не меняет. Общее видно всегда.
         <button
           type="button"
           class="site-filter__more"
