@@ -67,16 +67,14 @@ async function download() {
       aria-label="Поиск"
       class="orders-filter-bar__search"
     />
-    <UInput
+    <DateInput
       :model-value="from"
-      type="date"
       aria-label="Дата от"
       class="orders-filter-bar__date"
       @update:model-value="emit('update', { from: String($event), page: undefined })"
     />
-    <UInput
+    <DateInput
       :model-value="to"
-      type="date"
       aria-label="Дата до"
       class="orders-filter-bar__date"
       @update:model-value="emit('update', { to: String($event), page: undefined })"

@@ -199,17 +199,15 @@ function toggleSite(slug: string) {
         @submit.prevent="applyRange"
       >
         <span class="stats-page__range-label">Даты</span>
-        <UInput
+        <DateInput
           v-model="rangeFrom"
-          type="date"
           :max="rangeTo || statsToday()"
           aria-label="С какого дня"
           class="stats-page__range-input"
         />
         <span>-</span>
-        <UInput
+        <DateInput
           v-model="rangeTo"
-          type="date"
           :min="rangeFrom || undefined"
           :max="statsToday()"
           aria-label="По какой день"

@@ -93,13 +93,14 @@ test('VT-20 any dates from - to: the table of those days, the period before as l
 test('VT-20 a range ending after today, reversed or longer than a year, or with one end only, is invalid_request', async () => {
   const cookie = await login()
   const future = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10)
-  for (const query of [
+  const queries: Record<string, string>[] = [
     { from: '2025-02-12', to: '2025-02-11' },
     { from: '2025-02-11', to: future },
     { from: '2024-01-01', to: '2025-01-01' },
     { from: '2025-02-30', to: '2025-03-01' },
     { from: '2025-02-11' },
-  ]) {
+  ]
+  for (const query of queries) {
     expect((await stats(cookie, query)).status, JSON.stringify(query)).toBe(400)
   }
   expect((await stats(cookie, { from: '2024-01-02', to: '2025-01-01' })).status).toBe(200)

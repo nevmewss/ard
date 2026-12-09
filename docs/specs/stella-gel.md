@@ -32,7 +32,7 @@
 
 ## Кабинет
 
-`CABINET_SOURCES` - источник заказов сайта в OpenCart: у stella прежний `Stella`. Источник EMILORA: с 29.11 (шлюз 53) её заказы идут в OpenCart с источником `EMILORA`, прежний `Parfumer-Gel` считается заказами EMILORA (`LEGACY_SOURCES`).
+`CABINET_SOURCES` - источник заказов сайта в OpenCart: у stella с 09.12 (шлюз 58) `EVELIN`. Заказы до этого остались в OpenCart под `Stella`: они считаются заказами EVELIN (`LEGACY_SOURCES`), а статус и подтверждение, не найденные под `EVELIN`, спрашиваются под `Stella` (`legacySources`). Источник EMILORA: с 29.11 (шлюз 53) её заказы идут в OpenCart с источником `EMILORA`, прежний `Parfumer-Gel` считается заказами EMILORA (`LEGACY_SOURCES`).
 
 ## Проверка правок до клиента
 

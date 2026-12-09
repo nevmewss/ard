@@ -10,14 +10,15 @@ export const CABINET_SOURCES: Record<string, string> = {
   'aroma-parfum': 'Aroma-Parfum',
   aromateka: 'Aromateka',
   frensis: 'Frensis',
-  stella: 'Stella',
+  // EVELIN since 09.12 (gateway 58), the orders before it are under "Stella"
+  stella: 'EVELIN',
   limans: 'Limans',
   // the OpenCart source of the site's orders, the one the gateway sends (EMILORA since 29.11, gateway 53)
   'parfumer-gel': 'EMILORA',
 }
 
 /** Sources the gateway sent before the current names, counted as orders of the site they belong to. */
-const LEGACY_SOURCES: Record<string, string> = { Gandella: 'Best-Parfum', 'Parfumer-Gel': 'EMILORA' }
+const LEGACY_SOURCES: Record<string, string> = { Gandella: 'Best-Parfum', 'Parfumer-Gel': 'EMILORA', Stella: 'EVELIN' }
 
 export const GIFT_VOLUMES = [5, 10, 100] as const
 export type GiftVolume = (typeof GIFT_VOLUMES)[number]
@@ -47,6 +48,11 @@ export function cabinetSource(siteSlug: string): string | null {
 
 export function canonicalSource(source: string): string {
   return LEGACY_SOURCES[source] ?? source
+}
+
+/** The earlier names of a source: OpenCart keeps an order under the name it came with, "Stella" for EVELIN gives ["Stella"]. */
+export function legacySources(source: string): string[] {
+  return Object.keys(LEGACY_SOURCES).filter(name => LEGACY_SOURCES[name] === source)
 }
 
 export function phoneLast9(input: string): string {

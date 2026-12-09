@@ -110,16 +110,14 @@ const personItems = computed(() => [
           class="journal-page-filters__person"
           @update:model-value="filters.update({ person: $event ?? undefined, page: undefined })"
         />
-        <UInput
+        <DateInput
           :model-value="dateFrom"
-          type="date"
           aria-label="Дата от"
           class="journal-page-filters__date"
           @update:model-value="filters.update({ from: String($event), page: undefined })"
         />
-        <UInput
+        <DateInput
           :model-value="dateTo"
-          type="date"
           aria-label="Дата до"
           class="journal-page-filters__date"
           @update:model-value="filters.update({ to: String($event), page: undefined })"

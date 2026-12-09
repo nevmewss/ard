@@ -26,6 +26,8 @@ type Answer = { status: number; body: string }
 
 const ordersByToken = new Map<string, OpenCartOrder[]>()
 const answers = new Map<string, Answer>()
+// an answer for one source only, "status:Stella"; it goes before the answer of the path
+const sourceAnswers = new Map<string, Answer>()
 const calls: Call[] = []
 
 function json(body: unknown, status = 200): Answer {
@@ -52,7 +54,9 @@ const openCart = createServer((req, res) => {
       res.end(JSON.stringify({ success: true, orders: ordersByToken.get(token) ?? [] }))
       return
     }
-    const answer = answers.get(path.split('/').pop() ?? '') ?? json({ error: 'not found' }, 404)
+    const source = raw ? (JSON.parse(raw) as { source?: string }).source : undefined
+    const name = path.split('/').pop() ?? ''
+    const answer = sourceAnswers.get(`${name}:${source}`) ?? answers.get(name) ?? json({ error: 'not found' }, 404)
     res.statusCode = answer.status
     res.end(answer.body)
   })
@@ -71,6 +75,7 @@ const SITE = 'lux-parfum'
 beforeEach(() => {
   calls.length = 0
   answers.clear()
+  sourceAnswers.clear()
 })
 
 afterAll(async () => {
@@ -195,9 +200,9 @@ async function postConfirm(token: string) {
   return { status: res.status, text, body: JSON.parse(text) as Record<string, unknown> }
 }
 
-async function getStatus(attemptId: string) {
+async function getStatus(attemptId: string, site = SITE) {
   const res = await app.request(`/cabinet/status?attemptId=${attemptId}`, {
-    headers: { 'X-Site': SITE, 'X-Client-IP': uniqueIp() },
+    headers: { 'X-Site': site, 'X-Client-IP': uniqueIp() },
   })
   return { status: res.status, body: (await res.json()) as unknown }
 }
@@ -306,6 +311,29 @@ test('CB-24 OpenCart answers 401, 403 and 429 on /confirmation give down, and 40
 
   answers.set('confirmation', json({ error: 'Token not found' }, 404))
   expect((await getConfirmation('missing')).body).toEqual({ state: 'dead' })
+})
+
+test('CB-21а an EVELIN order made before 09.12 sits in OpenCart under "Stella": refused under EVELIN, it is asked under Stella', async () => {
+  const attemptId = randomUUID()
+  const tildaNumber = String(orderNumber())
+  await db
+    .update(orders)
+    .set({ siteId: await siteId('stella') })
+    .where(eq(orders.id, await insertOurOrder({ attemptId, tildaNumber, total: 400, fopDiscount: 0 })))
+  sourceAnswers.set('status:EVELIN', json({ success: false, error: 'Order not found' }))
+  sourceAnswers.set('status:Stella', json({ success: true, order: openCartOrder(orderNumber(), { status_id: 5 }) }))
+
+  expect(await getStatus(attemptId, 'stella')).toEqual({ status: 200, body: { statusGroup: 'done' } })
+  expect(callsTo('status').map(sentBody)).toEqual([
+    { source: 'EVELIN', order_external_number: tildaNumber },
+    { source: 'Stella', order_external_number: tildaNumber },
+  ])
+
+  // a new order is found under EVELIN at once, Stella is not asked
+  calls.length = 0
+  sourceAnswers.set('status:EVELIN', json({ success: true, order: openCartOrder(orderNumber(), { status_id: 22 }) }))
+  expect(await getStatus(attemptId, 'stella')).toEqual({ status: 200, body: { statusGroup: 'shipped' } })
+  expect(callsTo('status')).toHaveLength(1)
 })
 
 test('CB-21 /status sends OpenCart exactly source and order_external_number of the order, and without an order or a number OpenCart is not called and statusGroup is null', async () => {

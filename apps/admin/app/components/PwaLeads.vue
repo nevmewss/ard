@@ -245,16 +245,14 @@ const numbers = computed<NumberCard[]>(() => {
 <template>
   <div class="pwa-leads">
     <div class="pwa-leads__filters">
-      <UInput
+      <DateInput
         :model-value="filters.values.value.from ?? ''"
-        type="date"
         aria-label="Дата от"
         class="pwa-leads__date"
         @update:model-value="filters.update({ from: String($event), page: undefined })"
       />
-      <UInput
+      <DateInput
         :model-value="filters.values.value.to ?? ''"
-        type="date"
         aria-label="Дата до"
         class="pwa-leads__date"
         @update:model-value="filters.update({ to: String($event), page: undefined })"

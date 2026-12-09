@@ -210,7 +210,7 @@ var PROJECTS = [
   {
     name: 'STELLA',
     counter: 'STELLA_ORDER_NUMBER',
-    source: 'Stella',
+    source: 'EVELIN',
     hosts: ['evelin-g.shop', 'stella-parfum.shop'],
     aliases: ['STELLA', 'EVELIN']
   },
@@ -431,12 +431,13 @@ function isTestLead_(data) {
   55 - проекта STELLA-GEL больше нет: EVELIN стал сайтом stella, проект STELLA (04.12).
   56 - домен STELLA (EVELIN) - evelin-g.shop, прежний stella-parfum.shop вторым в hosts (04.12).
   57 - подарков пуша в заказе может быть несколько: строки `PUSH-GIFT-<n>ML` со штуками,
-       `wheel_prize` - цена всех флаконов вместе, 2 × 5 мл и 100 мл дают 3 (08.12). */
+       `wheel_prize` - цена всех флаконов вместе, 2 × 5 мл и 100 мл дают 3 (08.12).
+  58 - источник заказов STELLA (EVELIN) в OpenCart - "EVELIN", прежние заказы остались под "Stella" (09.12). */
 function doGet() {
   return json_({
     ok: true,
     service: 'parfum lead gateway',
-    version: 57
+    version: 58
   });
 }
 

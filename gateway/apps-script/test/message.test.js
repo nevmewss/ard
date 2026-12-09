@@ -1200,6 +1200,15 @@ check('рубильник проекта старше общего: топ вы�
   assertEqual(opencartRequest(люкс).body.source, 'Lux-Parfum', 'ушёл именно люкс');
 });
 
+check('G17 заказ EVELIN (evelin-g.shop) уходит в OpenCart с источником EVELIN, не Stella (09.12)', () => {
+  const script = loadScript({
+    properties: opencartProps({ STELLA_ORDER_NUMBER: '500' }),
+    responses: [{ code: 200, body: '{"ok":true}' }, { code: 200, body: '{"ok":true}' }]
+  });
+  post(script, orderWithItems({ site: 'https://evelin-g.shop/' }));
+  assertEqual(opencartRequest(script).body.source, 'EVELIN', 'источник сайта EVELIN');
+});
+
 check('рубильник проекта старше общего и в обратную сторону: on поверх off', () => {
   const script = loadScript({
     properties: opencartProps({
@@ -2216,7 +2225,7 @@ check('GF-8 doGet отдаёт версию 53 - заказ без следа р
   const script = loadScript({ properties: PARTNER });
   const ответ = JSON.parse(script.sandbox.doGet().getContent());
 
-  assertEqual(ответ.version, 57, 'версия поднимается тем же коммитом, что и правка');
+  assertEqual(ответ.version, 58, 'версия поднимается тем же коммитом, что и правка');
 });
 
 /* ------------------------------------------------------------------ */

@@ -1,3 +1,4 @@
+import { legacySources } from '@limans/domain/cabinet'
 import { z } from 'zod'
 import { env } from '../env.ts'
 
@@ -134,7 +135,25 @@ function failureOf(answer: Exclude<Answer, { kind: 'ok' }>): { kind: 'refused' }
   return answer.kind === 'refused' && ![401, 403, 429].includes(answer.status) ? { kind: 'refused' } : { kind: 'down' }
 }
 
-export async function fetchStatus(
+/**
+ * OpenCart keeps an order under the source it came with: an EVELIN order made before 09.12 is a "Stella" one. A refusal
+ * under the current name is asked again under the earlier ones, an answer or an outage stops there.
+ */
+async function withLegacy<T extends { kind: string }>(source: string, ask: (name: string) => Promise<T>): Promise<T> {
+  let answer = await ask(source)
+  for (const name of legacySources(source)) {
+    if (answer.kind !== 'refused') {
+      break
+    }
+    answer = await ask(name)
+  }
+  return answer
+}
+
+export const fetchStatus = (source: string, externalNumber: string) =>
+  withLegacy(source, name => fetchSourceStatus(name, externalNumber))
+
+async function fetchSourceStatus(
   source: string,
   externalNumber: string
 ): Promise<{ kind: 'ok'; statusId: number; total: number | null } | { kind: 'refused' } | { kind: 'down' }> {
@@ -174,6 +193,8 @@ async function tokenCall(
   return { kind: 'ok', order: parsed.data.order }
 }
 
-export const fetchConfirmation = (source: string, token: string) => tokenCall('confirmation', source, token)
+export const fetchConfirmation = (source: string, token: string) =>
+  withLegacy(source, name => tokenCall('confirmation', name, token))
 
-export const confirmOrder = (source: string, token: string) => tokenCall('confirm', source, token)
+export const confirmOrder = (source: string, token: string) =>
+  withLegacy(source, name => tokenCall('confirm', name, token))
