@@ -64,9 +64,13 @@ export function pushMoments(
   to: Date
 ): PushMoment[] {
   const moments: PushMoment[] = []
+  // a mailing goes to those subscribed by its moment (owner 10.12): one who subscribed at 14:06 waits for the next one
+  // instead of getting the 14:00 one in the 15 minutes it may still go (PUSH_LATE_MS)
   const toAll = (templateId: number, slot: Date) => {
-    for (const { siteId, browserId } of devices) {
-      moments.push({ templateId, slot, siteId, browserId })
+    for (const { siteId, browserId, grantedAt } of devices) {
+      if (grantedAt <= slot) {
+        moments.push({ templateId, slot, siteId, browserId })
+      }
     }
   }
   for (const template of templates) {
