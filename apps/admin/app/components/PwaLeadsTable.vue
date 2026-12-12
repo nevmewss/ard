@@ -80,6 +80,7 @@ const statusOf = (row: AdminPwaLeadRow) => (row.order?.status ? PWA_ORDER_STATUS
           >
             ★
           </span>
+          <span v-if="row.order.gift">{{ row.order.gift }}</span>
         </span>
         <span class="muted">Устройство {{ deviceLabels[row.device] }}</span>
         <span class="muted">Установка {{ dateOf(row.installedAt) }}</span>
@@ -137,6 +138,7 @@ const statusOf = (row: AdminPwaLeadRow) => (row.order?.status ? PWA_ORDER_STATUS
               </UTooltip>
             </th>
             <th class="center">Пуши</th>
+            <th>Подарок</th>
             <th class="center">Покупка</th>
           </tr>
         </thead>
@@ -192,6 +194,7 @@ const statusOf = (row: AdminPwaLeadRow) => (row.order?.status ? PWA_ORDER_STATUS
                 />
               </UTooltip>
             </td>
+            <td class="nowrap">{{ row.order?.gift ?? '' }}</td>
             <td class="pwa-leads-table__buy center">
               <span
                 class="pwa-leads-table__buy-text"

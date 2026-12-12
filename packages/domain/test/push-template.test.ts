@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { pushTemplateSchema, pushTextLength } from '../src/push-template.ts'
+import { pushTemplateSchema, pushTextLength, pushGiftLabel } from '../src/push-template.ts'
 
 function template(fields: { title?: string; body?: string } = {}) {
   return {
@@ -67,4 +67,15 @@ test('R2 a gift takes 1 to 30 bottles of 5, 10 or 100 ml, any mix; no other kind
   expect(pushTemplateSchema.safeParse(gift([7])).success).toBe(false)
   expect(pushTemplateSchema.safeParse(gift(null)).success).toBe(false)
   expect(pushTemplateSchema.safeParse({ ...template(), gifts: [5] }).success).toBe(false)
+})
+
+test('the "Подарок" column of the PWA leads names the gift of the push short', () => {
+  const parts = { gifts: null, discountPercent: null, wheelMl: null }
+  expect(pushGiftLabel({ ...parts, offerKind: 'gift', gifts: [100] })).toBe('100 мл')
+  expect(pushGiftLabel({ ...parts, offerKind: 'gift', gifts: [5, 100, 5] })).toBe('2 × 5 мл + 100 мл')
+  expect(pushGiftLabel({ ...parts, offerKind: 'discount', discountPercent: 15 })).toBe('Скидка 15%')
+  expect(pushGiftLabel({ ...parts, offerKind: 'delivery' })).toBe('Беспл. доставка')
+  expect(pushGiftLabel({ ...parts, offerKind: 'wheel', wheelMl: 10 })).toBe('Барабан 10 мл')
+  expect(pushGiftLabel({ ...parts, offerKind: 'wheel' })).toBe('Барабан')
+  expect(pushGiftLabel({ ...parts, offerKind: 'none' })).toBeNull()
 })

@@ -56,6 +56,8 @@ export type AdminPwaLeadOrder = {
   total: number
   status: StatusGroup | null
   push: boolean
+  /** The gift of the push the order took, "100 мл", "Скидка 15%", "Беспл. доставка"; null without a push. */
+  gift: string | null
 }
 
 export type AdminPwaLeadRow = {

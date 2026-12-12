@@ -134,6 +134,25 @@ export function pushOfferText(template: OfferParts): string {
   }
 }
 
+/**
+ * The gift of a push in the "Подарок" column of the PWA leads (owner 12.12), short to fit the table: "100 мл",
+ * "2 × 5 мл + 100 мл", "Скидка 15%", "Беспл. доставка", "Барабан 10 мл"; a push without an offer gives null.
+ */
+export function pushGiftLabel(delivery: OfferParts & { wheelMl: number | null }): string | null {
+  switch (delivery.offerKind) {
+    case 'gift':
+      return pushGiftsText(delivery.gifts ?? [])
+    case 'discount':
+      return `Скидка ${delivery.discountPercent}%`
+    case 'delivery':
+      return 'Беспл. доставка'
+    case 'wheel':
+      return delivery.wheelMl === null ? 'Барабан' : `Барабан ${delivery.wheelMl} мл`
+    case 'none':
+      return null
+  }
+}
+
 type ScheduleParts = {
   scheduleKind: PushScheduleKind | null
   sendAt: string | Date | null

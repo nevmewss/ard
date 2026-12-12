@@ -317,7 +317,13 @@ test('R4 the order of a lead row is the latest forwarded app order of the same s
   const { rows } = await okLeads({ sites: site.slug })
 
   expect(rows).toHaveLength(1)
-  expect(rows[0]?.order).toEqual({ number: 'A-2', total: 250, status: 'shipped', push: true })
+  expect(rows[0]?.order).toEqual({
+    number: 'A-2',
+    total: 250,
+    status: 'shipped',
+    push: true,
+    gift: 'Беспл. доставка',
+  })
 })
 
 test('R4 the push of the order is that of the latest order, and a status that was never fetched is null', async () => {
@@ -334,7 +340,7 @@ test('R4 the push of the order is that of the latest order, and a status that wa
 
   const { rows } = await okLeads({ sites: site.slug })
 
-  expect(rows[0]?.order).toEqual({ number: 'B-2', total: 180, status: null, push: false })
+  expect(rows[0]?.order).toEqual({ number: 'B-2', total: 180, status: null, push: false, gift: null })
 })
 
 test('R4 a lead without a forwarded app order has order null', async () => {
@@ -415,7 +421,13 @@ test('R5 q is matched without regard to case, and the row of an older-number mat
   const byLowerLatest = await okLeads({ sites: site.slug, q: 't-50000' })
 
   expect(ids(byLowerOlder.rows)).toEqual(ids([lead]))
-  expect(byLowerOlder.rows[0]?.order).toEqual({ number: 'T-50000', total: 200, status: 'shipped', push: false })
+  expect(byLowerOlder.rows[0]?.order).toEqual({
+    number: 'T-50000',
+    total: 200,
+    status: 'shipped',
+    push: false,
+    gift: null,
+  })
   expect(ids(byLowerLatest.rows)).toEqual(ids([lead]))
 })
 

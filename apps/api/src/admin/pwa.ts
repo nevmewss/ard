@@ -10,6 +10,7 @@ import type {
 } from '@limans/contracts/admin-pwa'
 import { STATUS_DONE, STATUS_FAILED, STATUS_REFUNDED, statusGroup, type GiftVolume } from '@limans/domain/cabinet'
 import {
+  pushGiftLabel,
   pushOfferText,
   pushScheduleText,
   type PushTemplateField,
@@ -511,6 +512,17 @@ async function leadOrders(ids: number[]): Promise<Map<number, AdminPwaLeadOrder>
     })
     .from(orders)
     .where(inArray(orders.id, ids))
+  const deliveries = await db
+    .select({
+      orderId: pushDeliveries.orderId,
+      offerKind: pushDeliveries.offerKind,
+      gifts: pushDeliveries.gifts,
+      discountPercent: pushDeliveries.discountPercent,
+      wheelMl: pushDeliveries.wheelMl,
+    })
+    .from(pushDeliveries)
+    .where(inArray(pushDeliveries.orderId, ids))
+  const giftOf = new Map(deliveries.map(delivery => [delivery.orderId, pushGiftLabel(delivery)]))
   return new Map(
     rows.map(row => [
       row.id,
@@ -519,6 +531,7 @@ async function leadOrders(ids: number[]): Promise<Map<number, AdminPwaLeadOrder>
         total: row.total,
         status: row.statusId === null ? null : statusGroup(row.statusId),
         push: row.push,
+        gift: giftOf.get(row.id) ?? null,
       },
     ])
   )
